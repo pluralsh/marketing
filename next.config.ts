@@ -66,6 +66,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/products/agent-runtime',
+        destination: '/products/devboxes',
+        permanent: true,
+      },
+      {
         source: '/contact-sales',
         destination: 'https://www.plural.sh/contact',
         permanent: true,
