@@ -794,15 +794,10 @@ export function WorkbenchContextMock() {
   )
 }
 const clusters = [
-  { name: 'prod-us-east', where: 'AWS', icon: devboxIcons.cloud, boxes: 6 },
-  { name: 'eu-west', where: 'GCP', icon: devboxIcons.cloud, boxes: 4 },
-  {
-    name: 'dc-frankfurt',
-    where: 'On-prem',
-    icon: devboxIcons.server,
-    boxes: 5,
-  },
-  { name: 'factory-edge', where: 'Edge', icon: devboxIcons.chip, boxes: 2 },
+  { distro: 'Amazon EKS', where: 'AWS · us-east-1', logo: 'eks', boxes: 6 },
+  { distro: 'Google GKE', where: 'GCP · europe-west1', logo: 'gke', boxes: 4 },
+  { distro: 'Azure AKS', where: 'Azure · eastus', logo: 'aks', boxes: 5 },
+  { distro: 'k3s', where: 'On-prem · edge', logo: 'k3s', boxes: 3 },
 ]
 
 const boxStates: DevboxStatus[] = [
@@ -813,6 +808,22 @@ const boxStates: DevboxStatus[] = [
   'needsYou',
   'snapshotting',
 ]
+
+function PluralMark({ size = 20 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 6 64 66"
+      aria-hidden="true"
+      className="fill-logo-mark shrink-0"
+    >
+      <path d="M31.82 51.34a12.04 12.04 0 1 0 0-24.07 12.04 12.04 0 0 0 0 24.07z" />
+      <path d="M20.06 71.31v-9.87h31.85a2.04 2.04 0 0 0 2.03-2.05V7.31H64v59.92c0 4.08-4.3 4.08-4.3 4.08z" />
+      <path d="M43.94 7.31v9.87H12.09a2.04 2.04 0 0 0-2.03 2.05v52.08H0V11.39c0-4.08 4.3-4.08 4.3-4.08z" />
+    </svg>
+  )
+}
 
 /** Self-hosted control plane managing Devbox clusters in any environment. */
 export function SelfHostedDiagram() {
@@ -825,12 +836,9 @@ export function SelfHostedDiagram() {
         />
         Your network
       </div>
+
       <div className="border-accent/50 bg-accent-tint flex items-center gap-3 rounded-xs border px-3 py-2.5">
-        <Icon
-          path={devboxIcons.layers}
-          size={20}
-          className="text-accent-ink"
-        />
+        <PluralMark size={22} />
         <span className="flex flex-col">
           <span className="text-ink">Plural control plane</span>
           <span className="text-muted text-[11px]">
@@ -839,62 +847,74 @@ export function SelfHostedDiagram() {
         </span>
         <span className="text-accent-ink ml-auto text-[11px]">self-hosted</span>
       </div>
+
       <div
         aria-hidden="true"
-        className="grid grid-cols-2"
+        className="text-muted flex items-center justify-center gap-2 py-1.5 text-[10.5px]"
       >
-        {[0, 1].map((i) => (
-          <div
-            key={i}
-            className="border-accent/40 mx-auto h-5 border-l border-dashed"
-          />
-        ))}
+        <span className="border-accent/40 h-4 border-l border-dashed" />
+        manages
+        <span className="border-accent/40 h-4 border-l border-dashed" />
       </div>
-      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-        {clusters.map((cluster) => (
-          <div
-            key={cluster.name}
-            className="border-line-strong bg-canvas flex flex-col gap-2.5 rounded-xs border p-3"
-          >
-            <div className="flex items-center gap-2">
-              <span className="border-line-strong bg-surface text-ink flex size-7 items-center justify-center rounded-xs border">
-                <Icon
-                  path={cluster.icon}
-                  size={15}
+
+      <div className="border-line-strong rounded-xs border border-dashed p-2.5">
+        <div className="flex items-center gap-2 px-0.5 pb-2.5">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/distros/k8s.svg"
+            alt=""
+            width={18}
+            height={18}
+          />
+          <span className="text-ink">Your Kubernetes clusters</span>
+          <span className="text-muted hidden text-[11px] sm:inline">
+            · any cloud, data center, or edge
+          </span>
+        </div>
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {clusters.map((cluster) => (
+            <div
+              key={cluster.distro}
+              className="border-line-strong bg-canvas flex flex-col gap-2.5 rounded-xs border p-2.5"
+            >
+              <div className="flex items-center gap-2.5">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`/images/distros/${cluster.logo}.svg`}
+                  alt=""
+                  width={26}
+                  height={26}
+                  className="shrink-0"
                 />
-              </span>
-              <span className="flex min-w-0 flex-col">
-                <span className="text-ink">{cluster.where}</span>
-                <span className="text-muted truncate text-[11px]">
-                  {cluster.name} · Kubernetes
+                <span className="flex min-w-0 flex-col">
+                  <span className="text-ink">{cluster.distro}</span>
+                  <span className="text-muted truncate text-[11px]">
+                    {cluster.where}
+                  </span>
                 </span>
-              </span>
-            </div>
-            <div className="bg-code border-code-line flex flex-col gap-2 rounded-xs border p-2.5">
-              <span className="text-code-dim flex items-center gap-1.5 text-[11px]">
-                <Icon
-                  path={devboxIcons.layers}
-                  size={12}
-                  className="text-syntax-violet"
-                />
-                Plural + Agent Substrate
-              </span>
-              <div
-                className="flex flex-wrap gap-1.5"
-                aria-label={`${cluster.boxes} Devboxes`}
-              >
-                {boxStates.slice(0, cluster.boxes).map((state, i) => (
-                  <DevboxStatusIcon
-                    key={i}
-                    status={state}
-                    size={14}
-                  />
-                ))}
+              </div>
+              <div className="bg-code border-code-line flex flex-col gap-2 rounded-xs border p-2">
+                <span className="text-code-dim text-[10.5px]">
+                  Plural + Agent Substrate
+                </span>
+                <div
+                  className="flex flex-wrap gap-1.5"
+                  aria-label={`${cluster.boxes} Devboxes`}
+                >
+                  {boxStates.slice(0, cluster.boxes).map((state, i) => (
+                    <DevboxStatusIcon
+                      key={i}
+                      status={state}
+                      size={13}
+                    />
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
+
       <div className="text-muted mt-3 flex items-center gap-2 text-[11px]">
         <span className="bg-code rounded-[3px] p-0.5">
           <DevboxStatusIcon

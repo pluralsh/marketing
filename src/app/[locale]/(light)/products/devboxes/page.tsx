@@ -102,8 +102,8 @@ export default function DevboxesPage() {
         className="flex flex-col gap-[clamp(40px,5vw,64px)]"
       >
         <SectionHeading
-          eyebrow="Long-running work"
-          title="Autonomous, but safe"
+          eyebrow="Work for hours without issue"
+          title="Safe autonomy"
           description="Hand off a four-hour fuzz run, close your laptop, and come back to a pull request. You decide how often an agent stops to ask, from every action to never, and the sandbox keeps the work contained either way."
         />
         <FeatureRow media={<DevboxFleetMock />}>

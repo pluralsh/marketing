@@ -9,7 +9,7 @@ export const devboxAnchors = [
   },
   {
     eyebrow: '02',
-    title: 'Autonomous, but safe',
+    title: 'Safe autonomy',
     body: 'Agents work for hours in a microVM sandbox with egress controls, with as many approvals as you want.',
     href: '#autonomy',
   },
