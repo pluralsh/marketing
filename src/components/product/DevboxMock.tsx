@@ -1,3 +1,32 @@
+import {
+  AddIcon,
+  AiSparkleOutlineIcon,
+  ArrowLeftIcon,
+  CatalogIcon,
+  CliIcon,
+  CloseIcon,
+  CostManagementIcon,
+  CpuIcon,
+  DropdownArrowIcon,
+  ExpandIcon,
+  FlowIcon,
+  FolderIcon,
+  GearTrainIcon,
+  GitCompareIcon,
+  GitPullIcon,
+  HelpIcon,
+  InfoIcon,
+  KubernetesAltIcon,
+  MonitorIcon,
+  MoreIcon,
+  PrOpenIcon,
+  RamIcon,
+  ReloadIcon,
+  SelectElementIcon,
+  StackIcon,
+  WarningShieldIcon,
+  WorkbenchIcon,
+} from '@/components/product/consoleIcons'
 import { Icon } from '@/components/ui/Icon'
 import { cn } from '@/utils/cn'
 
@@ -8,23 +37,12 @@ import { cn } from '@/utils/cn'
  */
 
 export const devboxIcons = {
-  files:
-    'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
-  pr: 'M8 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0 M8 19a2 2 0 1 1-4 0 2 2 0 0 1 4 0 M20 19a2 2 0 1 1-4 0 2 2 0 0 1 4 0 M6 7v10 M18 17V9a3 3 0 0 0-3-3h-4 M13 4l-2 2 2 2',
-  git: 'M8 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0 M8 19a2 2 0 1 1-4 0 2 2 0 0 1 4 0 M20 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0 M6 7v10 M18 9c0 4-6 4-11 8',
-  terminal: 'M4 17l6-5-6-5 M12 19h8',
-  browser: 'M3 4h18v12H3z M8 20h8 M12 16v4',
-  cloud: 'M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 17.8 9.2 4.5 4.5 0 0 1 17.5 18z',
-  server: 'M4 4h16v6H4z M4 14h16v6H4z M8 7h.01 M8 17h.01',
-  chip: 'M7 7h10v10H7z M10 3v4 M14 3v4 M10 17v4 M14 17v4 M3 10h4 M3 14h4 M17 10h4 M17 14h4',
   shield: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4',
   moon: 'M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z',
   globe:
     'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M3 12h18 M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3',
-  layers: 'M12 3l9 5-9 5-9-5z M3 13l9 5 9-5',
   chevron: 'M6 9l6 6 6-6',
   check: 'M5 12l5 5 9-10',
-  plus: 'M12 5v14 M5 12h14',
 }
 
 export type DevboxStatus =
@@ -139,17 +157,42 @@ export function OpenAIMark({ size = 12 }: { size?: number }) {
   )
 }
 
-const railItems = [
-  { key: 'files', label: 'Files' },
-  { key: 'pr', label: 'Pull requests' },
-  { key: 'git', label: 'Changes' },
-  { key: 'terminal', label: 'Terminal' },
-  { key: 'browser', label: 'Browser' },
-] as const
+/*
+ * Console dark-theme colors (design-system colors-base grey/green/etc.), so the
+ * mocks read as the real product rather than a generic code window.
+ */
+const ui = {
+  nav: 'bg-[#0E1015]',
+  panel: 'bg-[#12151B]',
+  raised: 'bg-[#1B1F27]',
+  selected: 'bg-[#21242C]',
+  border: 'border-[#2A2E37]',
+  text: 'text-[#E3E4E7]',
+  light: 'text-[#C5C9D2]',
+  xlight: 'text-[#A1A5B0]',
+  success: 'text-[#99F5D5]',
+}
 
-type RailKey = (typeof railItems)[number]['key']
+type RailKey = 'files' | 'changes' | 'prs' | 'terminal' | 'browser'
 
-/** The tab strip above the Devbox tool panes. */
+const railItems: { key: RailKey; label: string; icon: React.ReactNode }[] = [
+  { key: 'files', label: 'Files', icon: <FolderIcon size={15} /> },
+  { key: 'changes', label: 'Changes', icon: <GitCompareIcon size={15} /> },
+  {
+    key: 'prs',
+    label: 'Pull requests',
+    icon: (
+      <PrOpenIcon
+        size={15}
+        className="text-[#99F5D5]"
+      />
+    ),
+  },
+  { key: 'terminal', label: 'Terminal', icon: <CliIcon size={15} /> },
+  { key: 'browser', label: 'Browser', icon: <MonitorIcon size={15} /> },
+]
+
+/** The tab strip above the Devbox tool panes, as in the console. */
 function ToolTabs({
   active,
   right,
@@ -158,35 +201,40 @@ function ToolTabs({
   right?: React.ReactNode
 }) {
   return (
-    <div className="border-code-line flex items-center gap-1 border-b px-3 py-2">
+    <div
+      className={cn(
+        'flex items-center gap-1 border-b px-3 py-2',
+        ui.border,
+        ui.xlight
+      )}
+    >
       {railItems.map((item) =>
         item.key === active ? (
           <span
             key={item.key}
-            className="border-code-line bg-code-panel text-code-text flex items-center gap-2 rounded-xs border px-2.5 py-1 font-sans text-xs"
+            className={cn(
+              'flex items-center gap-2 rounded-[3px] border px-2.5 py-1 font-sans text-xs',
+              ui.raised,
+              ui.border,
+              ui.text
+            )}
           >
-            <Icon
-              path={devboxIcons[item.key]}
-              size={14}
-            />
+            {item.icon}
             {item.label}
           </span>
         ) : (
           <span
             key={item.key}
-            className={cn(
-              'px-2 py-1',
-              item.key === 'git' ? 'text-syntax-green' : 'text-code-muted'
-            )}
+            className="flex px-2 py-1"
           >
-            <Icon
-              path={devboxIcons[item.key]}
-              size={14}
-            />
+            {item.icon}
           </span>
         )
       )}
-      {right && <span className="ml-auto">{right}</span>}
+      <span className="ml-auto flex items-center gap-3">
+        {right}
+        <CloseIcon size={13} />
+      </span>
     </div>
   )
 }
@@ -198,7 +246,10 @@ function PaneFrame({
   return (
     <div
       className={cn(
-        'bg-code text-code-text border-code-line shadow-window flex flex-col overflow-hidden rounded-sm border font-mono text-[12px] leading-[1.6]',
+        'shadow-window flex flex-col overflow-hidden rounded-sm border font-mono text-[12px] leading-[1.6]',
+        ui.nav,
+        ui.border,
+        ui.text,
         className
       )}
     >
@@ -207,215 +258,449 @@ function PaneFrame({
   )
 }
 
+/** The instance selector's status dot: green while running. */
+function StatusDot() {
+  return (
+    <span
+      aria-hidden="true"
+      className="size-2.5 shrink-0 rounded-full bg-[#99F5D5] shadow-[0_0_0_3px_rgba(153,245,213,0.2)]"
+    />
+  )
+}
+
+const consoleNav = [
+  WorkbenchIcon,
+  GitPullIcon,
+  StackIcon,
+  FlowIcon,
+  CatalogIcon,
+  KubernetesAltIcon,
+  AiSparkleOutlineIcon,
+  WarningShieldIcon,
+  CostManagementIcon,
+  GearTrainIcon,
+]
+
 const sessions = [
   {
     group: 'Running',
-    count: 2,
     items: [
       {
         title: 'Fuzz the ledger parser for 4h',
         harness: 'Claude Code',
-        when: '3h ago',
+        when: '3 hours ago',
         active: true,
       },
       {
         title: 'Upgrade payments-api to Go 1.25',
         harness: 'Codex',
-        when: '12m ago',
+        when: '12 minutes ago',
       },
     ],
   },
   {
     group: 'Completed',
-    count: 1,
     items: [
       {
         title: 'Fix flaky checkout e2e test',
         harness: 'OpenCode',
-        when: '2h ago',
+        when: '2 hours ago',
+        pr: true,
       },
     ],
   },
 ]
 
-/** The main Devbox view: sessions sidebar, transcript, and composer. */
+function HarnessMark({ harness }: { harness: string }) {
+  if (harness === 'Claude Code') return <ClaudeMark size={11} />
+  if (harness === 'Codex') return <OpenAIMark size={11} />
+  return null
+}
+
+function Chip({
+  children,
+  className,
+}: React.PropsWithChildren<{ className?: string }>) {
+  return (
+    <span
+      className={cn(
+        'flex items-center gap-1.5 rounded-[3px] border px-2.5 py-1',
+        ui.border,
+        ui.raised,
+        ui.light,
+        className
+      )}
+    >
+      {children}
+    </span>
+  )
+}
+
+/** The main Devbox view: console nav, sessions sidebar, transcript, composer. */
 export function DevboxSessionMock() {
   return (
     <PaneFrame className="font-sans text-[13px]">
-      <div className="border-code-line text-code-muted flex flex-wrap items-center gap-2 border-b px-4 py-2.5 text-xs">
-        {['all projects', 'workbenches', 'payments', 'devboxes'].map(
-          (crumb) => (
-            <span
-              key={crumb}
-              className="flex items-center gap-2"
-            >
-              {crumb}
-              <span className="text-code-line">/</span>
-            </span>
-          )
-        )}
-        <span className="text-code-text">fancy-river</span>
-      </div>
-      <div className="flex min-h-[460px]">
-        <aside className="border-code-line hidden w-[250px] shrink-0 flex-col gap-3 border-r p-3 md:flex">
-          <div className="border-code-line bg-code-panel flex items-center gap-2 rounded-xs border px-3 py-2">
-            <DevboxStatusIcon status="running" />
-            <span className="text-code-text">fancy-river</span>
-            <Icon
-              path={devboxIcons.chevron}
-              size={14}
-              className="text-code-muted ml-auto"
+      <div className="flex min-h-[520px]">
+        {/* Console navigation */}
+        <nav
+          aria-hidden="true"
+          className={cn(
+            'hidden w-[52px] shrink-0 flex-col items-center gap-1 border-r py-3 lg:flex',
+            ui.border,
+            ui.xlight
+          )}
+        >
+          <span className="mb-2">
+            <PluralMark
+              size={20}
+              className="fill-[#E3E4E7]"
             />
-          </div>
-          <div className="text-code-muted flex items-center justify-between px-1 text-xs">
-            <span>Sessions</span>
-            <span className="text-code-dim">+ New session</span>
-          </div>
-          {sessions.map((group) => (
-            <div
-              key={group.group}
-              className="flex flex-col gap-1"
+          </span>
+          {consoleNav.map((NavIcon, i) => (
+            <span
+              key={i}
+              className={cn(
+                'flex size-9 items-center justify-center rounded-[3px]',
+                i === 0 && cn(ui.selected, ui.text)
+              )}
             >
-              <div className="bg-code-panel text-code-text flex items-center gap-2 rounded-xs px-3 py-1.5 text-xs">
-                {group.group === 'Running' ? (
-                  <span className="border-syntax-violet size-3 animate-spin rounded-full border-2 border-r-transparent" />
-                ) : (
-                  <Icon
-                    path={devboxIcons.check}
-                    size={12}
-                    className="text-syntax-green"
-                  />
-                )}
-                {group.group}
-                <span className="text-code-muted">{group.count}</span>
-              </div>
-              {group.items.map((item) => (
-                <div
-                  key={item.title}
-                  className={cn(
-                    'rounded-xs px-3 py-2',
-                    'active' in item && item.active && 'bg-code-line/60'
-                  )}
-                >
-                  <div className="text-code-text truncate">{item.title}</div>
-                  <div className="text-code-muted flex items-center gap-1.5 text-[11px]">
-                    {item.harness === 'Claude Code' ? (
-                      <ClaudeMark size={10} />
-                    ) : item.harness === 'Codex' ? (
-                      <OpenAIMark size={10} />
-                    ) : null}
-                    {item.harness} · {item.when}
-                  </div>
-                </div>
-              ))}
-            </div>
+              <NavIcon size={16} />
+            </span>
           ))}
-        </aside>
+          <span className="mt-auto flex size-9 items-center justify-center">
+            <HelpIcon size={16} />
+          </span>
+        </nav>
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <div className="border-code-line text-code-muted flex flex-wrap items-center gap-x-3 gap-y-1 border-b px-4 py-2.5 text-xs">
-            <span className="text-code-text text-[13px]">
-              devbox-vm / fancy-river
+          {/* Breadcrumbs */}
+          <div
+            className={cn(
+              'flex items-center gap-2 border-b px-4 py-2.5 text-xs',
+              ui.border,
+              ui.xlight
+            )}
+          >
+            <span className="flex min-w-0 flex-wrap items-center gap-x-2">
+              {['all projects', 'workbenches', 'payments', 'devboxes'].map(
+                (crumb) => (
+                  <span
+                    key={crumb}
+                    className="flex items-center gap-2"
+                  >
+                    {crumb}
+                    <span className="text-[#5D626F]">/</span>
+                  </span>
+                )
+              )}
+              <span className={ui.text}>fancy-river</span>
             </span>
-            <span>Up 3h 14m</span>
-            <span className="hidden sm:inline">4 CPU · 12Gi · 50Gi</span>
-            <span>2 sessions running</span>
+            <span
+              className={cn(
+                'ml-auto hidden rounded-[3px] border px-2 py-0.5 sm:inline',
+                ui.border
+              )}
+            >
+              ⌘K
+            </span>
           </div>
 
-          <div className="flex flex-1 flex-col gap-3 px-4 py-4 sm:px-5">
-            <div className="border-code-line bg-code-panel text-code-text ml-auto max-w-[85%] rounded-xs border px-3.5 py-2.5">
-              Fuzz the ledger parser for 4 hours. Fix anything it finds and open
-              a PR when it’s done.
-            </div>
-            <p className="text-code-dim m-0">
-              Three hours in, the fuzzer has found one crasher:
-            </p>
-            <ul className="text-code-dim m-0 flex list-disc flex-col gap-1 pl-5">
-              <li>
-                <span className="text-code-text">Cause:</span> an amount of{' '}
-                <code className="bg-code-panel rounded-xs px-1 font-mono text-[12px]">
-                  -0.00
-                </code>{' '}
-                panics in{' '}
-                <code className="font-mono text-[12px]">parseAmount</code>
-              </li>
-              <li>
-                <span className="text-code-text">Fix:</span> normalize negative
-                zero before conversion, with a regression test
-              </li>
-            </ul>
-            <div className="border-code-line overflow-hidden rounded-xs border font-mono text-[12px]">
-              <div className="border-code-line border-b px-3 py-2">
-                <span className="text-code-muted">$ </span>
-                <span className="text-syntax-amber">go test</span>{' '}
-                <span className="text-syntax-violet">-fuzz</span>
-                =FuzzLedgerParse{' '}
-                <span className="text-syntax-violet">-fuzztime</span>=4h
-                ./ledger
-              </div>
-              <div className="text-code-dim px-3 py-2">
-                fuzz: elapsed: 3h12m, execs: 418M, new interesting: 37
-              </div>
-            </div>
-            <p className="text-code-dim m-0">
-              The fix is committed. I’ll let the fuzzer run the full 4 hours,
-              then open the pull request.
-            </p>
-          </div>
-
-          <div className="border-code-line m-3 mt-0 rounded-xs border p-3">
-            <div className="text-code-muted pb-3">
-              Message the agent, / for commands or @ for files
-            </div>
-            <div className="flex flex-wrap items-center gap-1.5 text-xs">
-              <span className="border-code-line text-code-dim flex items-center gap-1.5 rounded-xs border px-2 py-1">
-                <ClaudeMark size={11} />
-                Claude Code
-              </span>
-              <span className="border-code-line text-code-dim hidden items-center gap-1.5 rounded-xs border px-2 py-1 sm:flex">
-                claude-opus-5-5
-              </span>
-              <span className="border-code-line text-code-dim flex items-center gap-1.5 rounded-xs border px-2 py-1">
-                <span
-                  aria-hidden="true"
-                  className="flex gap-px"
+          <div className="flex min-h-0 flex-1">
+            {/* Sessions sidebar */}
+            <aside
+              className={cn(
+                'hidden w-[248px] shrink-0 flex-col border-r md:flex',
+                ui.border,
+                ui.panel
+              )}
+            >
+              <div className="p-3">
+                <div
+                  className={cn(
+                    'flex items-center gap-2.5 rounded-[3px] border px-3 py-2',
+                    ui.border,
+                    ui.raised
+                  )}
                 >
-                  {[0, 1, 2].map((i) => (
-                    <span
-                      key={i}
-                      className="bg-syntax-amber h-2.5 w-[3px]"
-                    />
-                  ))}
+                  <StatusDot />
+                  <span className={ui.text}>fancy-river</span>
+                  <DropdownArrowIcon
+                    size={12}
+                    className={cn('ml-auto', ui.light)}
+                  />
+                </div>
+              </div>
+              <div
+                className={cn(
+                  'flex items-center justify-between px-4 pb-2 text-xs',
+                  ui.xlight
+                )}
+              >
+                <span>Sessions</span>
+                <span className={cn('flex items-center gap-1.5', ui.light)}>
+                  <AddIcon size={11} />
+                  New session
                 </span>
-                Autonomy
-              </span>
+              </div>
+              {sessions.map((group) => (
+                <div
+                  key={group.group}
+                  className="flex flex-col pb-2"
+                >
+                  <div
+                    className={cn(
+                      'mx-2 flex items-center gap-2 rounded-[3px] px-3 py-2 text-xs',
+                      ui.raised,
+                      ui.text
+                    )}
+                  >
+                    <DropdownArrowIcon
+                      size={10}
+                      className={ui.xlight}
+                    />
+                    {group.group === 'Running' ? (
+                      <span className="size-3 animate-spin rounded-full border-[1.5px] border-[#99DAFF] border-r-transparent" />
+                    ) : (
+                      <span className="flex size-3.5 items-center justify-center rounded-full border border-[#99F5D5] text-[#99F5D5]">
+                        <Icon
+                          path={devboxIcons.check}
+                          size={9}
+                          strokeWidth={2.5}
+                        />
+                      </span>
+                    )}
+                    <span className="font-medium">{group.group}</span>
+                    <span className={ui.xlight}>{group.items.length}</span>
+                  </div>
+                  {group.items.map((item) => (
+                    <div
+                      key={item.title}
+                      className={cn(
+                        'flex items-center gap-2 px-4 py-2',
+                        'active' in item && item.active && 'bg-[#171A21]'
+                      )}
+                    >
+                      <span className="min-w-0 flex-1">
+                        <span className={cn('block truncate', ui.text)}>
+                          {item.title}
+                        </span>
+                        <span
+                          className={cn(
+                            'flex items-center gap-1.5 text-[11px]',
+                            ui.xlight
+                          )}
+                        >
+                          <HarnessMark harness={item.harness} />
+                          {item.harness} · {item.when}
+                        </span>
+                      </span>
+                      {'pr' in item && item.pr && (
+                        <PrOpenIcon
+                          size={13}
+                          className="text-[#99F5D5]"
+                        />
+                      )}
+                      <MoreIcon
+                        size={13}
+                        className={ui.xlight}
+                      />
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </aside>
+
+            {/* Main transcript */}
+            <div className="flex min-w-0 flex-1 flex-col">
+              <div
+                className={cn(
+                  'flex flex-wrap items-center gap-x-3 gap-y-1 border-b px-5 py-2.5 text-xs',
+                  ui.border,
+                  ui.xlight
+                )}
+              >
+                <span className={cn('text-[13px]', ui.text)}>
+                  devbox-vm / <span className="font-medium">fancy-river</span>
+                </span>
+                <InfoIcon size={12} />
+                <span>Up 3h 14m</span>
+                <span className="hidden items-center gap-3 sm:flex">
+                  <span className="flex items-center gap-1">
+                    <CpuIcon size={12} />4
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <RamIcon size={12} />
+                    12Gi
+                  </span>
+                  <span>50Gi</span>
+                </span>
+                <MoreIcon
+                  size={13}
+                  className="ml-auto"
+                />
+              </div>
+
+              <div className="flex flex-1 flex-col gap-3 px-5 py-4">
+                <div
+                  className={cn(
+                    'ml-auto max-w-[85%] rounded-[3px] border px-3.5 py-2.5',
+                    ui.border,
+                    ui.panel,
+                    ui.text
+                  )}
+                >
+                  Fuzz the ledger parser for 4 hours. Fix anything it finds and
+                  open a PR when it’s done.
+                </div>
+                <p className={cn('m-0', ui.light)}>
+                  Three hours in, the fuzzer has found one crasher:
+                </p>
+                <ul
+                  className={cn(
+                    'm-0 flex list-disc flex-col gap-1 pl-5',
+                    ui.light
+                  )}
+                >
+                  <li>
+                    <span className={cn('font-medium', ui.text)}>Cause:</span>{' '}
+                    an amount of{' '}
+                    <code
+                      className={cn(
+                        'rounded-[3px] px-1 font-mono text-[12px]',
+                        ui.raised
+                      )}
+                    >
+                      -0.00
+                    </code>{' '}
+                    panics in{' '}
+                    <code className="font-mono text-[12px]">parseAmount</code>
+                  </li>
+                  <li>
+                    <span className={cn('font-medium', ui.text)}>Fix:</span>{' '}
+                    normalize negative zero before conversion, with a regression
+                    test
+                  </li>
+                </ul>
+                <div
+                  className={cn(
+                    'overflow-hidden rounded-[3px] border font-mono text-[12px]',
+                    ui.border
+                  )}
+                >
+                  <div className={cn('border-b px-3 py-2', ui.border)}>
+                    <span className={ui.xlight}>$ </span>
+                    <span className="text-syntax-amber">go test</span>{' '}
+                    <span className="text-syntax-violet">-fuzz</span>
+                    =FuzzLedgerParse{' '}
+                    <span className="text-syntax-violet">-fuzztime</span>=4h
+                    ./ledger
+                  </div>
+                  <div className={cn('px-3 py-2', ui.light)}>
+                    fuzz: elapsed: 3h12m, execs: 418M, new interesting: 37
+                  </div>
+                </div>
+                <p className={cn('m-0', ui.light)}>
+                  The fix is committed. I’ll let the fuzzer run the full 4
+                  hours, then open the pull request.
+                </p>
+              </div>
+
+              {/* Composer */}
+              <div
+                className={cn(
+                  'm-4 mt-0 rounded-[3px] border p-3',
+                  ui.border,
+                  ui.panel
+                )}
+              >
+                <div className={cn('pb-4', ui.xlight)}>
+                  Message the agent, / for commands or @ for files
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                  <span className={cn('px-1', ui.light)}>
+                    <AddIcon size={12} />
+                  </span>
+                  <Chip>
+                    <ClaudeMark size={11} />
+                    Claude Code
+                  </Chip>
+                  <Chip className="hidden sm:flex">
+                    <ClaudeMark size={11} />
+                    claude-opus-5-5
+                    <DropdownArrowIcon size={9} />
+                  </Chip>
+                  <Chip className="hidden xl:flex">
+                    Effort: Default
+                    <DropdownArrowIcon size={9} />
+                  </Chip>
+                  <Chip>
+                    <AutonomyBars level={3} />
+                    Autonomy
+                  </Chip>
+                </div>
+              </div>
+            </div>
+
+            {/* Tool rail */}
+            <div
+              className={cn(
+                'hidden flex-col items-center gap-5 border-l px-3.5 py-4 sm:flex',
+                ui.border,
+                ui.xlight
+              )}
+            >
+              {railItems.map((item) => (
+                <span key={item.key}>{item.icon}</span>
+              ))}
             </div>
           </div>
-        </div>
-
-        <div className="border-code-line text-code-muted hidden flex-col items-center gap-4 border-l px-3 py-4 sm:flex">
-          {railItems.map((item) => (
-            <Icon
-              key={item.key}
-              path={devboxIcons[item.key]}
-              size={16}
-              className={item.key === 'git' ? 'text-syntax-green' : undefined}
-            />
-          ))}
         </div>
       </div>
     </PaneFrame>
   )
 }
 
-const repos = [
-  'AGENTS.md',
-  'ledger-sdk',
-  'payments-api',
-  'payments-web',
-  'infra-gitops',
-  'docker-compose.yml',
+function AutonomyBars({ level }: { level: number }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="flex gap-[2px]"
+    >
+      {Array.from({ length: level }, (_, i) => (
+        <span
+          key={i}
+          className="h-3 w-1 bg-[#F5A54C]"
+        />
+      ))}
+    </span>
+  )
+}
+
+const lsOutput: { name: string; kind: 'file' | 'agent' | 'dir' }[] = [
+  { name: 'AGENTS.md', kind: 'file' },
+  { name: 'ledger-sdk', kind: 'dir' },
+  { name: 'CLAUDE.md', kind: 'agent' },
+  { name: 'payments-api', kind: 'dir' },
+  { name: 'Project.md', kind: 'file' },
+  { name: 'payments-web', kind: 'dir' },
+  { name: 'docker-compose.yml', kind: 'file' },
+  { name: 'infra-gitops', kind: 'dir' },
 ]
+
+const lsColor = {
+  file: 'text-[#E3E4E7]',
+  agent: 'text-[#5CE1E6]',
+  dir: 'text-[#6E74F6]',
+}
+
+function Prompt({ children }: React.PropsWithChildren) {
+  return (
+    <div>
+      <span className="text-[#7CF06B]">➜</span>{' '}
+      <span className="text-[#5CE1E6]">~</span> {children}
+    </div>
+  )
+}
 
 /** The Devbox terminal tab: a shell in the multi-repo workspace. */
 export function DevboxTerminalMock({ className }: { className?: string }) {
@@ -424,101 +709,160 @@ export function DevboxTerminalMock({ className }: { className?: string }) {
       <ToolTabs
         active="terminal"
         right={
-          <span className="border-code-line text-syntax-green rounded-xs border px-2 py-0.5 font-sans text-[11px]">
+          <span
+            className={cn(
+              'rounded-[3px] border px-2 py-0.5 font-sans text-[11px]',
+              ui.border,
+              ui.raised,
+              ui.success
+            )}
+          >
             connected
           </span>
         }
       />
-      <div className="border-code-line flex gap-1 border-b px-3 py-1.5 text-[11px]">
-        <span className="border-syntax-violet/60 text-code-dim rounded-xs border px-2 py-0.5">
-          ›_ zsh dev
+      <div
+        className={cn(
+          'flex items-center gap-1 border-b px-3 py-1.5 font-sans text-[11px]',
+          ui.border,
+          ui.xlight
+        )}
+      >
+        <span className="flex items-center gap-2 rounded-[2px] border border-[#99DAFF]/70 px-2 py-0.5 text-[#C5C9D2]">
+          <CliIcon size={10} />
+          zsh dev
+          <CloseIcon size={8} />
         </span>
-        <span className="text-code-muted px-2 py-0.5">›_ zsh dev</span>
+        <span className="flex items-center gap-2 px-2 py-0.5">
+          <CliIcon size={10} />
+          zsh dev
+          <CloseIcon size={8} />
+        </span>
+        <span className="px-1.5">
+          <AddIcon size={10} />
+        </span>
       </div>
-      <div className="flex flex-1 flex-col gap-0.5 bg-black p-4">
-        <div>
-          <span className="text-syntax-green">→</span>{' '}
-          <span className="text-syntax-teal">~</span> ls
-        </div>
-        <div className="grid grid-cols-2 gap-x-6">
-          {repos.map((repo) => (
+      <div className="flex flex-1 flex-col bg-black p-4">
+        <Prompt>ls</Prompt>
+        <div className="grid grid-cols-[auto_auto] justify-start gap-x-8">
+          {lsOutput.map((entry) => (
             <span
-              key={repo}
-              className={
-                repo.includes('.')
-                  ? repo === 'AGENTS.md'
-                    ? 'text-code-text'
-                    : 'text-syntax-teal'
-                  : 'text-[#8b8ff9]'
-              }
+              key={entry.name}
+              className={cn(
+                lsColor[entry.kind],
+                entry.kind !== 'file' && 'font-semibold'
+              )}
             >
-              {repo}
+              {entry.name}
             </span>
           ))}
         </div>
         <div className="mt-2">
-          <span className="text-syntax-green">→</span>{' '}
-          <span className="text-syntax-teal">~</span> docker compose up -d
+          <Prompt>docker compose up -d</Prompt>
         </div>
         {['postgres', 'redis', 'payments-api', 'payments-web'].map((svc) => (
           <div
             key={svc}
-            className="text-code-dim"
+            className={ui.light}
           >
-            ✔ Container {svc}{' '}
-            <span className="text-syntax-green">Started</span>
+            ✔ Container {svc} <span className="text-[#7CF06B]">Started</span>
           </div>
         ))}
         <div className="mt-2">
-          <span className="text-syntax-green">→</span>{' '}
-          <span className="text-syntax-teal">~</span>{' '}
-          <span className="bg-code-dim inline-block h-3.5 w-1.5 align-middle" />
+          <Prompt>
+            <span className="inline-block h-3.5 w-1.5 bg-[#C5C9D2] align-middle" />
+          </Prompt>
         </div>
       </div>
     </PaneFrame>
   )
 }
 
-/** The Devbox browser tab: a real browser streamed from the VM. */
+/** The Devbox browser tab: a Chromium desktop streamed from the VM. */
 export function DevboxBrowserMock({ className }: { className?: string }) {
   return (
     <PaneFrame className={className}>
       <ToolTabs active="browser" />
-      <div className="flex flex-1 items-center bg-[radial-gradient(#2a2e37_1px,transparent_1px)] bg-size-[10px_10px] p-4 sm:p-6">
-        <div className="w-full overflow-hidden rounded-[6px] font-sans shadow-lg">
-          <div className="flex items-center gap-2 bg-[#dbe4f7] px-3 pt-2">
-            <span className="rounded-t-[6px] bg-white px-3 py-1.5 text-[11px] text-[#1f2937]">
-              localhost:3000/checkout
+      <div
+        className={cn(
+          'flex items-center justify-end gap-4 border-b px-4 py-2',
+          ui.border,
+          ui.light
+        )}
+      >
+        <SelectElementIcon size={14} />
+        <ArrowLeftIcon size={14} />
+        <ExpandIcon size={13} />
+      </div>
+      <div className="relative flex flex-1 flex-col items-center justify-center bg-[#2B2D31] bg-[radial-gradient(circle_at_85%_100%,rgba(77,124,173,0.55),transparent_45%)] px-4 pt-5 pb-3 sm:px-7">
+        <div className="w-full overflow-hidden rounded-[8px] font-sans shadow-[0_10px_30px_rgba(0,0,0,0.45)]">
+          {/* Chrome tab strip */}
+          <div className="flex items-end gap-1 bg-[#D3E3FD] px-2 pt-1.5">
+            <span className="mb-1 flex size-5 items-center justify-center rounded-[5px] bg-[#C2D7F7] text-[#1F1F1F]">
+              <DropdownArrowIcon size={8} />
+            </span>
+            <span className="flex min-w-0 flex-1 items-center gap-1.5 rounded-t-[8px] bg-white px-2.5 py-1.5 text-[10.5px] text-[#1F1F1F]">
+              <Icon
+                path={devboxIcons.globe}
+                size={11}
+              />
+              <span className="truncate">localhost:3000</span>
+              <span className="ml-auto pl-1">×</span>
+            </span>
+            <span className="hidden min-w-0 flex-1 items-center gap-1.5 px-2.5 py-1.5 text-[10.5px] text-[#444746] sm:flex">
+              <span className="flex size-3 items-center justify-center rounded-[2px] bg-[#444746] text-white">
+                <PluralMark
+                  size={8}
+                  className="fill-white"
+                />
+              </span>
+              <span className="truncate">Plural Console</span>
+              <span className="ml-auto pl-1">×</span>
+            </span>
+            <span className="mb-1 px-1.5 text-[13px] leading-none text-[#444746]">
+              +
             </span>
           </div>
-          <div className="flex items-center gap-2 bg-white px-3 py-1.5">
-            <span className="text-[13px] text-[#6b7280]">← → ⟳</span>
-            <span className="flex-1 rounded-full border border-[#3b5bdb] px-3 py-0.5 text-[11px] text-[#1f2937]">
-              localhost:3000/checkout
+          {/* Chrome toolbar */}
+          <div className="flex items-center gap-2.5 bg-white px-2.5 py-1.5 text-[#444746]">
+            <span className="text-[12px]">←</span>
+            <span className="text-[12px] text-[#BDC1C6]">→</span>
+            <ReloadIcon size={10} />
+            <span className="flex min-w-0 flex-1 items-center gap-2 rounded-full bg-[#E9EEF6] px-3 py-1 text-[10.5px] text-[#1F1F1F]">
+              <InfoIcon size={10} />
+              <span className="truncate">localhost:3000/checkout</span>
+              <span className="ml-auto text-[#444746]">☆</span>
             </span>
+            <span className="size-3.5 rounded-full border-[1.5px] border-[#0B57D0]" />
+            <span className="leading-none">⋮</span>
           </div>
-          <div className="flex flex-col gap-2.5 bg-[#1d1f25] p-4">
-            <div className="text-code-text text-sm">Checkout</div>
+          {/* Page under test */}
+          <div className="flex flex-col gap-2.5 bg-[#1D1F25] p-4">
+            <div className="text-sm text-[#E3E4E7]">Checkout</div>
             {[
               ['Ledger Pro · annual', '$1,200.00'],
               ['Tax', '$96.00'],
             ].map(([item, price]) => (
               <div
                 key={item}
-                className="border-code-line text-code-dim flex justify-between border-b pb-2 text-xs"
+                className="flex justify-between border-b border-[#2A2E37] pb-2 text-xs text-[#C5C9D2]"
               >
                 <span>{item}</span>
                 <span>{price}</span>
               </div>
             ))}
             <div className="flex items-center justify-between">
-              <span className="text-code-text text-xs">Total $1,296.00</span>
+              <span className="text-xs text-[#E3E4E7]">Total $1,296.00</span>
               <span className="bg-accent rounded-[4px] px-3 py-1 text-xs text-white">
                 Pay now
               </span>
             </div>
           </div>
         </div>
+        {/* Desktop dock */}
+        <span className="mt-3 flex size-7 items-center justify-center rounded-full bg-[#4C8BF5]">
+          <span className="size-3 rounded-full border-2 border-white" />
+        </span>
       </div>
     </PaneFrame>
   )
@@ -809,14 +1153,20 @@ const boxStates: DevboxStatus[] = [
   'snapshotting',
 ]
 
-function PluralMark({ size = 20 }: { size?: number }) {
+function PluralMark({
+  size = 20,
+  className = 'fill-logo-mark',
+}: {
+  size?: number
+  className?: string
+}) {
   return (
     <svg
       width={size}
       height={size}
       viewBox="0 6 64 66"
       aria-hidden="true"
-      className="fill-logo-mark shrink-0"
+      className={cn('shrink-0', className)}
     >
       <path d="M31.82 51.34a12.04 12.04 0 1 0 0-24.07 12.04 12.04 0 0 0 0 24.07z" />
       <path d="M20.06 71.31v-9.87h31.85a2.04 2.04 0 0 0 2.03-2.05V7.31H64v59.92c0 4.08-4.3 4.08-4.3 4.08z" />
