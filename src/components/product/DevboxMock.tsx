@@ -554,12 +554,12 @@ const devboxList: {
     status: 'snapshotting',
     meta: 'saving',
   },
-  {
-    name: 'amber-pine',
-    task: 'Refresh API docs',
-    status: 'suspended',
-    meta: 'idle 2d',
-  },
+]
+
+const autonomyLevels = [
+  { label: 'Manual', body: 'Ask before every action' },
+  { label: 'Auto', body: 'Reviewer approves safe actions' },
+  { label: 'Full', body: 'Approve everything' },
 ]
 
 const egress = [
@@ -569,13 +569,13 @@ const egress = [
   { host: '*', allow: false },
 ]
 
-/** Devbox list with lifecycle states, plus the egress policy for one box. */
+/** Devbox list with lifecycle states, the autonomy picker, and egress policy. */
 export function DevboxFleetMock() {
   return (
     <PaneFrame>
       <div className="border-code-line text-code-muted flex items-center justify-between border-b px-4 py-2.5 font-sans text-xs">
         <span className="text-code-text text-[13px]">Devboxes</span>
-        <span>2 running · 1 needs you</span>
+        <span>2 running · 1 awaiting approval</span>
       </div>
       {devboxList.map((box) => (
         <div
@@ -594,6 +594,42 @@ export function DevboxFleetMock() {
           </span>
         </div>
       ))}
+      <div className="border-code-line border-b px-4 py-3">
+        <div className="text-code-muted pb-2 font-sans text-[11px] uppercase">
+          Autonomy · per session
+        </div>
+        <div className="grid grid-cols-3 gap-1.5">
+          {autonomyLevels.map((level, i) => (
+            <div
+              key={level.label}
+              className={cn(
+                'flex flex-col gap-1 rounded-xs border px-2.5 py-2',
+                i === 1
+                  ? 'border-syntax-amber/60 bg-code-panel'
+                  : 'border-code-line'
+              )}
+            >
+              <span className="text-code-text flex items-center gap-2 font-sans text-xs">
+                <span
+                  aria-hidden="true"
+                  className="flex gap-px"
+                >
+                  {Array.from({ length: i + 1 }, (_, b) => (
+                    <span
+                      key={b}
+                      className="bg-syntax-amber h-2.5 w-[3px]"
+                    />
+                  ))}
+                </span>
+                {level.label}
+              </span>
+              <span className="text-code-muted font-sans text-[10.5px] leading-snug">
+                {level.body}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
       <div className="bg-code-panel px-4 py-3">
         <div className="text-code-muted flex items-center gap-2 pb-2 font-sans text-[11px] uppercase">
           <Icon

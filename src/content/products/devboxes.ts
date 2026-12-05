@@ -10,7 +10,7 @@ export const devboxAnchors = [
   {
     eyebrow: '02',
     title: 'Autonomous, but safe',
-    body: 'Agents work for hours in a microVM sandbox with egress controls. No laptop, no approval clicks.',
+    body: 'Agents work for hours in a microVM sandbox with egress controls, with as many approvals as you want.',
     href: '#autonomy',
   },
   {
@@ -52,14 +52,14 @@ export const autonomyPoints = [
     body: 'Devboxes keep working in the background until the task is done. Check in from anywhere, or step in when an agent needs you.',
   },
   {
-    title: 'MicroVM isolation.',
-    icon: devboxIcons.chip,
-    body: 'Every Devbox runs in its own microVM on Agent Substrate, isolated from your other workloads and from other Devboxes.',
+    title: 'Approvals on your terms.',
+    icon: devboxIcons.check,
+    body: 'Set autonomy for each session: approve every action, let a reviewer approve the safe ones and ask you about the rest, or let the agent run on its own.',
   },
   {
-    title: 'Egress policies.',
-    icon: devboxIcons.globe,
-    body: 'Allow the registries and APIs a task needs and block everything else, so an agent can’t reach what it shouldn’t.',
+    title: 'A sandbox that limits the blast radius.',
+    icon: devboxIcons.shield,
+    body: 'Every Devbox runs in its own microVM on Agent Substrate, and egress policies block every host a task doesn’t need. That keeps even fully autonomous runs contained.',
   },
 ]
 
@@ -75,9 +75,9 @@ export const devboxFaq = [
       'Claude Code, Codex, OpenCode, Pi, and Gemini CLI. Sign in with an existing Claude or ChatGPT subscription, or use your own API keys. You choose the harness for each session.',
   },
   {
-    question: 'How is it safe to run agents without approvals?',
+    question: 'Can I require approvals?',
     answer:
-      'Each Devbox runs in its own microVM, and egress policies control which hosts it can reach. Because the blast radius is contained, agents can run with full autonomy instead of asking permission at every step.',
+      'Yes. Each session has an autonomy level. Manual asks before every action that needs permission, Auto lets a reviewer approve safe actions and asks you about the rest, and Full approves everything. Because every Devbox runs in its own microVM behind egress policies, even fully autonomous runs stay contained.',
   },
   {
     question: 'Where do Devboxes run?',

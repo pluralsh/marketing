@@ -104,7 +104,7 @@ export default function DevboxesPage() {
         <SectionHeading
           eyebrow="Long-running work"
           title="Autonomous, but safe"
-          description="Hand off a four-hour fuzz run, close your laptop, and come back to a pull request. The sandbox is strict enough that agents don’t have to stop and ask for permission."
+          description="Hand off a four-hour fuzz run, close your laptop, and come back to a pull request. You decide how often an agent stops to ask, from every action to never, and the sandbox keeps the work contained either way."
         />
         <FeatureRow media={<DevboxFleetMock />}>
           {autonomyPoints.map((point) => (
