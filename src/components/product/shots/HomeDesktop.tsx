@@ -1,6 +1,7 @@
 'use client'
 
 import { AnimatePresence, motion } from 'motion/react'
+import { useEffect, useRef, useState } from 'react'
 
 import { cn } from '@/utils/cn'
 
@@ -287,10 +288,6 @@ export function HomeDesktop({
   }
 
   const chartH = full ? 150 : 104
-  const treeAspect = full
-    ? (bodyW / 2 - 48) / chartH
-    : ((mid ? bodyW / 2 : bodyW) - 32 - 156 - 12) / chartH
-
   return (
     <ConsoleWindow
       demo={demo}
@@ -316,31 +313,16 @@ export function HomeDesktop({
               title="Health scores"
               divider={mid}
             >
-              <div
-                className={cn(
-                  'flex min-w-0 gap-3',
-                  full ? 'flex-col' : 'flex-row'
-                )}
-              >
+              <div className="flex min-w-0 flex-col gap-2.5">
                 <Heatmap
                   items={heatmap}
                   height={chartH}
-                  aspect={Math.max(treeAspect, 0.6)}
-                  inRow={!full}
                   selected={s.open}
                   onOpen={(name) => openCluster(name)}
                 />
-                <FilterCards
-                  row={full}
-                  options={healthFilters.map((f) => ({
-                    id: f,
-                    label: `${f} score`,
-                    value: healthCounts[f],
-                    color: healthColor[f],
-                  }))}
+                <HeatmapLegend
                   selected={s.health}
-                  prefix="health"
-                  onPick={(f) => pickHealth(f as HealthFilter)}
+                  onPick={(f) => pickHealth(f)}
                 />
               </div>
             </ChartPanel>
@@ -538,75 +520,111 @@ function FilterCards({
   )
 }
 
-/* ── Health scores heatmap (a treemap: worse scores get bigger tiles) ─── */
+/* ── Health scores heatmap ─────────────────────────────────────────────
+   The console's nivo treemap: one rectangle split into flush tiles with
+   hairline dividers, worse scores getting more room, and a legend row
+   under it. Laid out squarified so tiles stay close to square. */
 
 type Tile = { id: string; x: number; y: number; w: number; h: number }
 
-function layoutTreemap(
+function squarify(
   items: { id: string; v: number }[],
-  r: Omit<Tile, 'id'>,
-  out: Tile[]
-) {
-  if (items.length === 0) return
-  if (items.length === 1) {
-    out.push({ id: items[0].id, ...r })
-    return
-  }
+  box: Omit<Tile, 'id'>
+): Tile[] {
+  const out: Tile[] = []
   const total = items.reduce((sum, i) => sum + i.v, 0)
-  let acc = items[0].v
-  let k = 1
-  while (k < items.length - 1 && acc + items[k].v <= total / 2) {
-    acc += items[k].v
-    k++
+  if (!total) return out
+  const scale = (box.w * box.h) / total
+  let rest = items.map((i) => ({ id: i.id, a: i.v * scale }))
+  let { x, y, w, h } = box
+  const worst = (row: { a: number }[], side: number) => {
+    const sum = row.reduce((t, r) => t + r.a, 0)
+    const max = Math.max(...row.map((r) => r.a))
+    const min = Math.min(...row.map((r) => r.a))
+    return Math.max(
+      (side * side * max) / (sum * sum),
+      (sum * sum) / (side * side * min)
+    )
   }
-  const f = acc / total
-  const [a, b] =
-    r.w >= r.h
-      ? [
-          { ...r, w: r.w * f },
-          { ...r, x: r.x + r.w * f, w: r.w * (1 - f) },
-        ]
-      : [
-          { ...r, h: r.h * f },
-          { ...r, y: r.y + r.h * f, h: r.h * (1 - f) },
-        ]
-  layoutTreemap(items.slice(0, k), a, out)
-  layoutTreemap(items.slice(k), b, out)
+  while (rest.length) {
+    const side = Math.min(w, h)
+    let row = [rest[0]]
+    let k = 1
+    while (
+      k < rest.length &&
+      worst([...row, rest[k]], side) <= worst(row, side)
+    ) {
+      row = [...row, rest[k]]
+      k++
+    }
+    rest = rest.slice(k)
+    const sum = row.reduce((t, r) => t + r.a, 0)
+    if (w >= h) {
+      // A column on the left.
+      const cw = rest.length ? sum / h : w
+      row.reduce((cy, r) => {
+        const rh = (r.a / sum) * h
+        out.push({ id: r.id, x, y: cy, w: cw, h: rh })
+        return cy + rh
+      }, y)
+      x += cw
+      w -= cw
+    } else {
+      // A row along the top.
+      const rh = rest.length ? sum / w : h
+      row.reduce((cx, r) => {
+        const rw = (r.a / sum) * w
+        out.push({ id: r.id, x: cx, y, w: rw, h: rh })
+        return cx + rw
+      }, x)
+      y += rh
+      h -= rh
+    }
+  }
+  return out
 }
 
 function Heatmap({
   items,
   height,
-  aspect,
-  inRow,
   selected,
   onOpen,
 }: {
   items: Cluster[]
   height: number
-  aspect: number
-  /** Beside its filter list (narrower windows) rather than above it. */
-  inRow: boolean
   selected: string | null
   onOpen: (name: string) => void
 }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [width, setWidth] = useState(0)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const ro = new ResizeObserver(([e]) => setWidth(e.contentRect.width))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
   const sorted = items
     .map((c) => ({ id: c.name, v: 101 - c.score }))
     .toSorted((a, b) => b.v - a.v)
-  const tiles: Tile[] = []
-  layoutTreemap(sorted, { x: 0, y: 0, w: aspect, h: 1 }, tiles)
+  const tiles = width
+    ? squarify(sorted, { x: 0, y: 0, w: width, h: height })
+    : []
   const byName = new Map(items.map((c) => [c.name, c]))
 
   return (
     <div
-      className={cn('relative min-w-0', inRow ? 'flex-1' : 'w-full shrink-0')}
+      ref={ref}
+      className={cn('relative w-full min-w-0 overflow-hidden', radius.inner)}
       style={{ height }}
     >
       {tiles.map((t) => {
         const c = byName.get(t.id)!
-        const pxW = t.w * height
-        const pxH = t.h * height
-        const labeled = pxW > 72 && pxH > 30
+        const long = Math.max(t.w, t.h)
+        const short = Math.min(t.w, t.h)
+        const vertical = t.h > t.w
+        const labeled = short >= 16 && long >= c.name.length * 6 + 12
         return (
           <button
             key={t.id}
@@ -614,36 +632,37 @@ function Heatmap({
             title={`${c.name}: ${c.score}`}
             aria-label={`${c.name}, health score ${c.score}`}
             onClick={() => onOpen(c.name)}
-            className="absolute p-px"
+            className={cn(
+              'absolute flex items-center justify-center overflow-hidden transition-[filter] hover:brightness-110',
+              selected === c.name &&
+                'z-1 outline-2 -outline-offset-2 outline-(--s-text)'
+            )}
             style={{
-              left: `${(t.x / aspect) * 100}%`,
-              top: `${t.y * 100}%`,
-              width: `${(t.w / aspect) * 100}%`,
-              height: `${t.h * 100}%`,
+              left: t.x,
+              top: t.y,
+              width: t.w,
+              height: t.h,
+              backgroundColor: healthColor[healthBucket(c.score)],
+              boxShadow: 'inset 0 0 0 0.5px rgb(14 16 21 / 0.55)',
+              color: 'rgb(14 16 21 / 0.8)',
             }}
           >
-            <span
-              className={cn(
-                'flex size-full flex-col items-start justify-start overflow-hidden rounded-[3px] px-1.5 py-1 text-left transition-[filter] hover:brightness-110',
-                selected === c.name &&
-                  'outline-2 -outline-offset-2 outline-(--s-text)'
-              )}
-              style={{
-                backgroundColor: healthColor[healthBucket(c.score)],
-                color: 'rgb(14 16 21 / 0.85)',
-              }}
-            >
-              {labeled && (
-                <>
-                  <span className="w-full truncate text-[11px] leading-tight font-semibold">
-                    {c.name}
-                  </span>
-                  <span className="text-[11px] leading-tight tabular-nums">
-                    {c.score}
-                  </span>
-                </>
-              )}
-            </span>
+            {labeled && (
+              <span
+                className="truncate px-1 text-[10px] leading-none whitespace-nowrap"
+                style={
+                  vertical
+                    ? {
+                        writingMode: 'vertical-rl',
+                        transform: 'rotate(180deg)',
+                        maxHeight: t.h,
+                      }
+                    : { maxWidth: t.w }
+                }
+              >
+                {c.name}
+              </span>
+            )}
           </button>
         )
       })}
@@ -651,7 +670,45 @@ function Heatmap({
   )
 }
 
-/* ── Upgrades chart: two rings, segments as separate arcs ──────────────── */
+/** The treemap's legend: a swatch per score band; click one to filter. */
+function HeatmapLegend({
+  selected,
+  onPick,
+}: {
+  selected: HealthFilter
+  onPick: (f: HealthFilter) => void
+}) {
+  return (
+    <div className="flex min-w-0 flex-wrap gap-x-3 gap-y-1">
+      {healthFilters.map((f) => {
+        const on = selected === f
+        return (
+          <button
+            key={f}
+            type="button"
+            aria-pressed={on}
+            data-demo={`health-${f}`}
+            title={`${f} score (${healthCounts[f]})`}
+            onClick={() => onPick(f)}
+            className={cn(
+              'flex items-center gap-1.5 text-[11px] tabular-nums transition-opacity',
+              selected !== 'All' && !on ? 'opacity-45' : '',
+              ui.light
+            )}
+          >
+            <span
+              className="size-2.5 shrink-0 rounded-[2px]"
+              style={{ backgroundColor: healthColor[f] }}
+            />
+            {f}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+/* ── Upgrades chart ──────────────────────────────────────────────────── */
 
 const CX = 60
 const GAP = 2.2 // gap between segments, in viewBox units, same on every ring
