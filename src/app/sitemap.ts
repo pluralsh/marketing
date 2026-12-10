@@ -12,7 +12,7 @@ const STATIC_PATHS = [
   '/customers',
   '/pricing',
   '/resources/reports-and-guides',
-  '/products/agent-runtime',
+  '/products/devboxes',
   '/products/fleet-scale-gitops',
   '/products/flows',
   '/products/observability',

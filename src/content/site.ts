@@ -66,10 +66,10 @@ export const navigation: NavMenu[] = [
             href: '/workbenches',
           },
           {
-            title: 'Agent Runtime',
-            description: 'Run coding agents on your own clusters',
+            title: 'Devboxes',
+            description: 'Run coding agents in your own cloud',
             icon: 'M7 8l-4 4 4 4 M17 8l4 4-4 4 M14 4l-4 16',
-            href: '/products/agent-runtime',
+            href: '/products/devboxes',
           },
           {
             title: 'Agent-Ready Observability',
@@ -287,7 +287,7 @@ export const footer: { heading: string; links: Link[] }[] = [
     links: [
       { label: 'Log in', href: URLS.login },
       { label: 'Workbenches', href: '/workbenches' },
-      { label: 'Agent Runtime', href: '/products/agent-runtime' },
+      { label: 'Devboxes', href: '/products/devboxes' },
       { label: 'Observability', href: '/products/observability' },
       { label: 'Fleet Scale GitOps', href: '/products/fleet-scale-gitops' },
       { label: 'Sentinels', href: '/products/sentinels' },
