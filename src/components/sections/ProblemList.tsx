@@ -3,7 +3,13 @@
 import { motion, useInView, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 
-import { Chip, shotThemes, Spinner } from '@/components/product/shotKit'
+import {
+  Chip,
+  radius,
+  shotThemes,
+  Spinner,
+  ui,
+} from '@/components/product/shotKit'
 import { Icon } from '@/components/ui/Icon'
 import { cn } from '@/utils/cn'
 
@@ -48,24 +54,65 @@ function Show({
   )
 }
 
-const mono = 'font-console-mono text-[12px] text-(--s-muted)'
+const mono = 'font-console-mono text-[12px]'
+
+/*
+ * Each failure is a small framed console panel: the command the agent ran on
+ * top, what happened underneath. The frame anchors the chips so they don't
+ * float under the sentence.
+ */
+function TracePanel({
+  command,
+  show,
+  children,
+}: React.PropsWithChildren<{ command: string; show: boolean }>) {
+  return (
+    <span
+      className={cn(
+        'flex flex-col overflow-hidden border bg-(--s-card) shadow-(--s-glow)',
+        radius.card,
+        ui.line
+      )}
+    >
+      <span
+        className={cn(
+          'flex items-center gap-2 border-b bg-(--s-fill) px-3 py-2',
+          ui.line
+        )}
+      >
+        <span className={cn(mono, 'text-(--s-faint)')}>›</span>
+        <Show when={show}>
+          <span className={cn(mono, 'text-(--s-text)')}>{command}</span>
+        </Show>
+      </span>
+      <span className="flex min-h-11 flex-wrap items-center gap-2 px-3 py-2.5">
+        {children}
+      </span>
+    </span>
+  )
+}
 
 function AccessTrace({ phase }: { phase: number }) {
   return (
-    <>
-      <Show when={phase >= 1}>
-        <span className={mono}>request cluster-admin on prod</span>
-      </Show>
+    <TracePanel
+      command="request cluster-admin on prod"
+      show={phase >= 1}
+    >
       <Show when={phase >= 1}>
         {phase >= 2 ? (
-          <Chip tone="danger">Denied</Chip>
+          <>
+            <Chip tone="danger">Denied</Chip>
+            <span className="text-[12px] text-(--s-muted)">
+              by security review
+            </span>
+          </>
         ) : (
           <Chip>
             <Spinner /> Security review
           </Chip>
         )}
       </Show>
-    </>
+    </TracePanel>
   )
 }
 
@@ -73,7 +120,10 @@ const sources = ['Logs', 'Metrics', 'Terraform', 'GitOps']
 
 function ContextTrace({ phase }: { phase: number }) {
   return (
-    <>
+    <TracePanel
+      command="gather context for flow 500s"
+      show={phase >= 3}
+    >
       {sources.map((source, i) => {
         const seen = i === 0
         const resolved = seen ? phase >= 4 : phase >= 5
@@ -98,21 +148,21 @@ function ContextTrace({ phase }: { phase: number }) {
           Sees 1 of 4
         </span>
       </Show>
-    </>
+    </TracePanel>
   )
 }
 
 function ChangeTrace({ phase }: { phase: number }) {
   return (
-    <>
-      <Show when={phase >= 6}>
-        <span className={mono}>kubectl apply -f fix.yaml</span>
-      </Show>
+    <TracePanel
+      command="kubectl apply -f fix.yaml"
+      show={phase >= 6}
+    >
       <Show when={phase >= 7}>
         <Chip tone="warning">No review</Chip>
         <Chip tone="warning">No audit log</Chip>
       </Show>
-    </>
+    </TracePanel>
   )
 }
 
@@ -168,12 +218,12 @@ export function ProblemList() {
                 size={14}
               />
             </motion.span>
-            <span className="flex min-w-0 flex-col gap-3">
+            <span className="flex min-w-0 flex-1 flex-col gap-3">
               <span className="text-ink text-xl leading-snug">{title}</span>
               {/* Decorative replay of the failure; the sentence carries the meaning. */}
               <span
                 aria-hidden="true"
-                className="font-console flex min-h-6 flex-wrap items-center gap-2"
+                className="font-console block"
               >
                 <Trace phase={phase} />
               </span>

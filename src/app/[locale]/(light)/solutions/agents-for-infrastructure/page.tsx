@@ -20,6 +20,7 @@ import { CtaBand } from '@/components/sections/CtaBand'
 import { FeatureRow } from '@/components/sections/FeatureRow'
 import { LinkCards } from '@/components/sections/LinkCards'
 import { PageHero } from '@/components/sections/PageHero'
+import { PlatformStack } from '@/components/sections/PlatformStack'
 import { ProblemList } from '@/components/sections/ProblemList'
 import { ResultsInfographic } from '@/components/sections/ResultsInfographic'
 import { Accent, Section } from '@/components/sections/Section'
@@ -236,6 +237,10 @@ export default function AgentsForInfrastructurePage() {
           </p>
           <ArrowLink href="/workbenches">Explore Workbenches</ArrowLink>
         </FeatureRow>
+      </Section>
+
+      <Section ruled={false}>
+        <PlatformStack />
       </Section>
 
       <section
