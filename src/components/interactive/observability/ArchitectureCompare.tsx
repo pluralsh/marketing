@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { Fragment, useRef, useState } from 'react'
 
 import { motion, useInView, useReducedMotion } from 'motion/react'
 
@@ -24,13 +24,14 @@ import {
 
 /*
  * Plural Telemetry next to its Grafana peer at a typical production load, in
- * the product-shot language: a stage, cards with pod counts, and the write
- * and read paths as colored connectors with packets running down them.
+ * the product-shot language: a stage, components as tiles in labelled
+ * groups, and the write and read paths as lines with packets running along
+ * them, labelled with what they carry.
  *
- * Each side is laid out as two lanes (write on the left, read on the right)
- * over shared rows down to object storage, so labels never collide however
- * the side is sized. Sides sit next to each other when the diagram is at
- * least 768px wide, and stack below that.
+ * Each side is two lanes (write on the left, read on the right) over shared
+ * rows down to object storage, drawn at the same scale on both sides. Sides
+ * sit next to each other when the diagram is at least 768px wide, and stack
+ * below that.
  */
 
 const QUERY_LOAD = 2
@@ -166,7 +167,12 @@ export function ArchitectureCompare({
   )
 }
 
-/* ── One side ─────────────────────────────────────────────────────────── */
+/* ── One side ─────────────────────────────────────────────────────────────
+   Both sides use the same tiles, groups and spacing, so the difference in
+   size is the difference in what you run. Components sit as tiles inside
+   labelled groups (write, read, background); shared rows (coordination,
+   storage) span the side. The two paths run behind everything, and what
+   travels along them is written on the line. */
 
 function Side({
   side,
@@ -182,31 +188,34 @@ function Side({
   live: boolean
 }) {
   const node = (id: string) => side.nodes.find((n) => n.id === id)
-  const pods = (n?: ArchNode) => (n?.pods ? n.pods(level, QUERY_LOAD) : 0)
-  const box = (id: string) => {
+  const tile = (id: string) => {
     const n = node(id)
     return n ? (
-      <Box
+      <Tile
         node={n}
-        count={pods(n)}
+        count={n.pods ? n.pods(level, QUERY_LOAD) : 0}
         ours={ours}
       />
     ) : null
   }
-  const lanes = (lw: React.ReactNode, lr: React.ReactNode) => (
-    <div className="grid grid-cols-2 gap-2.5">
-      {lw}
-      {lr}
-    </div>
-  )
+  const stack = (ids: string[]) =>
+    ids
+      .filter((id) => node(id))
+      .map((id, i) => (
+        <Fragment key={id}>
+          {i > 0 && <InnerGap />}
+          {tile(id)}
+        </Fragment>
+      ))
 
-  const ing = node('ing')
-  const replicas = ing?.sub?.match(/RF=(\d)/)?.[1]
+  const replicas = node('ing')?.sub?.match(/RF=(\d)/)?.[1]
+  const ring = node('ring') ?? node('control')
+  const rings = ring ? splitLabel(ring.label) : null
 
   return (
     <section
       className={cn(
-        'flex min-w-0 flex-col gap-0 border p-3',
+        'flex min-w-0 flex-col border p-3',
         radius.card,
         ui.card,
         ours && 'border-[#747AF6]/60'
@@ -226,58 +235,88 @@ function Side({
         </span>
       </header>
 
-      {/* Both paths run the full height behind the cards. */}
       <div className="relative flex flex-col">
         <Paths
           colors={colors}
           live={live}
         />
-        {lanes(box('agents'), box('grafana'))}
+
+        <div className="grid grid-cols-2 gap-2.5">
+          <Client node={node('agents')} />
+          <Client node={node('grafana')} />
+        </div>
+        <Gap
+          write="Ingest"
+          read="Query"
+        />
+
+        <div className="grid grid-cols-2 items-start gap-2.5">
+          <Group
+            label="Write"
+            color={colors.write}
+          >
+            {ours ? (
+              tile('writers')
+            ) : (
+              <>
+                {tile('dist')}
+                <InnerGap label={replicas ? `${replicas} copies` : undefined} />
+                {tile('ing')}
+              </>
+            )}
+          </Group>
+          <Group
+            label="Read"
+            color={colors.read}
+          >
+            {ours
+              ? tile('readers')
+              : stack(['fe', 'sched', 'querier', 'gw', 'cache'])}
+          </Group>
+        </div>
         <Gap />
-        {ours ? (
-          <>
-            {lanes(box('writers'), box('readers'))}
-            <Gap />
-            {box('control')}
-            <Gap />
-            {box('slate')}
-          </>
-        ) : (
-          <>
-            <div className="grid grid-cols-2 items-start gap-2.5">
-              {/* Write lane */}
-              <div className="flex min-w-0 flex-col">
-                {box('dist')}
-                <Gap label={replicas ? `${replicas} copies` : undefined} />
-                {box('ing')}
-              </div>
-              {/* Read lane */}
-              <div className="flex min-w-0 flex-col">
-                {box('fe')}
-                {node('sched') && (
-                  <>
-                    <Gap />
-                    {box('sched')}
-                  </>
-                )}
-                <Gap />
-                {box('querier')}
-                <Gap />
-                {box('gw')}
-                <Gap />
-                {box('cache')}
-              </div>
+
+        <Shared label="Coordination">
+          {rings?.lead ? (
+            <div className="flex min-w-0 flex-wrap items-center gap-1">
+              <span className="mr-1 text-[12px] font-semibold first-letter:uppercase">
+                {rings.lead}
+              </span>
+              {rings.items.map((r) => (
+                <Chip
+                  key={r}
+                  className="font-normal"
+                >
+                  {r}
+                </Chip>
+              ))}
             </div>
+          ) : (
+            <span className="text-[12px] font-semibold">{ring?.label}</span>
+          )}
+        </Shared>
+
+        {!ours && (
+          <>
             <Gap />
-            {box('ring')}
-            <Gap />
-            {node('extra')
-              ? lanes(box('compactor'), box('extra'))
-              : box('compactor')}
+            <Group label="Background">
+              <div className="grid grid-cols-2 gap-2.5">
+                {tile('compactor')}
+                {tile('extra')}
+              </div>
+            </Group>
           </>
         )}
-        <Gap />
-        {box('store')}
+
+        <Gap
+          write={ours ? 'Flush to S3' : 'Flush chunks'}
+          read={ours ? 'Read from S3' : 'Fetch chunks'}
+        />
+        <Shared label="Object storage">
+          {ours && (
+            <div className="grid grid-cols-2 gap-2.5">{tile('slate')}</div>
+          )}
+        </Shared>
       </div>
 
       <Stats items={side.stats(level, QUERY_LOAD)} />
@@ -287,7 +326,87 @@ function Side({
 
 /* ── Pieces ───────────────────────────────────────────────────────────── */
 
-function Box({
+const groupLabel = 'text-[10px] font-semibold tracking-[0.06em] uppercase'
+
+/** Agents or Grafana: a plain card with its tools as chips. */
+function Client({ node }: { node?: ArchNode }) {
+  if (!node) return null
+  return (
+    <div
+      className={cn(
+        'relative flex min-w-0 flex-col gap-1.5 border border-(--s-line-strong) bg-(--s-card) px-2.5 py-2',
+        radius.inner
+      )}
+    >
+      <span className="text-[12px] font-semibold">{node.label}</span>
+      {node.sub && (
+        <div className="flex min-w-0 flex-wrap gap-1">
+          {splitLabel(node.sub).items.map((item) => (
+            <Chip
+              key={item}
+              className="font-normal"
+            >
+              {item}
+            </Chip>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+/** A labelled frame around tiles. It's see-through, so the path shows. */
+function Group({
+  label,
+  color,
+  children,
+}: React.PropsWithChildren<{ label: string; color?: string }>) {
+  return (
+    <div
+      className={cn(
+        'relative flex min-w-0 flex-col border p-2 pt-1.5',
+        radius.card,
+        !color && 'border-dashed border-(--s-line-strong)'
+      )}
+      style={
+        color
+          ? { borderColor: `color-mix(in srgb, ${color} 45%, transparent)` }
+          : undefined
+      }
+    >
+      <span
+        className={cn(groupLabel, 'mb-1.5', !color && ui.xlight)}
+        style={color ? { color } : undefined}
+      >
+        {label}
+      </span>
+      {children}
+    </div>
+  )
+}
+
+/** A row both paths pass through: coordination, storage. */
+function Shared({
+  label,
+  children,
+}: React.PropsWithChildren<{ label: string }>) {
+  return (
+    <div
+      className={cn(
+        'relative flex min-w-0 flex-col gap-1.5 border px-2.5 py-2',
+        radius.card,
+        ui.line,
+        label === 'Object storage' ? ui.fillTwo : 'bg-(--s-card)'
+      )}
+    >
+      <span className={cn(groupLabel, ui.xlight)}>{label}</span>
+      {children}
+    </div>
+  )
+}
+
+/** One component: its name, replica count and a dot per pod. */
+function Tile({
   node,
   count,
   ours,
@@ -296,38 +415,26 @@ function Box({
   count: number
   ours: boolean
 }) {
-  const tone = node.tone ?? 'stateless'
-  const band = tone === 'ring'
-  const label = splitLabel(node.label)
-  const sub = node.sub ? splitLabel(node.sub) : null
   const shown = Math.min(count, MAX_PODS)
-  const stateful = tone === 'stateful'
+  const stateful = node.tone === 'stateful'
+  // Only the notes that carry the argument: where state lives.
+  const notes = (node.sub ? splitLabel(node.sub).items : []).filter((t) =>
+    /stateless|cache|WAL|PVC/i.test(t)
+  )
 
   return (
     <div
       className={cn(
-        'flex min-w-0 flex-col gap-1.5 border px-2.5 py-2',
+        'relative flex min-w-0 flex-col gap-1.5 border px-2 py-1.5',
         radius.inner,
-        band || tone === 'cache' ? 'border-dashed' : '',
-        'relative',
-        tone === 'store'
-          ? cn(ui.fillTwo, ui.line)
-          : tone === 'client' || band
-            ? 'border-(--s-line-strong) bg-(--s-card)'
-            : ours
-              ? 'border-[#747AF6]/50 bg-(--s-card) bg-[linear-gradient(rgb(116_122_246/0.07),rgb(116_122_246/0.07))]'
-              : cn(ui.fill, ui.line)
+        ours
+          ? 'border-[#747AF6]/50 bg-(--s-card) bg-[linear-gradient(rgb(116_122_246/0.07),rgb(116_122_246/0.07))]'
+          : cn(ui.fill, ui.line)
       )}
     >
-      <div className="flex min-w-0 items-center justify-between gap-2">
-        <span
-          className={cn(
-            'min-w-0 text-[12px] font-semibold [overflow-wrap:anywhere]',
-            node.pods && 'font-console-mono font-normal'
-          )}
-          title={node.label}
-        >
-          {label.lead ?? label.items.join(', ')}
+      <div className="flex min-w-0 items-baseline justify-between gap-2">
+        <span className="font-console-mono min-w-0 text-[11.5px] [overflow-wrap:anywhere]">
+          {node.label}
         </span>
         {count > 0 && (
           <span
@@ -340,34 +447,19 @@ function Box({
           </span>
         )}
       </div>
-
-      {(label.lead || sub) && (
+      {notes.length > 0 && (
         <div className="flex min-w-0 flex-wrap gap-1">
-          {label.lead &&
-            label.items.map((item) => (
-              <Chip
-                key={item}
-                className="font-normal"
-              >
-                {item}
-              </Chip>
-            ))}
-          {sub?.items.map((item) => (
+          {notes.map((n) => (
             <Chip
-              key={item}
-              tone={
-                /disk|wal|pvc/i.test(item) && !/cache/i.test(item)
-                  ? 'warning'
-                  : 'neutral'
-              }
+              key={n}
+              tone={/WAL|PVC/.test(n) ? 'warning' : 'neutral'}
               className="font-normal"
             >
-              {item}
+              {n}
             </Chip>
           ))}
         </div>
       )}
-
       {count > 0 && (
         <div className="flex flex-wrap gap-[3px]">
           {Array.from({ length: shown }, (_, i) => (
@@ -402,17 +494,30 @@ function Box({
   )
 }
 
-/** Space between two cards; the path lines show through it. */
-function Gap({ label }: { label?: string }) {
+const lineLabel =
+  'absolute top-1/2 -translate-y-1/2 text-[11px] whitespace-nowrap'
+// Lane centers: the two lanes are grid-cols-2 with a 10px gap.
+const WRITE_X = 'left-[calc((100%-10px)/4+8px)]'
+const READ_X = 'left-[calc(75%+2.5px+8px)]'
+
+/** Space between rows; the path lines show through it, labelled. */
+function Gap({ write, read }: { write?: string; read?: string }) {
   return (
-    <div className="relative h-6">
+    <div className="relative h-7">
+      {write && (
+        <span className={cn(lineLabel, WRITE_X, ui.xlight)}>{write}</span>
+      )}
+      {read && <span className={cn(lineLabel, READ_X, ui.xlight)}>{read}</span>}
+    </div>
+  )
+}
+
+/** Space between tiles inside a group, on that group's lane. */
+function InnerGap({ label }: { label?: string }) {
+  return (
+    <div className="relative h-5">
       {label && (
-        <span
-          className={cn(
-            'absolute top-1/2 left-[calc(50%+8px)] -translate-y-1/2 text-[11px] whitespace-nowrap',
-            ui.xlight
-          )}
-        >
+        <span className={cn(lineLabel, 'left-[calc(50%+8px)]', ui.xlight)}>
           {label}
         </span>
       )}
