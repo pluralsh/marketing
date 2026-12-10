@@ -1657,7 +1657,7 @@ function BrowserPane() {
         {/* Dock */}
         <span
           aria-hidden="true"
-          className="absolute bottom-2 flex size-7 items-center justify-center rounded-full bg-(--s-info-line) shadow-[0_2px_8px_rgb(0_0_0/0.35)]"
+          className="bg-plural-blue absolute bottom-2 flex size-7 items-center justify-center rounded-full shadow-[0_2px_8px_rgb(0_0_0/0.35)]"
         >
           <svg
             viewBox="0 0 16 16"
