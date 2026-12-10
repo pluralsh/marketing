@@ -1,13 +1,18 @@
 import type { Metadata } from 'next'
 
-import { PullArchitecture } from '@/components/product/PullArchitecture'
-import { CodeWindow, Yaml } from '@/components/sections/CodeWindow'
+import { FleetFanout } from '@/components/product/FleetFanout'
+import {
+  GlobalServiceShot,
+  HierarchyShot,
+  PipelineShot,
+  StackRunShot,
+  TerraformToHelmShot,
+} from '@/components/product/shots/FleetGitopsShots'
 import { CtaBand } from '@/components/sections/CtaBand'
 import { Faq } from '@/components/sections/Faq'
 import { FeatureCells } from '@/components/sections/FeatureCells'
 import { FeatureRow } from '@/components/sections/FeatureRow'
 import { PageHero } from '@/components/sections/PageHero'
-import { Panel, PanelLabel } from '@/components/sections/Panel'
 import { Accent, Section } from '@/components/sections/Section'
 import { SectionHeading } from '@/components/sections/SectionHeading'
 import { Quote } from '@/components/sections/Testimonials'
@@ -17,15 +22,8 @@ import {
   gitopsAnchors,
   gitopsDocs,
   gitopsFaq,
-  globalServiceYaml,
-  hierarchy,
-  liquidLines,
-  pipelineStages,
-  stackYaml,
-  terraformLines,
 } from '@/content/products/fleet-scale-gitops'
 import { testimonials, URLS } from '@/content/site'
-import { cn } from '@/utils/cn'
 import { pageMetadata } from '@/utils/metadata'
 
 export const metadata: Metadata = pageMetadata('/products/fleet-scale-gitops', {
@@ -33,93 +31,6 @@ export const metadata: Metadata = pageMetadata('/products/fleet-scale-gitops', {
   description:
     'Implement GitOps across IaC and Kubernetes, even at thousand-cluster scale. A pull-based architecture deploys Terraform, Helm, and manifests to any cloud, datacenter, or edge site.',
 })
-
-function TerraformToHelmWindow() {
-  return (
-    <CodeWindow title="terraform → helm values">
-      <div className="border-code-line text-code-muted border-b px-4 py-2 text-[11px]">
-        terraform/eks-prod/cluster.tf
-      </div>
-      <div className="text-code-dim overflow-x-auto px-4 py-3 whitespace-pre">
-        {terraformLines.join('\n')}
-      </div>
-      <div className="border-code-line text-code-muted border-y px-4 py-2 text-[11px]">
-        helm-values/externaldns.yaml.liquid
-      </div>
-      <Yaml source={liquidLines.join('\n')} />
-    </CodeWindow>
-  )
-}
-
-function HierarchyPanel() {
-  return (
-    <Panel>
-      <PanelLabel>Ownership · permissions flow down</PanelLabel>
-      {hierarchy.map((node) => (
-        <div
-          key={node.name}
-          className="border-line flex flex-wrap items-center justify-between gap-2 border-b py-2.5 last:border-b-0"
-          style={{ paddingLeft: `${node.depth * 22}px` }}
-        >
-          <span>
-            {node.depth > 0 && <span className="text-muted">└ </span>}
-            <span className="text-ink">{node.name}</span>
-          </span>
-          <span className="text-muted">{node.detail}</span>
-        </div>
-      ))}
-    </Panel>
-  )
-}
-
-function PipelinePanel() {
-  return (
-    <Panel className="flex flex-col gap-3">
-      <PanelLabel className="mb-0">Pipeline · external-dns v6.31.4</PanelLabel>
-      <div className="flex flex-wrap items-stretch gap-2">
-        {pipelineStages.map((stage, i) => (
-          <div
-            key={stage.name}
-            className="flex flex-[1_1_120px] items-center gap-2"
-          >
-            <div
-              className={cn(
-                'flex flex-1 flex-col gap-1 rounded-sm border px-3.5 py-3',
-                stage.done
-                  ? 'border-line-strong'
-                  : 'border-accent bg-accent-tint'
-              )}
-            >
-              <span className="text-ink">{stage.name}</span>
-              <span className="text-muted text-xs">
-                {stage.clusters} clusters
-              </span>
-              <span
-                className={cn(
-                  'text-xs',
-                  stage.done ? 'text-success' : 'text-accent-ink'
-                )}
-              >
-                {stage.done ? '✓' : '●'} {stage.status}
-              </span>
-            </div>
-            {i < pipelineStages.length - 1 && (
-              <span
-                aria-hidden="true"
-                className="text-muted"
-              >
-                →
-              </span>
-            )}
-          </div>
-        ))}
-      </div>
-      <div className="bg-accent text-on-accent self-start rounded px-3 py-1.5 text-xs">
-        Approve promotion to prod
-      </div>
-    </Panel>
-  )
-}
 
 export default function FleetScaleGitopsPage() {
   return (
@@ -155,7 +66,9 @@ export default function FleetScaleGitopsPage() {
           aria-hidden="true"
           className="bg-accent/15 absolute inset-x-[15%] top-10 bottom-10 -z-10 blur-3xl"
         />
-        <PullArchitecture />
+        <div className="mx-auto max-w-[960px]">
+          <FleetFanout />
+        </div>
       </div>
 
       <section className="rule-top">
@@ -193,11 +106,7 @@ export default function FleetScaleGitopsPage() {
         />
         <FeatureRow
           title="IaC stacks, reconciled on every commit"
-          media={
-            <CodeWindow title="stacks/eks-prod.yaml">
-              <Yaml source={stackYaml} />
-            </CodeWindow>
-          }
+          media={<StackRunShot theme="light" />}
         >
           <p className="m-0">
             Turn any Terraform, Pulumi, or Ansible codebase into a stack that
@@ -213,7 +122,7 @@ export default function FleetScaleGitopsPage() {
         <FeatureRow
           reverse
           title="Terraform outputs flow straight into Kubernetes"
-          media={<TerraformToHelmWindow />}
+          media={<TerraformToHelmShot theme="light" />}
         >
           <p className="m-0">
             Cluster metadata set in Terraform, like IAM role ARNs, hostnames,
@@ -227,7 +136,7 @@ export default function FleetScaleGitopsPage() {
         </FeatureRow>
         <FeatureRow
           title="One hierarchy, one permission model"
-          media={<HierarchyPanel />}
+          media={<HierarchyShot theme="light" />}
         >
           <p className="m-0">
             Projects own stacks and clusters, and clusters own services.
@@ -249,11 +158,7 @@ export default function FleetScaleGitopsPage() {
         />
         <FeatureRow
           title="Global services target by tag, not by list"
-          media={
-            <CodeWindow title="services/external-dns.yaml">
-              <Yaml source={globalServiceYaml} />
-            </CodeWindow>
-          }
+          media={<GlobalServiceShot theme="dark" />}
         >
           <p className="m-0">
             Replicate ingress controllers, service meshes, cert-manager, and
@@ -270,7 +175,7 @@ export default function FleetScaleGitopsPage() {
         <FeatureRow
           reverse
           title="Promote safely from dev to a thousand prod clusters"
-          media={<PipelinePanel />}
+          media={<PipelineShot theme="dark" />}
         >
           <p className="m-0">
             Pipelines move changes through environments with approval gates and

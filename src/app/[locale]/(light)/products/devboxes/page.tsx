@@ -1,14 +1,14 @@
 import type { Metadata } from 'next'
 
 import {
-  DevboxBrowserMock,
-  DevboxFleetMock,
-  DevboxSessionMock,
-  DevboxTerminalMock,
-  HarnessPickerMock,
-  SelfHostedDiagram,
-  WorkbenchContextMock,
-} from '@/components/product/DevboxMock'
+  DevboxAutonomyShot,
+  DevboxBrowserShot,
+  DevboxSessionShot,
+  DevboxTerminalShot,
+  HarnessPickerShot,
+  SelfHostedShot,
+  WorkbenchContextShot,
+} from '@/components/product/shots/DevboxesShots'
 import { CtaBand } from '@/components/sections/CtaBand'
 import { Faq } from '@/components/sections/Faq'
 import { FeatureCells } from '@/components/sections/FeatureCells'
@@ -67,7 +67,9 @@ export default function DevboxesPage() {
           aria-hidden="true"
           className="bg-accent/15 absolute inset-x-[15%] top-10 bottom-10 -z-10 blur-3xl"
         />
-        <DevboxSessionMock />
+        <div className="mx-auto max-w-[1200px]">
+          <DevboxSessionShot theme="dark" />
+        </div>
       </div>
 
       <section className="rule-top">
@@ -88,8 +90,8 @@ export default function DevboxesPage() {
           description="Each Devbox is a working VM with Docker ready from the first boot. Agents build, run, and test their changes the way your engineers do, before a pull request ever reaches you."
         />
         <div className="grid gap-3 md:grid-cols-2">
-          <DevboxTerminalMock />
-          <DevboxBrowserMock />
+          <DevboxTerminalShot theme="light" />
+          <DevboxBrowserShot theme="light" />
         </div>
         <FeatureCells
           items={environmentCells}
@@ -106,7 +108,7 @@ export default function DevboxesPage() {
           title="Safe autonomy"
           description="Hand off a four-hour fuzz run, close your laptop, and come back to a pull request. You decide how often an agent stops to ask, from every action to never, and the sandbox keeps the work contained either way."
         />
-        <FeatureRow media={<DevboxFleetMock />}>
+        <FeatureRow media={<DevboxAutonomyShot theme="dark" />}>
           {autonomyPoints.map((point) => (
             <div
               key={point.title}
@@ -139,7 +141,7 @@ export default function DevboxesPage() {
         <FeatureRow
           reverse
           title="Pick a harness for each session"
-          media={<HarnessPickerMock />}
+          media={<HarnessPickerShot theme="light" />}
         >
           <p className="m-0">
             Run Claude Code, Codex, OpenCode, Pi, or Gemini CLI, and switch when
@@ -163,7 +165,7 @@ export default function DevboxesPage() {
         />
         <FeatureRow
           title="Open source and fully self-hostable"
-          media={<SelfHostedDiagram />}
+          media={<SelfHostedShot theme="dark" />}
         >
           <p className="m-0">
             Devboxes run on Kubernetes and the CNCF project Agent Substrate, so
@@ -178,7 +180,7 @@ export default function DevboxesPage() {
         <FeatureRow
           reverse
           title="Infrastructure context, built in"
-          media={<WorkbenchContextMock />}
+          media={<WorkbenchContextShot theme="dark" />}
         >
           <p className="m-0">
             Each Devbox inherits the observability, infrastructure, and GitOps
