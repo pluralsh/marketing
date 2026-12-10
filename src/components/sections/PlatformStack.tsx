@@ -316,7 +316,7 @@ function Flow({ d, run }: { d: string; run: boolean }) {
       initial={false}
       animate={run ? { strokeDashoffset: [18, 0] } : { strokeDashoffset: 0 }}
       transition={
-        run ? { duration: 1.2, ease: 'linear', repeat: Infinity } : undefined
+        run ? { duration: 3, ease: 'linear', repeat: Infinity } : undefined
       }
     />
   )

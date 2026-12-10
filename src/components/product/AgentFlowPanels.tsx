@@ -14,6 +14,7 @@ import {
   doneButton,
   radius,
   type ShotTheme,
+  shotThemes,
   SnippetStage,
   Spinner,
   ui,
@@ -44,15 +45,33 @@ export function Reveal({
   )
 }
 
-/** Fixed-height stage so the three panels line up in the timeline. */
+/**
+ * Fixed-height stage so the three panels line up in the timeline. With
+ * `bare`, only the card renders (themed, no stage): for layouts that float
+ * the cards on their own background.
+ */
 function PanelStage({
   stageRef,
   theme = 'light',
+  bare,
   children,
 }: React.PropsWithChildren<{
   stageRef: React.Ref<HTMLDivElement>
   theme?: ShotTheme
+  bare?: boolean
 }>) {
+  if (bare)
+    return (
+      <div
+        ref={stageRef}
+        aria-hidden="true"
+        data-theme={theme}
+        style={shotThemes[theme] as React.CSSProperties}
+        className="font-console text-(--s-text)"
+      >
+        {children}
+      </div>
+    )
   return (
     <div aria-hidden="true">
       <SnippetStage
@@ -65,6 +84,9 @@ function PanelStage({
     </div>
   )
 }
+
+/** Props every step panel takes. */
+type PanelProps = { theme?: ShotTheme; bare?: boolean }
 
 function CardHeader({
   icon,
@@ -112,7 +134,7 @@ const configRows: [string, string[]][] = [
 ]
 
 /** Step 1: a workbench fills in its tools, runbook, access and model. */
-export function ConfigurePanel({ theme }: { theme?: ShotTheme } = {}) {
+export function ConfigurePanel({ theme, bare }: PanelProps = {}) {
   const { ref, phase } = useLoopPhase(configRows.length + 1)
   const saved = phase > configRows.length
 
@@ -120,6 +142,7 @@ export function ConfigurePanel({ theme }: { theme?: ShotTheme } = {}) {
     <PanelStage
       stageRef={ref}
       theme={theme}
+      bare={bare}
     >
       <Card>
         <CardHeader
@@ -225,7 +248,7 @@ function StatusRow({
 }
 
 /** Step 2: an alert arrives and subagents investigate in turn. */
-export function InvestigatePanel({ theme }: { theme?: ShotTheme } = {}) {
+export function InvestigatePanel({ theme, bare }: PanelProps = {}) {
   const { ref, phase } = useLoopPhase(subagents.length + 3)
   const found = phase > subagents.length + 1
   const opened = phase > subagents.length + 2
@@ -234,6 +257,7 @@ export function InvestigatePanel({ theme }: { theme?: ShotTheme } = {}) {
     <PanelStage
       stageRef={ref}
       theme={theme}
+      bare={bare}
     >
       <Card>
         <div
@@ -285,7 +309,7 @@ export function InvestigatePanel({ theme }: { theme?: ShotTheme } = {}) {
 }
 
 /** Step 3: the draft PR gathers its checks, then a human approves it. */
-export function ApprovePanel({ theme }: { theme?: ShotTheme } = {}) {
+export function ApprovePanel({ theme, bare }: PanelProps = {}) {
   const { ref, phase } = useLoopPhase(4)
   const approved = phase >= 3
 
@@ -293,6 +317,7 @@ export function ApprovePanel({ theme }: { theme?: ShotTheme } = {}) {
     <PanelStage
       stageRef={ref}
       theme={theme}
+      bare={bare}
     >
       <Card>
         <CardHeader
