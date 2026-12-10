@@ -169,14 +169,13 @@ function Side({
 }) {
   const node = (id: string) => side.nodes.find((n) => n.id === id)
   const pods = (n?: ArchNode) => (n?.pods ? n.pods(level, QUERY_LOAD) : 0)
-  const box = (id: string, grow = false) => {
+  const box = (id: string) => {
     const n = node(id)
     return n ? (
       <Box
         node={n}
         count={pods(n)}
         ours={ours}
-        grow={grow}
       />
     ) : null
   }
@@ -186,20 +185,6 @@ function Side({
       {lr}
     </div>
   )
-  const both = (k: string) =>
-    lanes(
-      <Link
-        key={`${k}w`}
-        color={colors.write}
-        live={live}
-      />,
-      <Link
-        key={`${k}r`}
-        color={colors.read}
-        live={live}
-        up
-      />
-    )
 
   const ing = node('ing')
   const replicas = ing?.sub?.match(/RF=(\d)/)?.[1]
@@ -227,101 +212,59 @@ function Side({
         </span>
       </header>
 
-      {lanes(box('agents'), box('grafana'))}
-
-      {ours ? (
-        <>
-          {lanes(
-            <Link
-              color={colors.write}
-              live={live}
-            />,
-            <Link
-              color={colors.read}
-              live={live}
-              up
-            />
-          )}
-          <div className="grid grid-cols-2 gap-2.5">
-            {box('writers', true)}
-            {box('readers', true)}
-          </div>
-          {both('a')}
-          {box('control')}
-          {both('b')}
-          {box('slate')}
-        </>
-      ) : (
-        <>
-          <div className="grid flex-1 grid-cols-2 gap-2.5">
-            {/* Write lane */}
-            <div className="flex min-w-0 flex-col">
-              <Link
-                color={colors.write}
-                live={live}
-              />
-              {box('dist')}
-              <Link
-                color={colors.write}
-                live={live}
-                label={replicas ? `${replicas} copies` : undefined}
-              />
-              {box('ing', true)}
+      {/* Both paths run the full height behind the cards. */}
+      <div className="relative flex flex-col">
+        <Paths
+          colors={colors}
+          live={live}
+        />
+        {lanes(box('agents'), box('grafana'))}
+        <Gap />
+        {ours ? (
+          <>
+            {lanes(box('writers'), box('readers'))}
+            <Gap />
+            {box('control')}
+            <Gap />
+            {box('slate')}
+          </>
+        ) : (
+          <>
+            <div className="grid grid-cols-2 items-start gap-2.5">
+              {/* Write lane */}
+              <div className="flex min-w-0 flex-col">
+                {box('dist')}
+                <Gap label={replicas ? `${replicas} copies` : undefined} />
+                {box('ing')}
+              </div>
+              {/* Read lane */}
+              <div className="flex min-w-0 flex-col">
+                {box('fe')}
+                {node('sched') && (
+                  <>
+                    <Gap />
+                    {box('sched')}
+                  </>
+                )}
+                <Gap />
+                {box('querier')}
+                <Gap />
+                {box('gw')}
+                <Gap />
+                {box('cache')}
+              </div>
             </div>
-            {/* Read lane */}
-            <div className="flex min-w-0 flex-col">
-              <Link
-                color={colors.read}
-                live={live}
-                up
-              />
-              {box('fe')}
-              {node('sched') && (
-                <>
-                  <Link
-                    color={colors.read}
-                    live={live}
-                    up
-                  />
-                  {box('sched')}
-                </>
-              )}
-              <Link
-                color={colors.read}
-                live={live}
-                up
-              />
-              {box('querier')}
-              <Link
-                color={colors.read}
-                live={live}
-                up
-              />
-              {box('gw')}
-              <Link
-                color={colors.read}
-                live={live}
-                up
-              />
-              {box('cache')}
-            </div>
-          </div>
-          {both('a')}
-          {box('ring')}
-          {both('b')}
-          {node('extra') ? (
-            <div className="grid grid-cols-2 gap-2.5">
-              {box('compactor')}
-              {box('extra')}
-            </div>
-          ) : (
-            box('compactor')
-          )}
-        </>
-      )}
-
-      {both('c')}
-      {box('store')}
+            <Gap />
+            {box('ring')}
+            <Gap />
+            {node('extra')
+              ? lanes(box('compactor'), box('extra'))
+              : box('compactor')}
+          </>
+        )}
+        <Gap />
+        {box('store')}
+      </div>
 
       <Stats items={side.stats(level, QUERY_LOAD)} />
     </section>
@@ -334,12 +277,10 @@ function Box({
   node,
   count,
   ours,
-  grow,
 }: {
   node: ArchNode
   count: number
   ours: boolean
-  grow?: boolean
 }) {
   const tone = node.tone ?? 'stateless'
   const band = tone === 'ring'
@@ -353,14 +294,14 @@ function Box({
       className={cn(
         'flex min-w-0 flex-col gap-1.5 border px-2.5 py-2',
         radius.inner,
-        grow && 'flex-1',
         band || tone === 'cache' ? 'border-dashed' : '',
+        'relative',
         tone === 'store'
           ? cn(ui.fillTwo, ui.line)
           : tone === 'client' || band
-            ? cn('bg-transparent', 'border-(--s-line-strong)')
+            ? 'border-(--s-line-strong) bg-(--s-card)'
             : ours
-              ? 'border-[#747AF6]/50 bg-[#747AF6]/[0.07]'
+              ? 'border-[#747AF6]/50 bg-(--s-card) bg-[linear-gradient(rgb(116_122_246/0.07),rgb(116_122_246/0.07))]'
               : cn(ui.fill, ui.line)
       )}
     >
@@ -447,34 +388,10 @@ function Box({
   )
 }
 
-/** A short vertical connector with a packet travelling along it. */
-function Link({
-  color,
-  live,
-  up,
-  label,
-}: {
-  color: string
-  live: boolean
-  /** Reads travel back up to the query. */
-  up?: boolean
-  label?: string
-}) {
+/** Space between two cards; the path lines show through it. */
+function Gap({ label }: { label?: string }) {
   return (
-    <div className="relative mx-auto h-5 w-full">
-      <span
-        className="absolute top-0 bottom-0 left-1/2 w-px -translate-x-1/2 opacity-60"
-        style={{ backgroundColor: color }}
-      />
-      {live && (
-        <motion.span
-          className="absolute left-1/2 size-[5px] -translate-x-1/2 rounded-full"
-          style={{ backgroundColor: color, boxShadow: `0 0 6px ${color}` }}
-          initial={{ top: up ? '100%' : '0%' }}
-          animate={{ top: up ? ['100%', '0%'] : ['0%', '100%'] }}
-          transition={{ duration: 1.1, repeat: Infinity, ease: 'linear' }}
-        />
-      )}
+    <div className="relative h-6">
       {label && (
         <span
           className={cn(
@@ -485,6 +402,64 @@ function Link({
           {label}
         </span>
       )}
+    </div>
+  )
+}
+
+const PACKETS = 3
+const TRIP = 4.2 // seconds from top to bottom
+
+/**
+ * The write path down the left lane and the read path up the right one,
+ * each a single line from the clients to object storage. Packets make the
+ * whole trip, passing behind the cards, so they glide instead of hopping.
+ */
+function Paths({
+  colors,
+  live,
+}: {
+  colors: Record<Mode, string>
+  live: boolean
+}) {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 grid grid-cols-2 gap-2.5 overflow-hidden"
+    >
+      {(['write', 'read'] as const).map((mode) => {
+        const color = colors[mode]
+        const up = mode === 'read'
+        return (
+          <div
+            key={mode}
+            className="relative"
+          >
+            <span
+              className="absolute top-0 bottom-0 left-1/2 w-px -translate-x-1/2 opacity-60"
+              style={{ backgroundColor: color }}
+            />
+            {live &&
+              Array.from({ length: PACKETS }, (_, k) => (
+                <motion.span
+                  key={k}
+                  className="absolute left-1/2 size-[5px] -translate-x-1/2 rounded-full"
+                  style={{
+                    backgroundColor: color,
+                    boxShadow: `0 0 6px ${color}`,
+                  }}
+                  initial={{ top: up ? '100%' : '0%' }}
+                  animate={{ top: up ? ['100%', '0%'] : ['0%', '100%'] }}
+                  transition={{
+                    duration: TRIP,
+                    repeat: Infinity,
+                    ease: 'linear',
+                    delay: (k * TRIP) / PACKETS,
+                  }}
+                />
+              ))}
+          </div>
+        )
+      })}
     </div>
   )
 }
