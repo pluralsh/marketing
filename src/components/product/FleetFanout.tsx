@@ -17,11 +17,11 @@ const TOP_Y = 150 // where the lines leave the window
 const END_Y = 350 // where they land on a cluster
 
 const groups = [
-  { label: 'AWS', from: 40, to: 132 },
-  { label: 'Google Cloud', from: 160, to: 252 },
-  { label: 'Azure', from: 280, to: 372 },
-  { label: 'Datacenter', from: 400, to: 470 },
-  { label: 'Edge', from: 498, to: 560 },
+  { label: 'AWS', logo: 'eks', from: 40, to: 132 },
+  { label: 'Google Cloud', logo: 'gke', from: 160, to: 252 },
+  { label: 'Azure', logo: 'aks', from: 280, to: 372 },
+  { label: 'Datacenter', logo: 'k8s', from: 400, to: 470 },
+  { label: 'Edge', logo: 'k3s', from: 498, to: 560 },
 ]
 
 // Four clusters per group, evenly spaced across the group's span.
@@ -198,9 +198,15 @@ export function FleetFanout() {
           )
         })}
 
-        {/* Where the clusters run. */}
+        {/* Where the clusters run: the distro each one uses, then the place. */}
         {groups.map((group) => {
           const mid = (group.from + group.to) / 2
+          // Logo then label, centered together under the group. The label
+          // width is estimated (about 6.4 units per character at 12px).
+          const logo = 14
+          const gap = 5
+          const width = logo + gap + group.label.length * 6.4
+          const left = mid - width / 2
           return (
             <g key={group.label}>
               <line
@@ -210,10 +216,16 @@ export function FleetFanout() {
                 y2={END_Y + 20}
                 stroke="rgba(255,255,255,0.22)"
               />
+              <image
+                href={`/images/distros/${group.logo}.svg`}
+                x={left}
+                y={END_Y + 32}
+                width={logo}
+                height={logo}
+              />
               <text
-                x={mid}
+                x={left + logo + gap}
                 y={END_Y + 44}
-                textAnchor="middle"
                 fontSize={12}
                 fill="#A1A5B0"
                 className="font-console"
