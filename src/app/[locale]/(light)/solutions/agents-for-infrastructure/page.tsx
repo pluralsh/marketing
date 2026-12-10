@@ -20,6 +20,7 @@ import { CtaBand } from '@/components/sections/CtaBand'
 import { FeatureRow } from '@/components/sections/FeatureRow'
 import { LinkCards } from '@/components/sections/LinkCards'
 import { PageHero } from '@/components/sections/PageHero'
+import { ProblemList } from '@/components/sections/ProblemList'
 import { ResultsInfographic } from '@/components/sections/ResultsInfographic'
 import { Accent, Section } from '@/components/sections/Section'
 import { SectionHeading } from '@/components/sections/SectionHeading'
@@ -44,19 +45,6 @@ export const metadata: Metadata = pageMetadata(
     noindex: true,
   }
 )
-
-const problems = [
-  {
-    title: 'They need access your security team won’t approve.',
-  },
-  {
-    title:
-      'They see only pieces of your infrastructure, so they can’t fix issues end to end.',
-  },
-  {
-    title: 'They make changes no one reviews or can trace.',
-  },
-]
 
 const benefits = [
   {
@@ -162,29 +150,7 @@ export default function AgentsForInfrastructurePage() {
           eyebrow="The problem"
           title="AI agents promise a lot, but few are ready for production."
         />
-        <ul className="m-0 flex list-none flex-col p-0">
-          {problems.map((problem) => (
-            <li
-              key={problem.title}
-              className="border-line flex items-start gap-4 border-b py-6 first:pt-0 last:border-b-0 last:pb-0"
-            >
-              <span
-                aria-hidden="true"
-                className="border-line-strong text-danger flex size-8 shrink-0 items-center justify-center rounded-full border"
-              >
-                <Icon
-                  path="M7 7l10 10 M17 7L7 17"
-                  size={14}
-                />
-              </span>
-              <span className="flex flex-col gap-1.5">
-                <span className="text-ink text-xl leading-snug">
-                  {problem.title}
-                </span>
-              </span>
-            </li>
-          ))}
-        </ul>
+        <ProblemList />
       </Section>
 
       <section className="rule-top">

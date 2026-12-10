@@ -1,0 +1,186 @@
+'use client'
+
+import { motion, useInView, useReducedMotion } from 'motion/react'
+import { useEffect, useRef, useState } from 'react'
+
+import { Chip, shotThemes, Spinner } from '@/components/product/shotKit'
+import { Icon } from '@/components/ui/Icon'
+import { cn } from '@/utils/cn'
+
+/*
+ * "The problem": each row plays out how a typical agent fails, as a short
+ * console-style trace under the sentence. The ✕ turns red when its failure
+ * lands. Plays once on scroll; reduced motion shows the end state.
+ */
+
+const LAST_PHASE = 7
+const STEP_MS = 750
+
+function useOncePhase() {
+  const ref = useRef<HTMLUListElement>(null)
+  const inView = useInView(ref, { once: true, amount: 0.4 })
+  const reduced = useReducedMotion()
+  const [phase, setPhase] = useState(0)
+
+  useEffect(() => {
+    if (reduced || !inView || phase >= LAST_PHASE) return
+    const timer = setTimeout(() => setPhase(phase + 1), STEP_MS)
+    return () => clearTimeout(timer)
+  }, [inView, phase, reduced])
+
+  return { ref, phase: reduced ? LAST_PHASE : phase }
+}
+
+function Show({
+  when,
+  className,
+  children,
+}: React.PropsWithChildren<{ when: boolean; className?: string }>) {
+  return (
+    <motion.span
+      initial={false}
+      animate={{ opacity: when ? 1 : 0, x: when ? 0 : -6 }}
+      transition={{ duration: 0.3, ease: 'easeOut' }}
+      className={cn('inline-flex items-center gap-1.5', className)}
+    >
+      {children}
+    </motion.span>
+  )
+}
+
+const mono = 'font-console-mono text-[12px] text-(--s-muted)'
+
+function AccessTrace({ phase }: { phase: number }) {
+  return (
+    <>
+      <Show when={phase >= 1}>
+        <span className={mono}>request cluster-admin on prod</span>
+      </Show>
+      <Show when={phase >= 1}>
+        {phase >= 2 ? (
+          <Chip tone="danger">Denied</Chip>
+        ) : (
+          <Chip>
+            <Spinner /> Security review
+          </Chip>
+        )}
+      </Show>
+    </>
+  )
+}
+
+const sources = ['Logs', 'Metrics', 'Terraform', 'GitOps']
+
+function ContextTrace({ phase }: { phase: number }) {
+  return (
+    <>
+      {sources.map((source, i) => {
+        const seen = i === 0
+        const resolved = seen ? phase >= 4 : phase >= 5
+        return (
+          <Show
+            key={source}
+            when={phase >= 3}
+          >
+            <Chip
+              tone={resolved && seen ? 'success' : 'neutral'}
+              className={cn(
+                resolved && !seen && 'border-dashed line-through opacity-50'
+              )}
+            >
+              {source}
+            </Chip>
+          </Show>
+        )
+      })}
+      <Show when={phase >= 5}>
+        <span className="text-[12px] font-semibold text-(--s-danger)">
+          Sees 1 of 4
+        </span>
+      </Show>
+    </>
+  )
+}
+
+function ChangeTrace({ phase }: { phase: number }) {
+  return (
+    <>
+      <Show when={phase >= 6}>
+        <span className={mono}>kubectl apply -f fix.yaml</span>
+      </Show>
+      <Show when={phase >= 7}>
+        <Chip tone="warning">No review</Chip>
+        <Chip tone="warning">No audit log</Chip>
+      </Show>
+    </>
+  )
+}
+
+const problems = [
+  {
+    title: 'They need access your security team won’t approve.',
+    Trace: AccessTrace,
+    failsAt: 2,
+  },
+  {
+    title:
+      'They see only pieces of your infrastructure, so they can’t fix issues end to end.',
+    Trace: ContextTrace,
+    failsAt: 5,
+  },
+  {
+    title: 'They make changes no one reviews or can trace.',
+    Trace: ChangeTrace,
+    failsAt: 7,
+  },
+]
+
+export function ProblemList() {
+  const { ref, phase } = useOncePhase()
+
+  return (
+    <ul
+      ref={ref}
+      style={shotThemes.light as React.CSSProperties}
+      className="m-0 flex list-none flex-col p-0"
+    >
+      {problems.map(({ title, Trace, failsAt }) => {
+        const failed = phase >= failsAt
+        return (
+          <li
+            key={title}
+            className="border-line flex items-start gap-4 border-b py-6 first:pt-0 last:border-b-0 last:pb-0"
+          >
+            <motion.span
+              aria-hidden="true"
+              initial={false}
+              animate={{ scale: failed ? [1, 1.15, 1] : 1 }}
+              transition={{ duration: 0.3 }}
+              className={cn(
+                'flex size-8 shrink-0 items-center justify-center rounded-full border transition-colors duration-300',
+                failed
+                  ? 'border-danger/40 bg-danger/10 text-danger'
+                  : 'border-line-strong text-muted'
+              )}
+            >
+              <Icon
+                path="M7 7l10 10 M17 7L7 17"
+                size={14}
+              />
+            </motion.span>
+            <span className="flex min-w-0 flex-col gap-3">
+              <span className="text-ink text-xl leading-snug">{title}</span>
+              {/* Decorative replay of the failure; the sentence carries the meaning. */}
+              <span
+                aria-hidden="true"
+                className="font-console flex min-h-6 flex-wrap items-center gap-2"
+              >
+                <Trace phase={phase} />
+              </span>
+            </span>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
