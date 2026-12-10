@@ -18,7 +18,7 @@ const gitopsTransition = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      shot: 'deploy-service',
+      shot: 'self-service-desktop',
     },
     {
       type: 'statement',

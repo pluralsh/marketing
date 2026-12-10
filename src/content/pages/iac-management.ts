@@ -18,7 +18,7 @@ const iacManagement = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      shot: 'stack-runs',
+      shot: 'stacks-desktop',
     },
     {
       type: 'featureRow',

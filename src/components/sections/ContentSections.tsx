@@ -69,7 +69,7 @@ function Hero({ section }: { section: HeroSection }) {
           />
         </div>
       ) : section.shot ? (
-        <div className="px-gutter pb-14">
+        <div className="px-[clamp(12px,2vw,24px)] pb-16">
           <ContentShot
             id={section.shot}
             theme="dark"

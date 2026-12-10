@@ -19,7 +19,7 @@ const teamEfficiency = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      shot: 'chat-to-pr',
+      shot: 'ai-desktop',
     },
     {
       type: 'featureGrid',

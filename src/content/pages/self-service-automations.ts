@@ -19,7 +19,7 @@ const selfServiceAutomations = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      shot: 'pr-automation',
+      shot: 'self-service-desktop',
     },
     {
       type: 'featureGrid',

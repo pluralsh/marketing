@@ -18,7 +18,7 @@ const kubernetesMigration = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      shot: 'upgrade-plan',
+      shot: 'upgrade-desktop',
     },
     {
       type: 'statement',
