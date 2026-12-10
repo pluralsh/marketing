@@ -33,7 +33,7 @@ const layers = [
     y: 150,
     collapsed: 110,
     title: 'Agents',
-    body: 'Upgrade Assistant, Sentinels and the agents you build in Workbenches',
+    body: 'Upgrade Assistant, Sentinels and your Workbenches agents',
     color: '#747AF6',
   },
   {
@@ -41,7 +41,7 @@ const layers = [
     y: 280,
     collapsed: 0,
     title: 'Context',
-    body: 'A live map of your clusters, cloud, Terraform and GitOps state',
+    body: 'Live map of clusters, cloud, Terraform and GitOps',
     color: '#66C7FF',
   },
   {
@@ -49,7 +49,7 @@ const layers = [
     y: 410,
     collapsed: -110,
     title: 'Guardrails',
-    body: 'Sandboxed runs, your approved models and pull requests you approve',
+    body: 'Sandboxed runs, approved models and reviewed PRs',
     color: '#99F5D5',
   },
 ] as const
@@ -322,16 +322,22 @@ function Flow({ d, run }: { d: string; run: boolean }) {
   )
 }
 
-function useIsWide() {
-  const [wide, setWide] = useState(true)
+/**
+ * Labels sit beside the stack only when the diagram itself has room for them,
+ * whatever the viewport (the two-column layout makes it narrow on laptops).
+ */
+function useHasRoom(ref: React.RefObject<HTMLDivElement | null>) {
+  const [room, setRoom] = useState(true)
   useEffect(() => {
-    const query = window.matchMedia('(min-width: 768px)')
-    const update = () => setWide(query.matches)
-    update()
-    query.addEventListener('change', update)
-    return () => query.removeEventListener('change', update)
-  }, [])
-  return wide
+    const el = ref.current
+    if (!el) return
+    const observer = new ResizeObserver(([entry]) =>
+      setRoom(entry.contentRect.width >= 620)
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [ref])
+  return room
 }
 
 export function PlatformStack() {
@@ -339,7 +345,7 @@ export function PlatformStack() {
   const inView = useInView(ref, { once: true, amount: 0.35 })
   const reduced = useReducedMotion()
   const spread = inView || !!reduced
-  const wide = useIsWide()
+  const wide = useHasRoom(ref)
 
   // Narrow screens drop the label column and list the layers below.
   const viewBox = wide
@@ -349,9 +355,9 @@ export function PlatformStack() {
   return (
     <div
       style={shotThemes.dark as React.CSSProperties}
-      className="relative grid gap-10 overflow-hidden rounded-[16px] bg-(--s-stage) bg-[radial-gradient(rgba(255,255,255,0.07)_1px,transparent_1px)] [background-size:16px_16px] p-[clamp(24px,5vw,64px)] text-(--s-text) lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] lg:items-center"
+      className="relative grid gap-10 overflow-hidden rounded-[16px] bg-(--s-stage) bg-[radial-gradient(rgba(255,255,255,0.07)_1px,transparent_1px)] [background-size:16px_16px] p-[clamp(24px,5vw,64px)] text-(--s-text) xl:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] xl:items-center"
     >
-      <div className="flex flex-col gap-5">
+      <div className="flex max-w-[640px] flex-col gap-5">
         <h2 className="text-heading-md m-0 text-balance text-(--s-text)">
           One platform under every agent
         </h2>
@@ -418,7 +424,7 @@ export function PlatformStack() {
             layers.map((layer) => (
               <motion.line
                 key={layer.key}
-                x1={200}
+                x1={224}
                 y1={layer.y}
                 x2={CX - W - 6}
                 y2={layer.y}
@@ -471,16 +477,16 @@ export function PlatformStack() {
                 initial={false}
                 animate={{ opacity: spread ? 1 : 0, x: spread ? 0 : -8 }}
                 transition={{ delay: spread ? 0.5 + i * 0.1 : 0 }}
-                className="absolute left-0 flex w-[24%] -translate-y-1/2 flex-col gap-1"
+                className="absolute left-0 flex w-[27%] -translate-y-1/2 flex-col gap-1"
                 style={{ top: `${(layer.y / VIEW.h) * 100}%` }}
               >
                 <span
-                  className="font-console text-[15px] font-semibold"
+                  className="font-console text-[14px] font-semibold"
                   style={{ color: layer.color }}
                 >
                   {layer.title}
                 </span>
-                <span className="font-console text-[12px] leading-snug text-(--s-muted)">
+                <span className="font-console text-[12px] leading-[1.35] text-(--s-muted)">
                   {layer.body}
                 </span>
               </motion.div>
@@ -490,7 +496,7 @@ export function PlatformStack() {
       </div>
 
       {!wide && (
-        <ul className="m-0 flex list-none flex-col gap-4 p-0">
+        <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-3">
           {layers.map((layer) => (
             <li
               key={layer.key}
