@@ -6,7 +6,7 @@ import {
   SentinelSweepSnippet,
   UpgradePrepSnippet,
 } from '@/components/product/ConsoleSnippets'
-import { PullArchitecture } from '@/components/product/PullArchitecture'
+import { FleetFanout } from '@/components/product/FleetFanout'
 import { ShotPlaceholder } from '@/components/product/ShotPlaceholder'
 import { FleetOverviewSnippet } from '@/components/product/SolutionSnippets'
 import { ResultsInfographic } from '@/components/sections/ResultsInfographic'
@@ -90,7 +90,7 @@ const content: SolutionPageContent = {
       eyebrow: 'Fleet-scale GitOps',
       title: 'Deploy to any cluster, anywhere',
       body: 'One pull-based system reconciles Terraform, Helm and manifests into any cloud, datacenter or edge site, even at thousand-cluster scale.',
-      media: <PullArchitecture />,
+      media: <FleetFanout />,
       link: {
         label: 'Explore fleet-scale GitOps',
         href: '/products/fleet-scale-gitops',
