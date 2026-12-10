@@ -18,7 +18,7 @@ const continuousDeployment = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      shot: 'clusters-table',
+      shot: 'clusters-desktop',
     },
     {
       type: 'featureRow',

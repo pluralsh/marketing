@@ -362,7 +362,7 @@ function PrRow({
       </span>
       <span className="min-w-0 flex-1 truncate">{title}</span>
       <Chip
-        tone={status === 'Open' ? 'success' : 'info'}
+        tone={status === 'Open' ? 'info' : 'success'}
         className={prChip}
       >
         {status}
@@ -431,7 +431,7 @@ export function GovernedPrShot({ theme = 'light' }: ShotProps) {
           }
           chip={
             <Chip
-              tone={merged ? 'info' : 'success'}
+              tone={merged ? 'success' : 'info'}
               className="w-[64px] justify-center"
             >
               {merged ? 'Merged' : 'Open'}

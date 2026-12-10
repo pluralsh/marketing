@@ -75,6 +75,20 @@ radius, chips and fonts as every other shot, plus:
   hero copy rather than beside it.
 - **Keep the script short**: act once, show the outcome.
 
+Build new full-frame shots on `ConsoleWindow` (`shots/ConsoleWindow.tsx`): it
+gives the stage, the console's icon rail and breadcrumb, width tracking and the
+autoplay cursor (`useConsoleDemo`). The page body is yours. `HomeDesktop`,
+`UpgradeDesktop`, `ClustersDesktop`, `AiDesktop`, `SelfServiceDesktop`,
+`StacksDesktop` and `SecurityDesktop` are built on it.
+
+## Shots on data-driven pages
+
+Pages in `src/content/pages` pick a shot by id instead of an image:
+`shot: 'upgrade-plan'` on a hero or feature row. The ids live in
+`shots/contentShots.tsx`. Heroes render dark and should use a full console
+screen (`*-desktop`); feature rows render light and use a snippet that shows
+what that row's copy says.
+
 ## Themes
 
 Every shot takes `theme="dark" | "light"`. Tokens are CSS variables set on the

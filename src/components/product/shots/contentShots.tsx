@@ -50,6 +50,13 @@ import {
   VersionSelectionShot,
 } from './UpgradeShots'
 import { PullArchitecture } from '../PullArchitecture'
+import { HomeDesktop } from './HomeDesktop'
+import { UpgradeDesktop } from './UpgradeDesktop'
+import { ClustersDesktop } from './ClustersDesktop'
+import { AiDesktop } from './AiDesktop'
+import { SelfServiceDesktop } from './SelfServiceDesktop'
+import { StacksDesktop } from './StacksDesktop'
+import { SecurityDesktop } from './SecurityDesktop'
 
 /**
  * Product shots that data-driven pages (`src/content/pages`) can show in place
@@ -57,6 +64,14 @@ import { PullArchitecture } from '../PullArchitecture'
  * a hero and light in a feature row.
  */
 const contentShots = {
+  // Full console screens, for heroes.
+  'home-desktop': (theme) => <HomeDesktop theme={theme} />,
+  'upgrade-desktop': (theme) => <UpgradeDesktop theme={theme} />,
+  'clusters-desktop': (theme) => <ClustersDesktop theme={theme} />,
+  'ai-desktop': (theme) => <AiDesktop theme={theme} />,
+  'self-service-desktop': (theme) => <SelfServiceDesktop theme={theme} />,
+  'stacks-desktop': (theme) => <StacksDesktop theme={theme} />,
+  'security-desktop': (theme) => <SecurityDesktop theme={theme} />,
   'cluster-overview': (theme) => <ClusterOverviewShot theme={theme} />,
   'clusters-table': (theme) => <ClustersTableShot theme={theme} />,
   'policy-violations': (theme) => <PolicyViolationsShot theme={theme} />,

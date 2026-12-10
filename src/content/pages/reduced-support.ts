@@ -19,7 +19,7 @@ const reducedSupport = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      shot: 'ai-chat',
+      shot: 'ai-desktop',
     },
     {
       type: 'statement',

@@ -16,7 +16,7 @@ const lpDemo = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      shot: 'cluster-overview',
+      shot: 'home-desktop',
     },
     {
       type: 'statement',
