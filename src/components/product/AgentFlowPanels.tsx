@@ -4,9 +4,10 @@ import { motion } from 'motion/react'
 
 import { cn } from '@/utils/cn'
 
-import { PrOpenIcon, WorkbenchIcon } from './consoleIcons'
+import { PrOpenIcon } from './consoleIcons'
 import { GitHubLogo, LokiLogo, PrometheusLogo } from './integrationLogos'
 import {
+  AgentAvatar,
   Card,
   Check,
   Chip,
@@ -146,7 +147,7 @@ export function ConfigurePanel({ theme, bare }: PanelProps = {}) {
     >
       <Card>
         <CardHeader
-          icon={<WorkbenchIcon size={13} />}
+          icon={<AgentAvatar size={24} />}
           title="incident-responder"
         />
         <div className="flex flex-col gap-2.5 px-4 py-3.5">

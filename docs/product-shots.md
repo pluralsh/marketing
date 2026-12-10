@@ -127,6 +127,11 @@ One nested scale (`radius` in `shotKit.tsx`). Never hardcode another value.
   screen-reader name) instead of long text chips.
 - **Tool logos keep their brand colors** (Prometheus orange, Loki gradient);
   app logos (Linear, GitHub) use `currentColor` so they follow the theme.
+- **Plural as an actor uses `AgentAvatar`**: the Plural mark in a glowing
+  purple tile. Use it only where Plural did something (an agent's card, a
+  job, the author of a PR). Keep standard icons (PR, check, alert) for types
+  of things, and don't use internal console icons a visitor can't read.
+  No separate AI sub-brand: the agents are Plural.
 
 - **Purple outline marks the agent, not the focus.** Only use `agentFrame` on
   a card that _is_ the agent (a workbench or sandbox), never to highlight an

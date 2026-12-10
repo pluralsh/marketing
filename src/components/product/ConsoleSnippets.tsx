@@ -10,8 +10,9 @@ import { useEffect, useRef, useState } from 'react'
 
 import { cn } from '@/utils/cn'
 
-import { PrOpenIcon, WorkbenchIcon } from './consoleIcons'
+import { PrOpenIcon } from './consoleIcons'
 import {
+  AgentAvatar,
   agentFrame,
   Card,
   Chip,
@@ -79,7 +80,7 @@ export function PrApprovalSnippet({ theme }: { theme?: ShotTheme } = {}) {
       <Connector />
       <Card className={agentFrame}>
         <div className="flex items-center gap-2.5 px-4 py-3">
-          <WorkbenchIcon size={14} />
+          <AgentAvatar size={20} />
           <span className="truncate font-semibold">demo-workbench</span>
           <span className="ml-auto">
             {phase > diff.length ? (
@@ -498,14 +499,7 @@ export function TriggerSnippet({ theme }: { theme?: ShotTheme } = {}) {
               <p className="m-0 mt-1">{trigger.event}</p>
             </div>
             <div className="flex items-center gap-3 px-4 py-3.5">
-              <span
-                className={cn(
-                  'flex size-7 shrink-0 items-center justify-center rounded-[6px]',
-                  ui.fillTwo
-                )}
-              >
-                <WorkbenchIcon size={14} />
-              </span>
+              <AgentAvatar size={28} />
               <div className="min-w-0 flex-1">
                 <p className="m-0 truncate font-semibold">{trigger.job}</p>
                 <p className={cn('m-0 text-[12px]', ui.xlight)}>

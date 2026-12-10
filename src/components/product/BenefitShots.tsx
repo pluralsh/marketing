@@ -2,8 +2,9 @@
 
 import { cn } from '@/utils/cn'
 
-import { PrOpenIcon, WorkbenchIcon } from './consoleIcons'
+import { PrOpenIcon } from './consoleIcons'
 import {
+  AgentAvatar,
   agentFrame,
   Card,
   Check,
@@ -52,7 +53,7 @@ export function SandboxShot({ theme = 'light' }: { theme?: ShotTheme }) {
           <Card className={cn('mt-2 text-[12px]', agentFrame)}>
             <div className="flex flex-col gap-2 px-3 py-2.5">
               <span className="flex items-center gap-2 font-semibold">
-                <WorkbenchIcon size={13} /> Agent sandbox
+                <AgentAvatar size={18} /> Agent sandbox
               </span>
               <span className="flex items-center justify-between gap-2">
                 <span className={ui.light}>Model</span>
@@ -118,7 +119,7 @@ export function ContextShot({ theme = 'light' }: { theme?: ShotTheme }) {
             agentFrame
           )}
         >
-          <WorkbenchIcon size={13} /> Agent
+          <AgentAvatar size={18} /> Agent
         </Card>
       </div>
     </BenefitStage>
