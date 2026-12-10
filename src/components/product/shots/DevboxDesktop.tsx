@@ -13,14 +13,19 @@ import { cn } from '@/utils/cn'
 import {
   AddIcon,
   AiSparkleOutlineIcon,
+  ArrowLeftIcon,
   CatalogIcon,
   CliIcon,
+  CloseIcon,
   DropdownArrowIcon,
+  ExpandIcon,
   FlowIcon,
   GitCompareIcon,
   InfoIcon,
   MonitorIcon,
   PrOpenIcon,
+  ReloadIcon,
+  SelectElementIcon,
   StackIcon,
   WarningShieldIcon,
   WorkbenchIcon,
@@ -338,6 +343,13 @@ const script: Step[] = [
     target: 'tab-changes',
     press: true,
     apply: (s) => ({ ...s, tab: 'changes' }),
+  },
+  { ms: 900, target: 'tab-browser' },
+  {
+    ms: 4600,
+    target: 'tab-browser',
+    press: true,
+    apply: (s) => ({ ...s, tab: 'browser' }),
   },
 ]
 
@@ -1236,23 +1248,24 @@ function SidePanel({
             data-demo={`tab-${t.id}`}
             aria-pressed={s.tab === t.id}
             onClick={() => onTab(t.id)}
+            aria-label={t.label}
             className={cn(
-              'flex items-center gap-1.5 px-2 py-1 text-[12px] transition-colors',
+              'flex h-7 items-center gap-1.5 border px-2 text-[12px] transition-colors',
               radius.inner,
               s.tab === t.id
-                ? cn(ui.fillTwo, 'font-semibold text-(--s-text)')
-                : ui.xlight
+                ? cn(ui.line, ui.fillTwo, 'text-(--s-text)')
+                : cn('border-transparent hover:text-(--s-text)', ui.xlight)
             )}
           >
             {t.icon}
-            <span className={onClose ? 'hidden sm:inline' : undefined}>
-              {t.label}
-            </span>
+            {s.tab === t.id && <span>{t.label}</span>}
           </button>
         ))}
-        <span className="ml-auto">
-          <Chip tone="success">connected</Chip>
-        </span>
+        {s.tab === 'terminal' && (
+          <span className="ml-auto">
+            <Chip tone="success">connected</Chip>
+          </span>
+        )}
       </div>
 
       {s.tab === 'terminal' && (
@@ -1367,38 +1380,7 @@ function SidePanel({
         </div>
       )}
 
-      {s.tab === 'browser' && (
-        <div className="flex min-h-0 flex-1 flex-col">
-          <div className={cn('border-b px-3 py-2', ui.line)}>
-            <span
-              className={cn(
-                'font-console-mono block truncate border px-2.5 py-1 text-[11.5px]',
-                radius.inner,
-                ui.line,
-                ui.fill
-              )}
-            >
-              localhost:8080/amounts?value=-0.00
-            </span>
-          </div>
-          <div className="flex flex-1 flex-col gap-3 bg-(--s-well) p-4 text-[12px]">
-            <span className="font-semibold">Ledger dev server</span>
-            <span
-              className={cn(
-                'font-console-mono border px-3 py-2 text-[11.5px]',
-                radius.inner,
-                ui.line,
-                ui.light
-              )}
-            >
-              {'{ "input": "-0.00", "cents": 0, "ok": true }'}
-            </span>
-            <span className={cn('flex items-center gap-2', ui.xlight)}>
-              <Check /> Returns 200 on the input that crashed it
-            </span>
-          </div>
-        </div>
-      )}
+      {s.tab === 'browser' && <BrowserPane />}
     </div>
   )
 }
@@ -1469,5 +1451,217 @@ export function SteerShot({ theme = 'light' }: { theme?: ShotTheme }) {
         </div>
       </Card>
     </SnippetStage>
+  )
+}
+
+/* ── Browser: the Devbox's desktop, streamed ─────────────────────────── */
+
+const devUrl = 'localhost:8080/amounts?value=-0.00'
+
+/** The console's "Opening the browser" loader: a 3x3 grid of fading dots. */
+function DotsSpinner() {
+  return (
+    <span
+      aria-hidden="true"
+      className="grid grid-cols-3 gap-[3px]"
+    >
+      {Array.from({ length: 9 }, (_, i) => (
+        <span
+          key={i}
+          style={{ animationDelay: `${((i % 3) + Math.floor(i / 3)) * 150}ms` }}
+          className="size-[3px] animate-pulse rounded-full bg-(--s-muted)"
+        />
+      ))}
+    </span>
+  )
+}
+
+function NavGlyph({ d }: { d: string }) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      width={13}
+      height={13}
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="shrink-0"
+    >
+      <path d={d} />
+    </svg>
+  )
+}
+
+function BrowserPane() {
+  const reduced = useReducedMotion()
+  const [loading, setLoading] = useState(!reduced)
+  const [url, setUrl] = useState(devUrl)
+  const [page, setPage] = useState(devUrl)
+  const [reloads, setReloads] = useState(0)
+
+  useEffect(() => {
+    if (!loading) return
+    const t = setTimeout(() => setLoading(false), 1500)
+    return () => clearTimeout(t)
+  }, [loading])
+
+  const dev = page.startsWith('localhost:8080')
+  const title = dev ? 'localhost:8080/amounts' : page || 'about:blank'
+
+  return (
+    <div className="flex min-h-0 flex-1 flex-col">
+      <div
+        aria-hidden="true"
+        className={cn(
+          'flex h-9 shrink-0 items-center justify-end gap-3.5 border-b px-3.5',
+          ui.line,
+          ui.xlight
+        )}
+      >
+        <SelectElementIcon size={13} />
+        <ArrowLeftIcon size={13} />
+        <ExpandIcon size={13} />
+      </div>
+
+      {/* The Devbox's desktop, streamed from the VM */}
+      <div
+        className="relative flex min-h-0 flex-1 flex-col items-center px-[6%] pt-[6%] pb-10"
+        style={{
+          background:
+            'radial-gradient(90% 55% at 95% 105%, rgb(74 128 196 / 0.38), transparent 70%), var(--s-fill2)',
+        }}
+      >
+        <div
+          className={cn(
+            'flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-[8px] border bg-(--s-well) shadow-[0_12px_30px_rgb(0_0_0/0.35)]',
+            ui.line
+          )}
+        >
+          {loading ? (
+            <span
+              className={cn(
+                'flex flex-1 items-center justify-center gap-2.5 text-[12px]',
+                ui.xlight
+              )}
+            >
+              <DotsSpinner /> Opening the browser
+            </span>
+          ) : (
+            <>
+              {/* Tab strip */}
+              <div className="flex h-8 shrink-0 items-end gap-1 bg-(--s-card) px-1.5">
+                <span
+                  className={cn(
+                    'mb-1 flex size-5 items-center justify-center',
+                    radius.chip,
+                    ui.fillTwo,
+                    ui.xlight
+                  )}
+                >
+                  <DropdownArrowIcon size={9} />
+                </span>
+                <span
+                  className={cn(
+                    'flex h-7 max-w-[180px] min-w-0 flex-1 items-center gap-1.5 rounded-t-[6px] px-2.5 text-[11px]',
+                    ui.fillTwo
+                  )}
+                >
+                  <NavGlyph d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c1.8 1.8 2.6 4 2.6 6.5S9.8 12.7 8 14.5M8 1.5C6.2 3.3 5.4 5.5 5.4 8s.8 4.7 2.6 6.5" />
+                  <span className="min-w-0 flex-1 truncate">{title}</span>
+                  <CloseIcon
+                    size={9}
+                    className={ui.xlight}
+                  />
+                </span>
+                <span className={cn('mb-1.5 px-1 text-[13px]', ui.xlight)}>
+                  +
+                </span>
+              </div>
+              {/* Address bar */}
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  setPage(url.trim())
+                }}
+                className={cn(
+                  'flex h-9 shrink-0 items-center gap-2.5 px-2.5',
+                  ui.fillTwo,
+                  ui.xlight
+                )}
+              >
+                <NavGlyph d="M10 3 5 8l5 5" />
+                <NavGlyph d="m6 3 5 5-5 5" />
+                <button
+                  type="button"
+                  aria-label="Reload"
+                  onClick={() => setReloads((n) => n + 1)}
+                  className="flex hover:text-(--s-text)"
+                >
+                  <ReloadIcon size={12} />
+                </button>
+                <span
+                  className={cn(
+                    'flex h-6 min-w-0 flex-1 items-center gap-1.5 rounded-full border bg-(--s-well) px-2.5 focus-within:border-(--s-action-line)',
+                    ui.line
+                  )}
+                >
+                  <NavGlyph d="M8 7.5v3.5M8 5h.01M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Z" />
+                  <input
+                    value={url}
+                    onChange={(e) => setUrl(e.target.value)}
+                    onFocus={(e) => e.target.select()}
+                    aria-label="Address"
+                    className="min-w-0 flex-1 bg-transparent text-[11.5px] text-(--s-text) outline-none"
+                  />
+                  <NavGlyph d="m8 1.8 1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6Z" />
+                </span>
+                <span className="hidden size-4 rounded-full border border-current sm:block" />
+                <span className="hidden text-[13px] leading-none sm:block">
+                  ⋮
+                </span>
+              </form>
+              {/* Page */}
+              <motion.div
+                key={`${page}-${reloads}`}
+                initial={reduced ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="font-console-mono min-h-0 flex-1 overflow-auto bg-(--s-well) p-3 text-[11.5px] leading-[1.7]"
+              >
+                {dev && (
+                  <>
+                    <label
+                      className={cn(
+                        'mb-2 flex items-center gap-1.5 font-sans text-[11px]',
+                        ui.xlight
+                      )}
+                    >
+                      <input
+                        type="checkbox"
+                        defaultChecked
+                        className="size-3 accent-(--s-action)"
+                      />
+                      Pretty-print
+                    </label>
+                    <pre className={cn('m-0 whitespace-pre-wrap', ui.light)}>
+                      {'{\n  "input": "-0.00",\n  "cents": 0,\n  "ok": true\n}'}
+                    </pre>
+                  </>
+                )}
+              </motion.div>
+            </>
+          )}
+        </div>
+        {/* Dock */}
+        <span
+          aria-hidden="true"
+          className="absolute bottom-2 flex size-6 items-center justify-center rounded-full bg-(--s-info-line) shadow-[0_2px_8px_rgb(0_0_0/0.35)]"
+        >
+          <span className="size-2.5 rounded-full border-2 border-white bg-(--s-info-line)" />
+        </span>
+      </div>
+    </div>
   )
 }
