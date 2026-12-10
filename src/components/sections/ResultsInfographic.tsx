@@ -62,12 +62,7 @@ export function ResultsInfographic() {
       </div>
 
       <div className="flex flex-col justify-center gap-6">
-        <div className="flex flex-col gap-1">
-          <p className="text-label m-0">Reduction after moving to Plural</p>
-          <p className="text-muted m-0 text-sm">
-            Each bar compares that metric to its own level before Plural.
-          </p>
-        </div>
+        <p className="text-label m-0">Reduction after moving to Plural</p>
         {reductions.map((row, i) => (
           <div
             key={row.label}
@@ -95,9 +90,6 @@ export function ResultsInfographic() {
             </div>
           </div>
         ))}
-        <p className="text-muted m-0 text-sm">
-          Environment setup went from weeks to hours.
-        </p>
         <p className="text-muted m-0 text-xs">
           Source: Plural customer case study, large US bank.
         </p>
