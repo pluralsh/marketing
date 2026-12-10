@@ -66,6 +66,9 @@ export const shotThemes = {
     '--s-info': '#99DAFF',
     '--s-info-bg': 'rgba(102, 199, 255, 0.06)',
     '--s-info-line': '#006199',
+    '--s-agent-bg':
+      'linear-gradient(45.8deg, rgba(0,0,0,0) 5.58%, rgba(0,0,0,0.2) 94.85%), linear-gradient(97.19deg, #6EA4FC 17.17%, #FA7E9F 54.77%, #FDA55A 98.29%)',
+    '--s-agent-glow': '#1825a352',
     '--s-action': '#B2B5FA',
     '--s-action-bg': 'rgba(116, 122, 246, 0.14)',
     '--s-action-line': 'rgba(116, 122, 246, 0.45)',
@@ -99,6 +102,9 @@ export const shotThemes = {
     '--s-info': '#00629C',
     '--s-info-bg': 'rgba(102, 199, 255, 0.12)',
     '--s-info-line': '#66C7FF',
+    '--s-agent-bg':
+      'linear-gradient(215.58deg, #DEAE3F 10.35%, #765ED6 58.23%, #6671D9 86.76%)',
+    '--s-agent-glow': '#7661d94a',
     '--s-action': '#3A40C9',
     '--s-action-bg': 'rgba(74, 81, 242, 0.08)',
     '--s-action-line': 'rgba(74, 81, 242, 0.3)',
@@ -308,9 +314,12 @@ export function Check({ className }: { className?: string }) {
 }
 
 /**
- * Plural as an actor: the logo mark in a glowing purple tile. Use it only
- * where Plural (an agent) did something, such as an agent's card, the
- * author of a PR or a job; keep standard icons for types of things.
+ * Plural as an actor: the Plural app icon (Brand Guidelines, "plural-app"),
+ * the logo on a gradient tile with a soft glow. The gradient and glow come
+ * from the shot theme: gold to purple on light, blue to pink to orange on
+ * dark. Use it only where Plural (an agent) did something, such as an
+ * agent's card, the author of a PR or a job; keep standard icons for types
+ * of things. Proportions follow the 395px source tile.
  */
 export function AgentAvatar({
   size = 24,
@@ -319,29 +328,29 @@ export function AgentAvatar({
   size?: number
   className?: string
 }) {
+  const logo = Math.round(size * (195 / 395))
   return (
     <span
       aria-hidden="true"
       style={{
         width: size,
         height: size,
-        borderRadius: Math.round(size * 0.28),
+        borderRadius: size * (65 / 395),
+        backgroundImage: 'var(--s-agent-bg)',
+        boxShadow: `0 0 ${size * (22.4 / 395)}px ${size * (18 / 395)}px var(--s-agent-glow)`,
       }}
       className={cn(
-        'inline-flex shrink-0 items-center justify-center bg-[linear-gradient(135deg,#8A8FF8,#5D63F4)] shadow-[0_0_12px_rgba(116,122,246,0.45),inset_0_0_0_1px_rgba(255,255,255,0.18)]',
+        'inline-flex shrink-0 items-center justify-center overflow-hidden',
         className
       )}
     >
-      <svg
-        viewBox="0 7 64 65"
-        width={Math.round(size * 0.56)}
-        height={Math.round(size * 0.56)}
-        fill="#fff"
-      >
-        <path d="M31.8223 51.3445C38.469 51.3445 43.8573 45.9562 43.8573 39.3095C43.8573 32.6627 38.469 27.2744 31.8223 27.2744C25.1755 27.2744 19.7873 32.6627 19.7873 39.3095C19.7873 45.9562 25.1755 51.3445 31.8223 51.3445Z" />
-        <path d="M20.0558 71.3084V61.4383H51.9101C53.0289 61.4383 53.9372 60.5203 53.9372 59.3894V7.31055H64.0001V67.2279C64.0001 71.3106 59.6971 71.3106 59.6971 71.3106H20.0558V71.3084Z" />
-        <path d="M43.9422 7.31055V17.1807H12.09C10.9712 17.1807 10.0629 18.0987 10.0629 19.2295V71.3084H0V11.3932C0 7.31055 4.30297 7.31055 4.30297 7.31055H43.9422V7.31055Z" />
-      </svg>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/images/brand/plural-app-logo.svg"
+        alt=""
+        width={logo}
+        height={logo}
+      />
     </span>
   )
 }
