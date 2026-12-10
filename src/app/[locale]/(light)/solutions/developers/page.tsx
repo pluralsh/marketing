@@ -1,8 +1,8 @@
+import { DevboxAutonomyShot } from '@/components/product/shots/DevboxesShots'
 import type { Metadata } from 'next'
 
 import { ContextShot, GovernedShot } from '@/components/product/BenefitShots'
 import { TriggerSnippet } from '@/components/product/ConsoleSnippets'
-import { DevboxFleetMock } from '@/components/product/DevboxMock'
 import { ShotPlaceholder } from '@/components/product/ShotPlaceholder'
 import { SelfServeSnippet } from '@/components/product/SolutionSnippets'
 import { Accent } from '@/components/sections/Section'
@@ -96,7 +96,7 @@ const content: SolutionPageContent = {
       eyebrow: 'Devboxes',
       title: 'Cloud dev environments for you and your agents',
       body: 'Each Devbox is a working VM with Docker ready from the first boot, in your own cloud. Build, run and test changes before a pull request ever reaches review.',
-      media: <DevboxFleetMock />,
+      media: <DevboxAutonomyShot theme="dark" />,
       link: { label: 'Explore Devboxes', href: '/products/devboxes' },
     },
     {
