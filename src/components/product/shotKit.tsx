@@ -4,6 +4,13 @@ import { motion } from 'motion/react'
 
 import { cn } from '@/utils/cn'
 
+import {
+  CloudIcon,
+  GitPullIcon,
+  HomeIcon,
+  PluralMark,
+  StackIcon,
+} from './consoleIcons'
 import { CONTOUR_GROUP, CONTOUR_PATHS } from './contourPaths'
 
 /*
@@ -70,6 +77,10 @@ export const shotThemes = {
     '--s-action-bg': 'rgba(116, 122, 246, 0.14)',
     '--s-action-line': 'rgba(116, 122, 246, 0.45)',
     '--s-action-hover': 'rgba(116, 122, 246, 0.22)',
+    '--s-window': '#18191E',
+    '--s-canvas': '#111216',
+    '--s-dot': 'rgb(255 255 255 / 0.08)',
+    '--s-mark': '#E3E4E7',
   },
   light: {
     '--s-stage': '#F1F2F6',
@@ -103,6 +114,10 @@ export const shotThemes = {
     '--s-action-bg': 'rgba(74, 81, 242, 0.08)',
     '--s-action-line': 'rgba(74, 81, 242, 0.3)',
     '--s-action-hover': 'rgba(74, 81, 242, 0.14)',
+    '--s-window': '#FFFFFF',
+    '--s-canvas': '#F6F7FA',
+    '--s-dot': 'rgb(28 36 72 / 0.13)',
+    '--s-mark': '#1F232C',
   },
 } as const
 
@@ -183,6 +198,124 @@ export function SnippetStage({
     >
       <Contours />
       <div className="relative w-full max-w-[460px]">{children}</div>
+    </div>
+  )
+}
+
+const railItems = {
+  home: HomeIcon,
+  deployments: GitPullIcon,
+  stacks: StackIcon,
+  cloud: CloudIcon,
+} as const
+
+export type RailItem = keyof typeof railItems
+
+/**
+ * A cropped, simplified console window for slides and contained UI: top bar
+ * with the Plural mark, a slim nav rail with one active icon, and a dotted
+ * canvas. The window bleeds off the right and bottom edges.
+ *
+ * Content must sit fully inside the canvas. Never float cards over the
+ * window: the frame competes with them and they get hard to read (use
+ * `SnippetStage` for floating cards).
+ *
+ * `slide` fills a 16:10 box instead of sizing to the content, for exports.
+ */
+export function ConsoleWindowStage({
+  stageRef,
+  theme = 'dark',
+  active = 'home',
+  breadcrumbs = [],
+  slide,
+  className,
+  children,
+}: React.PropsWithChildren<{
+  stageRef?: React.Ref<HTMLDivElement>
+  theme?: ShotTheme
+  active?: RailItem
+  breadcrumbs?: string[]
+  slide?: boolean
+  className?: string
+}>) {
+  return (
+    <div
+      ref={stageRef}
+      data-theme={theme}
+      style={shotThemes[theme] as React.CSSProperties}
+      className={cn(
+        'font-console relative flex overflow-hidden rounded-[16px] border border-(--s-stage-line) bg-(--s-stage) pt-[clamp(20px,4.5%,44px)] pl-[clamp(20px,5%,52px)] text-(--s-text)',
+        slide && 'aspect-[16/10] rounded-none border-0',
+        className
+      )}
+    >
+      <Contours />
+      <div
+        className={cn(
+          'relative flex min-w-0 flex-1 flex-col overflow-hidden border-t border-l border-(--s-line-strong) bg-(--s-window) shadow-(--s-glow)',
+          'rounded-tl-[10px]'
+        )}
+      >
+        <div className="flex h-11 shrink-0 items-center border-b border-(--s-line)">
+          <span className="flex w-[52px] shrink-0 items-center justify-center">
+            <PluralMark
+              size={18}
+              className="fill-(--s-mark)"
+            />
+          </span>
+          {breadcrumbs.length > 0 && (
+            <span className="flex min-w-0 items-center gap-2 pl-1 text-[12px]">
+              {breadcrumbs.map((crumb, i) => (
+                <span
+                  key={crumb}
+                  className="flex items-center gap-2"
+                >
+                  {i > 0 && <span className="text-(--s-faint)">/</span>}
+                  <span
+                    className={cn(
+                      'truncate',
+                      i === breadcrumbs.length - 1
+                        ? 'text-(--s-text)'
+                        : 'text-(--s-muted)'
+                    )}
+                  >
+                    {crumb}
+                  </span>
+                </span>
+              ))}
+            </span>
+          )}
+        </div>
+        <div className="flex min-h-0 flex-1">
+          <nav className="flex w-[52px] shrink-0 flex-col items-center gap-1 border-r border-(--s-line) py-2">
+            {(Object.keys(railItems) as RailItem[]).map((item) => {
+              const RailIcon = railItems[item]
+              return (
+                <span
+                  key={item}
+                  className={cn(
+                    'flex size-9 items-center justify-center',
+                    radius.inner,
+                    item === active
+                      ? 'bg-(--s-fill2) text-(--s-text)'
+                      : 'text-(--s-faint)'
+                  )}
+                >
+                  <RailIcon size={16} />
+                </span>
+              )
+            })}
+          </nav>
+          <div
+            className={cn(
+              'flex min-w-0 flex-1 justify-center bg-(--s-canvas) bg-[radial-gradient(var(--s-dot)_1px,transparent_1.2px)] bg-size-[16px_16px] px-[clamp(20px,7%,72px)] py-[clamp(24px,5%,48px)]',
+              slide ? 'items-center' : 'items-start'
+            )}
+          >
+            <div className="relative w-full max-w-[420px]">{children}</div>
+          </div>
+        </div>
+      </div>
     </div>
   )
 }
