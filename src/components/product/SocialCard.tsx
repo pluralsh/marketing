@@ -1,12 +1,12 @@
 'use client'
 
+import { Logo } from '@/components/ui/Logo'
 import { cn } from '@/utils/cn'
-
-import { PluralMark } from './consoleIcons'
 
 /*
  * Social and thumbnail cards (YouTube, LinkedIn, Open Graph): the bold,
- * high-contrast template set. Slides use the calm product shots instead.
+ * high-contrast template set, after the marketing team's Telemetry and
+ * Devboxes launch artwork. Slides use the calm product shots instead.
  * Diagonal lines and the solid blue pill belong here only, never in a slide
  * shot. See "Social and thumbnails" in docs/product-shots.md.
  */
@@ -21,21 +21,59 @@ export type SocialFormat = keyof typeof socialFormats
 
 /** Per-format layout, in exact output pixels. */
 const layouts = {
-  youtube: { pad: 48, headline: 68, kicker: 18, gap: 28, stacked: false },
-  og: { pad: 44, headline: 52, kicker: 16, gap: 24, stacked: false },
-  square: { pad: 56, headline: 72, kicker: 18, gap: 32, stacked: true },
+  youtube: {
+    x: 48,
+    bandTop: 32,
+    bandBottom: 44,
+    header: 108,
+    textColumn: 600,
+    kicker: 20,
+    headline: 64,
+    leading: 72,
+    pill: 20,
+    stacked: false,
+  },
+  og: {
+    x: 48,
+    bandTop: 28,
+    bandBottom: 40,
+    header: 100,
+    textColumn: 520,
+    kicker: 16,
+    headline: 42,
+    leading: 52,
+    pill: 19,
+    stacked: false,
+  },
+  square: {
+    x: 56,
+    bandTop: 36,
+    bandBottom: 44,
+    header: 108,
+    textColumn: 0,
+    kicker: 20,
+    headline: 58,
+    leading: 68,
+    pill: 20,
+    stacked: true,
+  },
 } satisfies Record<SocialFormat, unknown>
 
+/** Colors from the marketing launch artwork. */
 export const social = {
   bg: '#171a21',
-  band: 'rgb(33 36 44 / 0.86)',
+  band: 'rgba(33, 36, 44, 0.66)',
+  panel: '#21242c',
+  panelAlt: '#252932',
   line: '#383d47',
   lines: '#4a51f2',
   text: '#f1f1fe',
-  muted: '#a1a5b0',
+  light: '#c5c9d2',
+  outline: '#a1a5b0',
   blue: '#99daff',
 }
 
+/** `stat` is an outlined blue pill; `plain` is bare blue mono text. */
 export type SocialPill = { label: string; tone?: 'stat' | 'plain' }
 
 export type SocialCardProps = {
@@ -45,73 +83,13 @@ export type SocialCardProps = {
   kicker: string
   /** Keep it short: 3–6 words for YouTube. */
   headline: React.ReactNode
-  /** Right column (or lower half when square): a scaled shot or big stats. */
+  /** Right column (or lower panel when square): a scaled shot or big stats. */
   visual?: React.ReactNode
   /** Bottom row: stat pills, then the solid call-to-action pill. */
   pills?: SocialPill[]
   cta?: string
   /** Talking head for YouTube: a photo URL, or a placeholder when empty. */
   speaker?: { src?: string; name?: string }
-}
-
-/** Diagonal purple lines under a translucent band (social cards only). */
-function Backdrop() {
-  return (
-    <>
-      <div
-        aria-hidden="true"
-        className="absolute inset-0"
-        style={{
-          backgroundImage: `repeating-linear-gradient(284deg, ${social.lines} 0 2px, transparent 2px 46px)`,
-          opacity: 0.55,
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-y-0 right-[5%] left-[5%]"
-        style={{ background: social.band }}
-      />
-    </>
-  )
-}
-
-function Pill({
-  tone = 'plain',
-  size,
-  children,
-}: React.PropsWithChildren<{
-  tone?: 'stat' | 'plain' | 'cta' | 'tag'
-  size: number
-}>) {
-  return (
-    <span
-      className={cn(
-        'font-console-mono inline-flex items-center rounded-full border font-medium whitespace-nowrap',
-        tone === 'cta' && 'border-transparent',
-        tone === 'tag' && 'uppercase'
-      )}
-      style={{
-        fontSize: size,
-        padding: `${size * 0.5}px ${size * 1.05}px`,
-        letterSpacing: tone === 'tag' ? '0.08em' : undefined,
-        borderColor:
-          tone === 'stat'
-            ? social.blue
-            : tone === 'cta'
-              ? social.blue
-              : 'rgb(241 241 254 / 0.35)',
-        color:
-          tone === 'cta'
-            ? social.bg
-            : tone === 'stat'
-              ? social.blue
-              : social.text,
-        background: tone === 'cta' ? social.blue : 'transparent',
-      }}
-    >
-      {children}
-    </span>
-  )
 }
 
 function SpeakerSlot({
@@ -125,13 +103,12 @@ function SpeakerSlot({
 }) {
   return (
     <div
-      className="absolute bottom-0 z-10 overflow-hidden rounded-t-[24px] border border-b-0"
+      className="absolute right-12 bottom-0 z-10 overflow-hidden border-2 border-b-0"
       style={{
         width,
         height,
-        right: 48,
-        borderColor: social.blue,
-        background: '#21242c',
+        borderColor: social.line,
+        background: social.panelAlt,
       }}
     >
       {speaker.src ? (
@@ -144,14 +121,14 @@ function SpeakerSlot({
         />
       ) : (
         <div
-          className="font-console-mono flex size-full flex-col items-center justify-end gap-3 pb-10 text-[16px] uppercase"
-          style={{ color: social.muted, letterSpacing: '0.08em' }}
+          className="flex size-full flex-col items-center justify-end gap-3 pb-8 font-mono text-[16px]"
+          style={{ color: social.outline }}
         >
           <svg
             viewBox="0 0 120 140"
             width={width * 0.62}
             aria-hidden="true"
-            fill="#383d47"
+            fill={social.line}
           >
             <circle
               cx="60"
@@ -160,7 +137,7 @@ function SpeakerSlot({
             />
             <path d="M8 140c0-34 23-58 52-58s52 24 52 58z" />
           </svg>
-          Speaker photo
+          SPEAKER PHOTO
         </div>
       )}
     </div>
@@ -200,8 +177,8 @@ export function BigStats({
   return (
     <div
       className={cn(
-        'flex justify-center self-center text-[16px]',
-        row ? 'flex-row items-center gap-20' : 'flex-col gap-[0.35em]'
+        'flex justify-center self-center',
+        row ? 'flex-row items-center gap-20' : 'flex-col gap-[0.3em]'
       )}
     >
       {stats.map((stat) => (
@@ -210,14 +187,14 @@ export function BigStats({
           className="flex flex-col"
         >
           <span
-            className="font-console-mono leading-none font-medium"
+            className="font-mono leading-none font-medium"
             style={{ fontSize: size, color: social.blue }}
           >
             {stat.value}
           </span>
           <span
             className="mt-2 text-[22px]"
-            style={{ color: social.text }}
+            style={{ color: social.light }}
           >
             {stat.label}
           </span>
@@ -228,9 +205,10 @@ export function BigStats({
 }
 
 /**
- * Social card at its exact pixel size: header strip (Plural logo and tag
- * pill), a bordered main panel (kicker and mono headline, plus a visual) and
- * a bottom row of stat pills and a solid call to action.
+ * Social card at its exact pixel size: diagonal lines under a translucent
+ * band, a header strip (wordmark and tag pill), a bordered panel (mono
+ * kicker and headline, plus a visual) and a bottom row of stat pills and a
+ * solid call to action.
  */
 export function SocialCard({
   format,
@@ -246,119 +224,160 @@ export function SocialCard({
   const l = layouts[format]
   const hasBottom = pills.length > 0 || !!cta
 
+  const text = (
+    <div
+      className="flex flex-col justify-center gap-4"
+      style={
+        l.stacked
+          ? { padding: `0 ${l.x}px` }
+          : {
+              flex: `0 0 ${visual ? l.textColumn : width - l.x * 2}px`,
+              padding: '28px 44px',
+              background: social.panel,
+              borderRight: visual ? `2px solid ${social.line}` : undefined,
+            }
+      }
+    >
+      <span
+        className="font-mono uppercase"
+        style={{ fontSize: l.kicker, lineHeight: 1.2, color: social.blue }}
+      >
+        {kicker}
+      </span>
+      <h1
+        className="m-0 font-mono font-medium text-balance"
+        style={{
+          fontSize: l.headline,
+          lineHeight: `${l.leading}px`,
+          letterSpacing: '-0.25px',
+          color: social.text,
+        }}
+      >
+        {headline}
+      </h1>
+    </div>
+  )
+
+  const visualPane = visual && (
+    <div
+      className={cn(
+        'relative isolate flex min-h-0 min-w-0 flex-1 overflow-hidden',
+        l.stacked && 'justify-center'
+      )}
+      style={{ background: social.panelAlt, padding: '32px 0 0 36px' }}
+    >
+      {visual}
+    </div>
+  )
+
   return (
     <div
-      className="font-console relative flex flex-col overflow-hidden"
+      className="font-console relative overflow-hidden"
       style={{
         width,
         height,
-        padding: l.pad,
-        gap: l.gap,
-        background: social.bg,
         color: social.text,
+        background: `repeating-linear-gradient(284deg, ${social.lines} 0 2px, ${social.bg} 2px 46px)`,
       }}
     >
-      <Backdrop />
-
-      <header className="relative flex items-center justify-between">
-        <span className="flex items-center gap-3 text-[26px] font-semibold tracking-tight">
-          <PluralMark
-            size={30}
-            className="fill-[#f1f1fe]"
-          />
-          Plural
-        </span>
-        {tag && (
-          <Pill
-            tone="tag"
-            size={15}
-          >
-            {tag}
-          </Pill>
-        )}
-      </header>
-
-      <main
-        className={cn(
-          'relative isolate flex min-h-0 flex-1 overflow-hidden rounded-[16px] border',
-          l.stacked ? 'flex-col' : 'flex-row'
-        )}
-        style={{ borderColor: social.line }}
+      <div
+        className="absolute inset-x-0 flex flex-col gap-6"
+        style={{
+          top: l.bandTop,
+          bottom: l.bandBottom,
+          paddingBottom: hasBottom ? 28 : 0,
+          background: social.band,
+        }}
       >
-        <div
-          className={cn(
-            'flex shrink-0 flex-col justify-center',
-            l.stacked ? 'w-full' : visual ? 'w-[50%]' : 'w-full'
-          )}
-          style={{ padding: l.pad * 0.8, gap: l.kicker }}
+        <header
+          className="flex shrink-0 items-center gap-8 border-y"
+          style={{
+            height: l.header,
+            padding: `0 ${l.x}px`,
+            background: social.bg,
+            borderColor: social.line,
+          }}
         >
-          <span
-            className="font-console-mono font-medium uppercase"
-            style={{
-              fontSize: l.kicker,
-              color: social.blue,
-              letterSpacing: '0.1em',
-            }}
-          >
-            {kicker}
-          </span>
-          <h1
-            className="font-console-mono m-0 font-medium text-balance"
-            style={{
-              fontSize: l.headline,
-              lineHeight: 1.04,
-              letterSpacing: '-0.02em',
-            }}
-          >
-            {headline}
-          </h1>
-        </div>
-        {visual && (
-          <div
-            className={cn(
-              'relative flex min-h-0 min-w-0 flex-1 overflow-hidden',
-              l.stacked ? 'justify-center border-t' : 'border-l'
-            )}
-            style={{
-              borderColor: social.line,
-              paddingTop: l.pad * 0.8,
-              paddingLeft: l.pad * 0.8,
-            }}
-          >
-            {visual}
-          </div>
-        )}
-      </main>
-
-      {hasBottom && (
-        <footer className="relative flex items-center gap-3">
-          {pills.map((pill) => (
-            <Pill
-              key={pill.label}
-              tone={pill.tone ?? 'plain'}
-              size={format === 'square' ? 20 : 18}
+          <Logo className="h-[50px] w-auto shrink-0 text-[#f1f1fe] [&_.fill-logo-mark]:fill-[#f1f1fe]" />
+          {tag && (
+            <span
+              className="flex h-[52px] items-center border px-[22px] text-[20px] uppercase"
+              style={{
+                borderColor: social.outline,
+                borderRadius: 18,
+                letterSpacing: 1,
+                color: social.light,
+              }}
             >
-              {pill.label}
-            </Pill>
-          ))}
-          {cta && (
-            <span className="ml-auto">
-              <Pill
-                tone="cta"
-                size={format === 'square' ? 20 : 18}
-              >
-                {cta} →
-              </Pill>
+              {tag}
             </span>
           )}
-        </footer>
-      )}
+        </header>
+
+        {l.stacked && text}
+
+        <main
+          className={cn(
+            'flex min-h-0 flex-1 overflow-hidden border-2',
+            l.stacked ? 'flex-col' : 'flex-row'
+          )}
+          style={{
+            margin: `0 ${l.x}px`,
+            borderColor: social.line,
+            marginBottom: hasBottom ? 0 : 28,
+          }}
+        >
+          {!l.stacked && text}
+          {visualPane}
+        </main>
+
+        {hasBottom && (
+          <footer
+            className="flex shrink-0 items-center justify-between gap-6 font-mono"
+            style={{ margin: `0 ${l.x}px`, fontSize: l.pill, lineHeight: 1.2 }}
+          >
+            <span className="flex items-center gap-6">
+              {pills.map((pill) =>
+                pill.tone === 'stat' ? (
+                  <span
+                    key={pill.label}
+                    className="rounded-full border-2 px-5 py-3 uppercase"
+                    style={{ borderColor: social.blue, color: social.blue }}
+                  >
+                    {pill.label}
+                  </span>
+                ) : (
+                  <span
+                    key={pill.label}
+                    className="uppercase"
+                    style={{ color: social.blue, fontSize: l.pill + 3 }}
+                  >
+                    {pill.label}
+                  </span>
+                )
+              )}
+            </span>
+            {cta && (
+              <span
+                className="shrink-0 rounded-full border-2 px-[22px] py-3"
+                style={{
+                  background: social.blue,
+                  borderColor: social.blue,
+                  color: '#000',
+                }}
+              >
+                {cta} →
+              </span>
+            )}
+          </footer>
+        )}
+      </div>
 
       {speaker && (
         <SpeakerSlot
           speaker={speaker}
           width={300}
-          height={height * 0.56}
+          height={height * 0.6}
         />
       )}
     </div>

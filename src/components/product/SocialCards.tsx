@@ -34,9 +34,8 @@ function prApproval(format: SocialFormat) {
         </ShotVisual>
       }
       pills={[
-        { label: 'Secure' },
-        { label: 'Grounded' },
-        { label: 'Governed' },
+        { label: 'Runs in your environment', tone: 'stat' },
+        { label: 'You approve the PR' },
       ]}
       cta="See how it works"
     />
@@ -85,7 +84,10 @@ function upgradeAssistant(format: SocialFormat) {
       pills={
         youtube
           ? []
-          : [{ label: 'Deprecated APIs' }, { label: 'Add-on compatibility' }]
+          : [
+              { label: 'Deprecated APIs', tone: 'stat' },
+              { label: 'Add-on compatibility' },
+            ]
       }
       cta={youtube ? undefined : 'Learn more'}
     />

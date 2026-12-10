@@ -134,8 +134,10 @@ blue call-to-action pill, and an optional `speaker` slot for a talking head
   row.
 - **No invented stats or customer names.** Use only numbers already on the
   site or in a case study (the bank card uses $2M, ~30x, 95% and 88%).
-- **Fonts:** UI inside the shot keeps the console fonts; the headline, kicker
-  and pills use Monument Semi-Mono as a display face.
+- **Fonts:** UI inside the shot keeps the console fonts. The kicker,
+  headline, stats and pills use JetBrains Mono (`font-mono`) and the tag pill
+  uses Inter, matching the Telemetry and Devboxes launch artwork the template
+  follows (the marketing design canvas).
 
 Cards appear under "Social and thumbnails" in the gallery and export at their
 exact pixel sizes to `product-shots/social/`.
@@ -180,6 +182,7 @@ Shots use the console fonts, scoped to shots only:
   version numbers and cron strings only.
 
 Don't use the site fonts (Articulat, Newsreader, JetBrains Mono) inside a shot.
+Social cards are the one exception (see above).
 
 Sizes: 13px body, 12px secondary text and chips' neighbors, 11px chips and
 mono. Titles are 13px semibold.
