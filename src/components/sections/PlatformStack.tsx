@@ -13,7 +13,6 @@ import {
   SlackLogo,
 } from '@/components/product/integrationLogos'
 import { shotThemes } from '@/components/product/shotKit'
-import { ArrowLink } from '@/components/ui/Button'
 
 /*
  * "One platform under every agent": three isometric layers (agents, context,
@@ -360,9 +359,6 @@ export function PlatformStack() {
           Agents, context and guardrails stack on the tools you already run, so
           every change is grounded and reviewed.
         </p>
-        <span className="text-(--s-info) [&_a]:text-(--s-info)">
-          <ArrowLink href="#how-it-works">See how it works</ArrowLink>
-        </span>
       </div>
 
       <div
