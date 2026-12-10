@@ -37,8 +37,22 @@ const QUERY_LOAD = 2
 const MAX_PODS = 24
 
 const pathColor: Record<ShotTheme, Record<Mode, string>> = {
-  dark: { write: '#747AF6', read: '#66C7FF' },
-  light: { write: '#5D63F4', read: '#0B8BD6' },
+  dark: { write: '#747AF6', read: '#3CECAF' },
+  light: { write: '#5D63F4', read: '#0E9F73' },
+}
+
+/** Writes are a solid line, reads a dashed one, so they differ without color. */
+function pathLine(
+  color: string,
+  mode: Mode,
+  axis: 'x' | 'y'
+): React.CSSProperties {
+  if (mode === 'write') return { backgroundColor: color }
+  const dir = axis === 'x' ? 'to right' : 'to bottom'
+  return {
+    backgroundImage: `linear-gradient(${dir}, ${color} 0 4px, transparent 4px 7px)`,
+    backgroundSize: axis === 'x' ? '7px 100%' : '100% 7px',
+  }
 }
 
 const PRODUCT_OPTIONS: { value: TelemetryProduct; label: string }[] = [
@@ -86,8 +100,8 @@ export function ArchitectureCompare({
                   className={cn('flex items-center gap-2', ui.light)}
                 >
                   <span
-                    className="h-0.5 w-4 rounded-full"
-                    style={{ backgroundColor: colors[mode] }}
+                    className="h-0.5 w-5"
+                    style={pathLine(colors[mode], mode, 'x')}
                   />
                   {mode === 'write' ? 'Write path' : 'Read path'}
                 </span>
@@ -435,8 +449,8 @@ function Paths({
             className="relative"
           >
             <span
-              className="absolute top-0 bottom-0 left-1/2 w-px -translate-x-1/2 opacity-60"
-              style={{ backgroundColor: color }}
+              className="absolute top-0 bottom-0 left-1/2 w-[1.5px] -translate-x-1/2 opacity-70"
+              style={pathLine(color, mode, 'y')}
             />
             {live &&
               Array.from({ length: PACKETS }, (_, k) => (
