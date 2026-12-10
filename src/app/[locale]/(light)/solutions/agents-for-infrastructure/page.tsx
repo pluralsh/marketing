@@ -1,15 +1,34 @@
 import type { Metadata } from 'next'
 
-import { AgentStep } from '@/components/product/WorkbenchMock'
-import { CodeWindow } from '@/components/sections/CodeWindow'
+import {
+  ApprovePanel,
+  ConfigurePanel,
+  InvestigatePanel,
+} from '@/components/product/AgentFlowPanels'
+import {
+  ContextShot,
+  GovernedShot,
+  SandboxShot,
+} from '@/components/product/BenefitShots'
+import {
+  PrApprovalSnippet,
+  SentinelSweepSnippet,
+  TriggerSnippet,
+  UpgradePrepSnippet,
+} from '@/components/product/ConsoleSnippets'
 import { CtaBand } from '@/components/sections/CtaBand'
-import { FeatureCells } from '@/components/sections/FeatureCells'
 import { FeatureRow } from '@/components/sections/FeatureRow'
 import { LinkCards } from '@/components/sections/LinkCards'
 import { PageHero } from '@/components/sections/PageHero'
+import { ResultsInfographic } from '@/components/sections/ResultsInfographic'
 import { Accent, Section } from '@/components/sections/Section'
 import { SectionHeading } from '@/components/sections/SectionHeading'
+import {
+  StepTimeline,
+  type TimelineStep,
+} from '@/components/sections/StepTimeline'
 import { ArrowLink, ButtonLink } from '@/components/ui/Button'
+import { Icon } from '@/components/ui/Icon'
 import { URLS } from '@/content/site'
 import { pageMetadata } from '@/utils/metadata'
 
@@ -28,16 +47,13 @@ export const metadata: Metadata = pageMetadata(
 
 const problems = [
   {
-    eyebrow: '01 · Access',
     title: 'They need access your security team won’t approve.',
   },
   {
-    eyebrow: '02 · Context',
     title:
       'They see only pieces of your infrastructure, so they can’t fix issues end to end.',
   },
   {
-    eyebrow: '03 · Control',
     title: 'They make changes no one reviews or can trace.',
   },
 ]
@@ -63,21 +79,23 @@ const benefits = [
   },
 ]
 
-const steps = [
+const benefitVisuals = [SandboxShot, ContextShot, GovernedShot]
+
+const steps: TimelineStep[] = [
   {
-    eyebrow: 'Step 1',
     title: 'Configure your agent',
     body: 'Use Plural’s built-in agents or build your own in Workbenches with your tools, runbooks, skills and access.',
+    panel: <ConfigurePanel />,
   },
   {
-    eyebrow: 'Step 2',
     title: 'Agent gets to work',
     body: 'Start it yourself or trigger it from an alert, ticket or schedule. It investigates with full context and logs every step.',
+    panel: <InvestigatePanel />,
   },
   {
-    eyebrow: 'Step 3',
     title: 'You approve the PR',
     body: 'Every change arrives as a PR that explains what changed and why. You review and approve.',
+    panel: <ApprovePanel />,
   },
 ]
 
@@ -99,143 +117,10 @@ const resources = [
   },
 ]
 
-/** Hero visual: one agent run, from ticket to a PR waiting on a human. */
-function AgentRunMock() {
-  return (
-    <CodeWindow
-      dots
-      title="Plural · cve-remediation · prod fleet"
-      status="● in your cluster"
-      footer={['Your models', 'Policy enforced', 'Audit log on'].map((item) => (
-        <span key={item}>{item}</span>
-      ))}
-    >
-      <div className="flex flex-col gap-3.5 p-5">
-        <div className="border-code-line bg-code-panel rounded-xs border px-3 py-2.5">
-          <span className="text-syntax-amber">linear</span>{' '}
-          <span className="text-code-muted">PLAT-482 ·</span> CVE in openssl
-          base image
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <AgentStep agent="infra">
-            Map affected images across 38 clusters
-          </AgentStep>
-          <AgentStep agent="observability">
-            Check running workloads and rollout health
-          </AgentStep>
-          <AgentStep agent="code">Bump base image in 6 Helm charts</AgentStep>
-          <AgentStep agent="infra">Validate against fleet policies</AgentStep>
-        </div>
-        <div className="bg-code-panel rounded-xs px-3.5 py-3 font-sans text-sm leading-normal">
-          <strong className="font-medium text-white">PR #1287:</strong> patch
-          openssl in 6 services. Explains what changed, why, and which clusters
-          it touches.
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-code-muted">Awaiting your approval</span>
-          <span className="bg-accent inline-flex min-h-8 items-center rounded-[4px] px-3 text-white">
-            Review PR
-          </span>
-        </div>
-      </div>
-    </CodeWindow>
-  )
-}
-
-const upgradeChecks = [
-  ['Deprecated APIs', '3 found · fix PR open', 'text-syntax-amber'],
-  ['Add-on compatibility', '11 of 12 ready', 'text-syntax-amber'],
-  ['Cloud provider insights', 'clear', 'text-syntax-green'],
-  ['Control plane 1.32 → 1.33', 'ready to start', 'text-syntax-green'],
-] as const
-
-function UpgradeMock() {
-  return (
-    <CodeWindow
-      title="Upgrade Assistant · prod-us-east"
-      status="prep complete"
-    >
-      <ul className="m-0 flex list-none flex-col p-0">
-        {upgradeChecks.map(([check, result, color]) => (
-          <li
-            key={check}
-            className="border-code-line flex justify-between gap-4 border-b px-5 py-3 last:border-b-0"
-          >
-            <span>{check}</span>
-            <span className={color}>● {result}</span>
-          </li>
-        ))}
-      </ul>
-    </CodeWindow>
-  )
-}
-
-const sentinelRuns = [
-  ['prod-us-east', 'integration tests', '✓ 42 passed', 'text-syntax-green'],
-  ['prod-eu', 'integration tests', '✓ 42 passed', 'text-syntax-green'],
-  ['prod-ap', 'AI log review', '✕ ingress 5xx spike', 'text-syntax-pink'],
-] as const
-
-function SentinelMock() {
-  return (
-    <CodeWindow
-      title="Sentinel · post-upgrade checks"
-      status="rules from git"
-    >
-      <div className="flex flex-col gap-1 p-5">
-        {sentinelRuns.map(([cluster, kind, result, color]) => (
-          <div
-            key={cluster}
-            className="flex flex-wrap justify-between gap-x-4"
-          >
-            <span>
-              {cluster} <span className="text-code-muted">· {kind}</span>
-            </span>
-            <span className={color}>{result}</span>
-          </div>
-        ))}
-        <div className="text-syntax-amber mt-3">
-          → rollout to prod-ap paused before users noticed
-        </div>
-      </div>
-    </CodeWindow>
-  )
-}
-
-const triggers = [
-  ['Linear', 'ticket labeled cve', 'cve-sweeper'],
-  ['Slack', '@plural triage payments', 'incident-responder'],
-  ['PagerDuty', 'KubePodCrashLooping', 'incident-responder'],
-  ['Schedule', 'nightly · 02:00', 'drift-check'],
-]
-
-function TriggersMock() {
-  return (
-    <CodeWindow
-      title="Workbenches · triggers"
-      status="● 4 agents online"
-    >
-      <div className="flex flex-col gap-1.5 p-5">
-        {triggers.map(([source, event, agent]) => (
-          <div
-            key={source}
-            className="flex flex-wrap gap-x-2"
-          >
-            <span className="text-syntax-teal w-20">{source}</span>
-            <span className="text-code-muted">{event}</span>
-            <span aria-hidden="true">→</span>
-            <span className="text-syntax-violet">{agent}</span>
-          </div>
-        ))}
-      </div>
-    </CodeWindow>
-  )
-}
-
 export default function AgentsForInfrastructurePage() {
   return (
     <>
-      <div className="grid items-center lg:grid-cols-[1fr_1fr]">
+      <div className="grid grid-cols-1 items-center lg:grid-cols-2">
         <PageHero
           eyebrow="AI for platform engineering"
           title={
@@ -264,32 +149,43 @@ export default function AgentsForInfrastructurePage() {
           }
         />
         <div className="px-gutter pb-12 lg:pt-[clamp(56px,8vw,96px)] lg:pl-0">
-          <AgentRunMock />
+          <PrApprovalSnippet />
         </div>
       </div>
 
-      <section className="rule-top px-gutter flex flex-wrap items-center justify-between gap-x-10 gap-y-4 py-8">
-        <p className="text-label m-0">Trusted by one of the largest US banks</p>
-        <p className="text-ink m-0 text-lg">
-          95% less Kubernetes maintenance · ~30x ROI
-        </p>
-        <ArrowLink href="/customers/large-enterprise-financial-services">
-          Read the case study
-        </ArrowLink>
-      </section>
+      <Section>
+        <ResultsInfographic />
+      </Section>
 
-      <section className="rule-top">
+      <Section className="grid items-start gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
         <SectionHeading
           eyebrow="The problem"
           title="AI agents promise a lot, but few are ready for production."
-          className="px-gutter pt-section pb-10"
         />
-        <FeatureCells
-          items={problems}
-          minColumn="260px"
-          emphasis
-        />
-      </section>
+        <ul className="m-0 flex list-none flex-col p-0">
+          {problems.map((problem) => (
+            <li
+              key={problem.title}
+              className="border-line flex items-start gap-4 border-b py-6 first:pt-0 last:border-b-0 last:pb-0"
+            >
+              <span
+                aria-hidden="true"
+                className="border-line-strong text-danger flex size-8 shrink-0 items-center justify-center rounded-full border"
+              >
+                <Icon
+                  path="M7 7l10 10 M17 7L7 17"
+                  size={14}
+                />
+              </span>
+              <span className="flex flex-col gap-1.5">
+                <span className="text-ink text-xl leading-snug">
+                  {problem.title}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
       <section className="rule-top">
         <SectionHeading
@@ -301,17 +197,39 @@ export default function AgentsForInfrastructurePage() {
           }
           className="px-gutter pt-section pb-10"
         />
-        <FeatureCells
-          items={benefits}
-          minColumn="260px"
-        />
+        <div className="px-gutter grid gap-6 pb-[clamp(48px,6vw,80px)] md:grid-cols-3">
+          {benefits.map((benefit, i) => {
+            const Visual = benefitVisuals[i]
+            return (
+              <article
+                key={benefit.title}
+                className="border-line bg-surface flex flex-col overflow-hidden rounded-sm border"
+              >
+                <Visual />
+                <div className="flex flex-col gap-2.5 p-6">
+                  <span className="text-accent-ink flex items-center gap-2">
+                    <Icon
+                      path={benefit.icon}
+                      size={18}
+                    />
+                    <span className="text-label">{benefit.eyebrow}</span>
+                  </span>
+                  <h3 className="m-0 text-[19px] font-medium">
+                    {benefit.title}
+                  </h3>
+                  <p className="text-body m-0 text-[15px]">{benefit.body}</p>
+                </div>
+              </article>
+            )
+          })}
+        </div>
       </section>
 
       <Section className="flex flex-col gap-[clamp(64px,8vw,112px)]">
         <FeatureRow
           eyebrow="Upgrade Assistant"
           title="Take the manual work out of cluster upgrades"
-          media={<UpgradeMock />}
+          media={<UpgradePrepSnippet />}
         >
           <p className="m-0">
             Upgrade Assistant pulls deprecated APIs, add-on compatibility and
@@ -328,7 +246,7 @@ export default function AgentsForInfrastructurePage() {
           reverse
           eyebrow="Sentinels"
           title="Catch regressions before they hit production"
-          media={<SentinelMock />}
+          media={<SentinelSweepSnippet />}
         >
           <p className="m-0">
             Sentinels run integration tests across any set of clusters after an
@@ -342,7 +260,7 @@ export default function AgentsForInfrastructurePage() {
         <FeatureRow
           eyebrow="Workbenches"
           title="Build agents around the way your team works"
-          media={<TriggersMock />}
+          media={<TriggerSnippet />}
         >
           <p className="m-0">
             Configure and customize your own agents to fix CVEs, triage
@@ -363,10 +281,7 @@ export default function AgentsForInfrastructurePage() {
           title="From trigger to approved PR"
           className="px-gutter pt-section pb-10"
         />
-        <FeatureCells
-          items={steps}
-          minColumn="260px"
-        />
+        <StepTimeline steps={steps} />
       </section>
 
       <section className="rule-top">
