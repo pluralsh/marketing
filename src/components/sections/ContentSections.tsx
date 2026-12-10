@@ -4,6 +4,7 @@ import type {
   HeroSection,
 } from '@/content/types'
 
+import { ContentShot } from '@/components/product/shots/contentShots'
 import { ButtonLink } from '@/components/ui/Button'
 import { SmartLink } from '@/components/ui/SmartLink'
 import { URLS } from '@/content/site'
@@ -67,6 +68,13 @@ function Hero({ section }: { section: HeroSection }) {
             title={section.video.title}
           />
         </div>
+      ) : section.shot ? (
+        <div className="px-gutter pb-14">
+          <ContentShot
+            id={section.shot}
+            theme="dark"
+          />
+        </div>
       ) : (
         section.image && (
           <div className="px-gutter pb-14">
@@ -88,7 +96,16 @@ function FeatureRows({ rows }: { rows: FeatureRowSection[] }) {
           title={row.title}
           reverse={row.layout === 'imageLeft'}
           className={row.layout === 'stacked' ? 'md:grid-cols-1' : undefined}
-          media={row.image && <MediaFrame image={row.image} />}
+          media={
+            row.shot ? (
+              <ContentShot
+                id={row.shot}
+                theme="light"
+              />
+            ) : (
+              row.image && <MediaFrame image={row.image} />
+            )
+          }
         >
           {row.body && (
             <RichText

@@ -19,11 +19,7 @@ const aiForPlatformTeams = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      image: {
-        src: '/images/content/ai-insights-3a6db8.svg',
-        width: 687,
-        height: 530,
-      },
+      shot: 'ai-insights',
     },
     {
       type: 'statement',
@@ -55,11 +51,7 @@ const aiForPlatformTeams = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/solutions-accelerate-visual-69c6f9.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'insight-summary',
       layout: 'imageLeft',
     },
     {
@@ -87,11 +79,7 @@ const aiForPlatformTeams = {
           content: ['Submit PRs that fit directly into your Git workflows'],
         },
       ],
-      image: {
-        src: '/images/content/ai-intelligent-visual-ade0a2.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'suggested-fix',
       layout: 'imageRight',
     },
     {
@@ -119,11 +107,7 @@ const aiForPlatformTeams = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/solutions-visual-e4842f.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'ai-chat',
       layout: 'imageLeft',
     },
     {
@@ -151,11 +135,7 @@ const aiForPlatformTeams = {
           content: ['Catch config drift across environments'],
         },
       ],
-      image: {
-        src: '/images/content/clusters-with-violation-4a2878.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'policy-violations',
       layout: 'imageRight',
     },
     {
@@ -181,11 +161,7 @@ const aiForPlatformTeams = {
           content: ['Shorten onboarding time for new team members'],
         },
       ],
-      image: {
-        src: '/images/content/explain-with-ai-b502e7.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'explain-with-ai',
       layout: 'imageLeft',
     },
     {
@@ -217,11 +193,7 @@ const aiForPlatformTeams = {
           href: '/contact#book-demo',
         },
       ],
-      image: {
-        src: '/images/content/security-overwiew-323297.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'secure-ai',
       layout: 'imageRight',
     },
     {
