@@ -19,22 +19,21 @@ import { cn } from '@/utils/cn'
  * lands. Plays once on scroll; reduced motion shows the end state.
  */
 
-const LAST_PHASE = 7
 const STEP_MS = 750
 
-function useOncePhase() {
+function useOncePhase(lastPhase: number) {
   const ref = useRef<HTMLUListElement>(null)
   const inView = useInView(ref, { once: true, amount: 0.4 })
   const reduced = useReducedMotion()
   const [phase, setPhase] = useState(0)
 
   useEffect(() => {
-    if (reduced || !inView || phase >= LAST_PHASE) return
+    if (reduced || !inView || phase >= lastPhase) return
     const timer = setTimeout(() => setPhase(phase + 1), STEP_MS)
     return () => clearTimeout(timer)
-  }, [inView, phase, reduced])
+  }, [inView, lastPhase, phase, reduced])
 
-  return { ref, phase: reduced ? LAST_PHASE : phase }
+  return { ref, phase: reduced ? lastPhase : phase }
 }
 
 function Show({
@@ -81,8 +80,13 @@ function TracePanel({
         )}
       >
         <span className={cn(mono, 'text-(--s-faint)')}>›</span>
-        <Show when={show}>
-          <span className={cn(mono, 'text-(--s-text)')}>{command}</span>
+        <Show
+          when={show}
+          className="min-w-0"
+        >
+          <span className={cn(mono, 'truncate text-(--s-text)')}>
+            {command}
+          </span>
         </Show>
       </span>
       <span className="flex min-h-11 flex-wrap items-center gap-2 px-3 py-2.5">
@@ -166,7 +170,53 @@ function ChangeTrace({ phase }: { phase: number }) {
   )
 }
 
-const problems = [
+type Problem = {
+  title: string
+  Trace: React.ComponentType<{ phase: number }>
+  /** Phase at which the failure lands and the ✕ turns red. */
+  failsAt: number
+}
+
+type Outcome = { label: string; tone?: 'danger' | 'warning' | 'neutral' }
+
+/** Plain, serializable problem row, so server pages can pass it in. */
+export type ProblemSpec = {
+  title: string
+  command: string
+  outcomes: Outcome[]
+}
+
+/**
+ * Builds problem rows from plain specs: each row shows its command, then its
+ * outcome chips, one row after another. Use this for new pages; bespoke
+ * traces (like the agents page's) can still be written by hand.
+ */
+function simpleProblems(specs: ProblemSpec[]): Problem[] {
+  return specs.map(({ title, command, outcomes }, i) => {
+    const start = 1 + i * 2
+    function SimpleTrace({ phase }: { phase: number }) {
+      return (
+        <TracePanel
+          command={command}
+          show={phase >= start}
+        >
+          {/* One wrapper per chip so the row can wrap on narrow screens. */}
+          {outcomes.map((o) => (
+            <Show
+              key={o.label}
+              when={phase >= start + 1}
+            >
+              <Chip tone={o.tone ?? 'danger'}>{o.label}</Chip>
+            </Show>
+          ))}
+        </TracePanel>
+      )
+    }
+    return { title, Trace: SimpleTrace, failsAt: start + 1 }
+  })
+}
+
+const agentProblems: Problem[] = [
   {
     title: 'They need access your security team won’t approve.',
     Trace: AccessTrace,
@@ -185,8 +235,11 @@ const problems = [
   },
 ]
 
-export function ProblemList() {
-  const { ref, phase } = useOncePhase()
+export function ProblemList({ specs }: { specs?: ProblemSpec[] } = {}) {
+  const items = specs ? simpleProblems(specs) : agentProblems
+  const { ref, phase } = useOncePhase(
+    Math.max(...items.map((item) => item.failsAt))
+  )
 
   return (
     <ul
@@ -194,7 +247,7 @@ export function ProblemList() {
       style={shotThemes.light as React.CSSProperties}
       className="m-0 flex list-none flex-col p-0"
     >
-      {problems.map(({ title, Trace, failsAt }) => {
+      {items.map(({ title, Trace, failsAt }) => {
         const failed = phase >= failsAt
         return (
           <li
