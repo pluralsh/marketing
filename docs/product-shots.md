@@ -128,8 +128,7 @@ One nested scale (`radius` in `shotKit.tsx`). Never hardcode another value.
 - **Tool logos keep their brand colors** (Prometheus orange, Loki gradient);
   app logos (Linear, GitHub) use `currentColor` so they follow the theme.
 - **Plural as an actor uses `AgentAvatar`**: the Plural app icon from the
-  Brand Guidelines file (gold to purple tile on light shots, blue to pink to
-  orange on dark; set by `--s-agent-bg` and `--s-agent-glow`). Use it only where Plural did something (an agent's card, a
+  Brand Guidelines file, the gold-to-purple tile on light and dark shots alike. Use it only where Plural did something (an agent's card, a
   job, the author of a PR). Keep standard icons (PR, check, alert) for types
   of things, and don't use internal console icons a visitor can't read.
   No separate AI sub-brand: the agents are Plural.

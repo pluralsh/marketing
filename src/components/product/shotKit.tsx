@@ -66,9 +66,6 @@ export const shotThemes = {
     '--s-info': '#99DAFF',
     '--s-info-bg': 'rgba(102, 199, 255, 0.06)',
     '--s-info-line': '#006199',
-    '--s-agent-bg':
-      'linear-gradient(45.8deg, rgba(0,0,0,0) 5.58%, rgba(0,0,0,0.2) 94.85%), linear-gradient(97.19deg, #6EA4FC 17.17%, #FA7E9F 54.77%, #FDA55A 98.29%)',
-    '--s-agent-glow': '#1825a352',
     '--s-action': '#B2B5FA',
     '--s-action-bg': 'rgba(116, 122, 246, 0.14)',
     '--s-action-line': 'rgba(116, 122, 246, 0.45)',
@@ -102,9 +99,6 @@ export const shotThemes = {
     '--s-info': '#00629C',
     '--s-info-bg': 'rgba(102, 199, 255, 0.12)',
     '--s-info-line': '#66C7FF',
-    '--s-agent-bg':
-      'linear-gradient(215.58deg, #DEAE3F 10.35%, #765ED6 58.23%, #6671D9 86.76%)',
-    '--s-agent-glow': '#7661d94a',
     '--s-action': '#3A40C9',
     '--s-action-bg': 'rgba(74, 81, 242, 0.08)',
     '--s-action-line': 'rgba(74, 81, 242, 0.3)',
@@ -315,9 +309,8 @@ export function Check({ className }: { className?: string }) {
 
 /**
  * Plural as an actor: the Plural app icon (Brand Guidelines, "plural-app"),
- * the logo on a gradient tile with a soft glow. The gradient and glow come
- * from the shot theme: gold to purple on light, blue to pink to orange on
- * dark. Use it only where Plural (an agent) did something, such as an
+ * the logo on a gold-to-purple tile with a soft purple glow, the same on
+ * light and dark shots. Use it only where Plural (an agent) did something, such as an
  * agent's card, the author of a PR or a job; keep standard icons for types
  * of things. Proportions follow the 395px source tile.
  */
@@ -336,8 +329,9 @@ export function AgentAvatar({
         width: size,
         height: size,
         borderRadius: size * (65 / 395),
-        backgroundImage: 'var(--s-agent-bg)',
-        boxShadow: `0 0 ${size * (22.4 / 395)}px ${size * (18 / 395)}px var(--s-agent-glow)`,
+        backgroundImage:
+          'linear-gradient(215.58deg, #DEAE3F 10.35%, #765ED6 58.23%, #6671D9 86.76%)',
+        boxShadow: `0 0 ${size * (22.4 / 395)}px ${size * (18 / 395)}px #7661d94a`,
       }}
       className={cn(
         'inline-flex shrink-0 items-center justify-center overflow-hidden',
