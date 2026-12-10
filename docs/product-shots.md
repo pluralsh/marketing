@@ -8,17 +8,18 @@ the product-shot system in
 
 Code lives in `src/components/product/`:
 
-| File                     | What it holds                                                                            |
-| ------------------------ | ---------------------------------------------------------------------------------------- |
-| `shotKit.tsx`            | Stage, card, chip, spinner, check, cursor, connector, theme tokens. Start here.          |
-| `contourPaths.ts`        | Contour lines for the stage background (copied from console#4566).                       |
-| `ConsoleSnippets.tsx`    | Animated, interactive shots (PR approval, upgrade prep, sentinels, triggers).            |
-| `AgentFlowPanels.tsx`    | Looping shots for "How it works" timelines (300px min, grow to fit).                     |
-| `BenefitShots.tsx`       | Static shots for benefit cards.                                                          |
-| `WindowShots.tsx`        | Contained console-window shots for slides (stacks recommendation, upgrades).             |
-| `ProductShotGallery.tsx` | Every shot in both themes for the internal gallery and image exports.                    |
-| `integrationLogos.tsx`   | Logos from the design system: Linear, Slack, PagerDuty, clock, Prometheus, Loki, GitHub. |
-| `useLoopPhase.ts`        | Steps a shot through phases while it's on screen, then holds and loops.                  |
+| File                                 | What it holds                                                                            |
+| ------------------------------------ | ---------------------------------------------------------------------------------------- |
+| `shotKit.tsx`                        | Stage, card, chip, spinner, check, cursor, connector, theme tokens. Start here.          |
+| `contourPaths.ts`                    | Contour lines for the stage background (copied from console#4566).                       |
+| `ConsoleSnippets.tsx`                | Animated, interactive shots (PR approval, upgrade prep, sentinels, triggers).            |
+| `AgentFlowPanels.tsx`                | Looping shots for "How it works" timelines (300px min, grow to fit).                     |
+| `BenefitShots.tsx`                   | Static shots for benefit cards.                                                          |
+| `WindowShots.tsx`                    | Contained console-window shots for slides (stacks recommendation, upgrades).             |
+| `SocialCard.tsx` / `SocialCards.tsx` | Bold social and thumbnail template, and starter cards.                                   |
+| `ProductShotGallery.tsx`             | Every shot in both themes for the internal gallery and image exports.                    |
+| `integrationLogos.tsx`               | Logos from the design system: Linear, Slack, PagerDuty, clock, Prometheus, Loki, GitHub. |
+| `useLoopPhase.ts`                    | Steps a shot through phases while it's on screen, then holds and loops.                  |
 
 Page-level visuals that use the same kit live in `src/components/sections/`:
 
@@ -101,7 +102,43 @@ The script uses a dev server that already serves the gallery
 (`PRODUCT_SHOTS_URL`, default `http://localhost:3004`) or starts its own on a
 free port. It writes `product-shots/png/` and `product-shots/webp/` (gitignored)
 at 2x, dark and light, with transparent rounded corners, and 16:10 slide crops
-for window shots (2240×1400).
+for window shots (2240×1400). Social cards go to `product-shots/social/` at 1x
+(see [Social and thumbnails](#social-and-thumbnails)).
+
+## Social and thumbnails
+
+Two image sets, for different jobs:
+
+- **Slides and site pages: the calm set.** Product shots and console-window
+  shots, which follow everything else in this doc.
+- **YouTube, LinkedIn and link previews: the bold set.** `SocialCard` in
+  `SocialCard.tsx`, starter cards in `SocialCards.tsx`. Use it when the image
+  has to win attention in a feed or a video grid.
+
+| Format                     | Size      | `format`  | Export    |
+| -------------------------- | --------- | --------- | --------- |
+| YouTube thumbnail          | 1280×720  | `youtube` | PNG + JPG |
+| LinkedIn / Open Graph card | 1200×630  | `og`      | PNG       |
+| LinkedIn square            | 1080×1080 | `square`  | PNG       |
+
+A card has a header strip (Plural logo, uppercase tag pill), a bordered panel
+with a blue mono kicker, a big mono headline and an optional visual (a shot
+inside `ShotVisual`, or `BigStats`), a bottom row of stat pills and a solid
+blue call-to-action pill, and an optional `speaker` slot for a talking head
+(a placeholder until you pass a photo).
+
+- **Bold is allowed here only.** The diagonal purple lines and the solid
+  `#99daff` pill belong to social cards, never to slide or page shots.
+- **YouTube thumbnails must read at small sizes:** 3–6 words of headline, at
+  least ~60px type at 1280 wide (the template uses 68px), and skip the bottom
+  row.
+- **No invented stats or customer names.** Use only numbers already on the
+  site or in a case study (the bank card uses $2M, ~30x, 95% and 88%).
+- **Fonts:** UI inside the shot keeps the console fonts; the headline, kicker
+  and pills use Monument Semi-Mono as a display face.
+
+Cards appear under "Social and thumbnails" in the gallery and export at their
+exact pixel sizes to `product-shots/social/`.
 
 ## Themes
 

@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /**
  * Exports every product shot as PNG and WebP, dark and light, at 2x, plus a
- * 16:10 slide crop for the console-window shots (PROD-5352).
+ * 16:10 slide crop for the console-window shots (PROD-5352). Social cards
+ * export at their exact pixel sizes to product-shots/social/ (PNG, plus JPG
+ * for YouTube thumbnails).
  *
  *   npm run export:product-shots
  *   npm run export:product-shots -- --only window   # ids containing "window"
@@ -26,6 +28,7 @@ const OUT_DIR = path.join(ROOT, 'product-shots')
 const GALLERY_PATH = '/internal/product-shots?static=1'
 const SCALE = 2
 const WEBP_QUALITY = 0.92
+const JPG_QUALITY = 0.9
 
 const onlyIndex = process.argv.indexOf('--only')
 const only = onlyIndex > -1 ? process.argv[onlyIndex + 1] : undefined
@@ -86,6 +89,73 @@ function stop(child) {
   }
 }
 
+async function openGallery(browser, baseUrl, scale) {
+  const context = await browser.newContext({
+    viewport: { width: 1600, height: 1300 },
+    deviceScaleFactor: scale,
+    reducedMotion: 'reduce',
+  })
+  // Only the gallery's own host: no consent banner, analytics or pixels.
+  const { host } = new URL(baseUrl)
+  await context.route('**/*', (route) =>
+    new URL(route.request().url()).host === host
+      ? route.continue()
+      : route.abort()
+  )
+  const page = await context.newPage()
+  await page.goto(new URL(GALLERY_PATH, baseUrl).href, {
+    waitUntil: 'networkidle',
+  })
+  // Transparent page so rounded stage corners export as transparent PNG;
+  // hide the Next dev indicator so it never lands in a capture.
+  await page.addStyleTag({
+    content: `html, body, [data-shots-ready] { background: transparent !important; }
+      nextjs-portal { display: none !important; }`,
+  })
+  await page.evaluate(() => document.fonts.ready)
+  await page.waitForTimeout(1200)
+  return page
+}
+
+async function capture(page, id, scale) {
+  const el = page.locator(`[data-shot="${id}"]`)
+  // Center it so the whole frame is inside the viewport.
+  await el.evaluate((node) =>
+    node.scrollIntoView({ block: 'center', inline: 'center' })
+  )
+  // Clip to the frame's exact CSS size, snapped to the device-pixel grid,
+  // so a fractional page offset never adds a stray row or column.
+  const box = await el.boundingBox()
+  const size = await el.evaluate((node) => ({
+    width: node.offsetWidth,
+    height: node.offsetHeight,
+  }))
+  const snap = (v) => Math.round(v * scale) / scale
+  return page.screenshot({
+    clip: { x: snap(box.x), y: snap(box.y), ...size },
+    omitBackground: true,
+    animations: 'disabled',
+  })
+}
+
+/** Re-encode a PNG in the browser, so there's no image dependency. */
+async function encode(page, png, type, quality) {
+  const base64 = await page.evaluate(
+    async ({ data, type, quality }) => {
+      const img = new Image()
+      img.src = `data:image/png;base64,${data}`
+      await img.decode()
+      const canvas = document.createElement('canvas')
+      canvas.width = img.naturalWidth
+      canvas.height = img.naturalHeight
+      canvas.getContext('2d').drawImage(img, 0, 0)
+      return canvas.toDataURL(type, quality).split(',')[1]
+    },
+    { data: png.toString('base64'), type, quality }
+  )
+  return Buffer.from(base64, 'base64')
+}
+
 async function main() {
   let baseUrl = process.env.PRODUCT_SHOTS_URL ?? 'http://localhost:3004'
   let child
@@ -102,88 +172,50 @@ async function main() {
     )
   })
   try {
-    const context = await browser.newContext({
-      viewport: { width: 1600, height: 1000 },
-      deviceScaleFactor: SCALE,
-      reducedMotion: 'reduce',
-    })
-    // Only the gallery's own host: no consent banner, analytics or pixels.
-    const { host } = new URL(baseUrl)
-    await context.route('**/*', (route) =>
-      new URL(route.request().url()).host === host
-        ? route.continue()
-        : route.abort()
-    )
+    // Product shots at 2x; social cards at 1x so files match their exact
+    // pixel sizes (1280×720, 1200×630, 1080×1080).
+    const shotsPage = await openGallery(browser, baseUrl, SCALE)
+    const socialPage = await openGallery(browser, baseUrl, 1)
 
-    const page = await context.newPage()
-    await page.goto(new URL(GALLERY_PATH, baseUrl).href, {
-      waitUntil: 'networkidle',
-    })
-    // Transparent page so rounded stage corners export as transparent PNG;
-    // hide the Next dev indicator so it never lands in a capture.
-    await page.addStyleTag({
-      content: `html, body, [data-shots-ready] { background: transparent !important; }
-        nextjs-portal { display: none !important; }`,
-    })
-    await page.evaluate(() => document.fonts.ready)
-    await page.waitForTimeout(1200)
-
-    const ids = await page.$$eval('[data-shot]', (els) =>
-      els.map((el) => el.getAttribute('data-shot'))
+    const all = await shotsPage.$$eval('[data-shot]', (els) =>
+      els.map((el) => ({
+        id: el.getAttribute('data-shot'),
+        social: el.hasAttribute('data-social'),
+      }))
     )
-    const selected = only ? ids.filter((id) => id.includes(only)) : ids
+    const selected = only ? all.filter(({ id }) => id.includes(only)) : all
     if (selected.length === 0) throw new Error('No shots matched.')
 
     await rm(OUT_DIR, { recursive: true, force: true })
-    await mkdir(path.join(OUT_DIR, 'png'), { recursive: true })
-    await mkdir(path.join(OUT_DIR, 'webp'), { recursive: true })
+    for (const dir of ['png', 'webp', 'social']) {
+      await mkdir(path.join(OUT_DIR, dir), { recursive: true })
+    }
 
     const written = []
-    for (const id of selected) {
-      const el = page.locator(`[data-shot="${id}"]`)
-      // Center it so the whole frame is inside the viewport.
-      await el.evaluate((node) =>
-        node.scrollIntoView({ block: 'center', inline: 'center' })
-      )
-      // Clip to the frame's exact CSS size, snapped to the device-pixel grid,
-      // so a fractional page offset never adds a stray row or column.
-      const box = await el.boundingBox()
-      const size = await el.evaluate((node) => ({
-        width: node.offsetWidth,
-        height: node.offsetHeight,
-      }))
-      const snap = (v) => Math.round(v * SCALE) / SCALE
-      const png = await page.screenshot({
-        clip: { x: snap(box.x), y: snap(box.y), ...size },
-        omitBackground: true,
-        animations: 'disabled',
-      })
-      const pngPath = path.join(OUT_DIR, 'png', `${id}.png`)
-      await writeFile(pngPath, png)
+    const save = async (file, data) => {
+      await writeFile(file, data)
+      written.push(file)
+      console.log(`  ${path.relative(ROOT, file)}`)
+    }
 
-      // Encode WebP in the browser, so there's no image dependency.
-      const webpBase64 = await page.evaluate(
-        async ({ data, quality }) => {
-          const img = new Image()
-          img.src = `data:image/png;base64,${data}`
-          await img.decode()
-          const canvas = document.createElement('canvas')
-          canvas.width = img.naturalWidth
-          canvas.height = img.naturalHeight
-          canvas.getContext('2d').drawImage(img, 0, 0)
-          return canvas.toDataURL('image/webp', quality).split(',')[1]
-        },
-        { data: png.toString('base64'), quality: WEBP_QUALITY }
-      )
-      const webpPath = path.join(OUT_DIR, 'webp', `${id}.webp`)
-      await writeFile(webpPath, Buffer.from(webpBase64, 'base64'))
-
-      written.push(pngPath, webpPath)
-      console.log(`  ${path.relative(ROOT, pngPath)}`)
-      console.log(`  ${path.relative(ROOT, webpPath)}`)
+    for (const { id, social } of selected) {
+      if (social) {
+        const png = await capture(socialPage, id, 1)
+        await save(path.join(OUT_DIR, 'social', `${id}.png`), png)
+        // YouTube takes JPG uploads best; keep a PNG master next to it.
+        if (id.endsWith('--youtube')) {
+          const jpg = await encode(socialPage, png, 'image/jpeg', JPG_QUALITY)
+          await save(path.join(OUT_DIR, 'social', `${id}.jpg`), jpg)
+        }
+        continue
+      }
+      const png = await capture(shotsPage, id, SCALE)
+      await save(path.join(OUT_DIR, 'png', `${id}.png`), png)
+      const webp = await encode(shotsPage, png, 'image/webp', WEBP_QUALITY)
+      await save(path.join(OUT_DIR, 'webp', `${id}.webp`), webp)
     }
     console.log(
-      `\nExported ${selected.length} shots (${written.length} files) to ${OUT_DIR}`
+      `\nExported ${selected.length} images (${written.length} files) to ${OUT_DIR}`
     )
   } finally {
     await browser.close()

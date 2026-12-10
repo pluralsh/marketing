@@ -15,6 +15,8 @@ import {
   UpgradePrepSnippet,
 } from './ConsoleSnippets'
 import type { ShotTheme } from './shotKit'
+import { socialCards } from './SocialCards'
+import { socialFormats } from './SocialCard'
 import { StaticShotsContext } from './useLoopPhase'
 import { StacksRecommendationShot, UpgradeWindowShot } from './WindowShots'
 
@@ -124,8 +126,15 @@ function Frame({
   id,
   width,
   height,
+  social,
   children,
-}: React.PropsWithChildren<{ id: string; width: number; height?: number }>) {
+}: React.PropsWithChildren<{
+  id: string
+  width: number
+  height?: number
+  /** Social cards export at 1x, at their exact pixel size. */
+  social?: boolean
+}>) {
   return (
     <figure className="m-0 flex flex-col gap-2">
       <figcaption className="font-mono text-[11px] text-[#5D6373]">
@@ -134,6 +143,7 @@ function Frame({
       <div
         id={id}
         data-shot={id}
+        data-social={social ? '' : undefined}
         style={{ width, height }}
         className="shrink-0"
       >
@@ -208,6 +218,28 @@ export function ProductShotGallery({ isStatic }: { isStatic: boolean }) {
               </section>
             ))}
           </div>
+
+          <section className="mt-20 flex flex-col gap-4">
+            <h2 className="m-0 text-[18px] font-medium">
+              Social and thumbnails
+            </h2>
+            <p className="m-0 max-w-[720px] text-[14px] text-[#5D6373]">
+              Bold cards at their exact pixel sizes (YouTube 1280×720, link card
+              1200×630, LinkedIn square 1080×1080). Exported at 1x.
+            </p>
+            <div className="flex flex-col gap-10">
+              {socialCards.map((card) => (
+                <Frame
+                  key={card.id}
+                  id={card.id}
+                  {...socialFormats[card.format]}
+                  social
+                >
+                  {card.render()}
+                </Frame>
+              ))}
+            </div>
+          </section>
         </div>
       </MotionConfig>
     </StaticShotsContext.Provider>
