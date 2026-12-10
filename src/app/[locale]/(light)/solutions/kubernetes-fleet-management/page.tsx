@@ -45,30 +45,9 @@ const content: SolutionPageContent = {
   problem: {
     title: 'Clusters multiply faster than your team can manage them.',
     items: [
-      {
-        title: 'Every cluster drifts a little differently.',
-        command: 'diff prod-us-east prod-eu-west',
-        outcomes: [{ label: '14 resources differ', tone: 'warning' }],
-      },
-      {
-        title: 'Each cloud and environment needs its own tools and access.',
-        command: 'kubectl config get-contexts',
-        outcomes: [
-          { label: 'EKS', tone: 'neutral' },
-          { label: 'GKE', tone: 'neutral' },
-          { label: 'AKS', tone: 'neutral' },
-          { label: 'On-prem', tone: 'neutral' },
-          { label: '4 consoles' },
-        ],
-      },
-      {
-        title: 'Upgrades and patches pile up because each one is manual.',
-        command: 'list clusters --outdated',
-        outcomes: [
-          { label: '23 clusters behind' },
-          { label: 'Extended support fees', tone: 'warning' },
-        ],
-      },
+      'Every cluster drifts a little differently.',
+      'Each cloud and environment needs its own tools and access.',
+      'Upgrades and patches pile up because each one is manual.',
     ],
   },
   approach: {

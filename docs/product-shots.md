@@ -22,7 +22,7 @@ Page-level visuals that use the same kit live in `src/components/sections/`:
 
 | File                     | What it holds                                                    |
 | ------------------------ | ---------------------------------------------------------------- |
-| `ProblemList.tsx`        | Problem rows, each with a framed failure trace that plays once.  |
+| `ProblemList.tsx`        | Problem section: plain text rows, no shots.                      |
 | `PlatformStack.tsx`      | Isometric stack (agents, context, guardrails) with integrations. |
 | `ResultsInfographic.tsx` | Case-study results: headline stats and direct-labeled bars.      |
 
@@ -34,6 +34,8 @@ Page-level visuals that use the same kit live in `src/components/sections/`:
 - **No console window behind floating cards.** The cropped console frame
   (nav rail, top bar) competes with the cards and makes text hard to read. Only
   use a window if the UI sits fully _inside_ it.
+- **Problem sections are text only.** Don't spend shots there; save the
+  visuals for what Plural does.
 - **One idea per shot.** Cut everything that doesn't support the sentence next
   to it. If you need a second idea, make a second shot.
 - **Flows read top to bottom.** Chain cards with `Connector` (alert → agent →

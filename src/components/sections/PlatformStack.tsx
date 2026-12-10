@@ -15,7 +15,7 @@ import {
 import { shotThemes } from '@/components/product/shotKit'
 
 /*
- * "One platform under every agent": three isometric layers (agents, context,
+ * Platform stack: three isometric layers (agents, context,
  * guardrails) that spread apart on scroll, with triggers feeding the top layer
  * and your tools feeding the bottom. Everything is drawn flat in a -1..1 square
  * and laid onto each plane with one matrix, so the art stays on the plane.
@@ -359,11 +359,11 @@ export function PlatformStack() {
     >
       <div className="flex max-w-[640px] flex-col gap-5">
         <h2 className="text-heading-md m-0 text-balance text-(--s-text)">
-          One platform under every agent
+          Agents, context and guardrails in one platform
         </h2>
         <p className="m-0 text-lg text-balance text-(--s-light)">
-          Agents, context and guardrails stack on the tools you already run, so
-          every change is grounded and reviewed.
+          Every agent works from the same live context, runs under the same
+          guardrails and connects to the tools you already use.
         </p>
       </div>
 

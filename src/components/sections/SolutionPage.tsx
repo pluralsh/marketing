@@ -2,10 +2,7 @@ import { CtaBand } from '@/components/sections/CtaBand'
 import { FeatureRow } from '@/components/sections/FeatureRow'
 import { LinkCards } from '@/components/sections/LinkCards'
 import { PageHero } from '@/components/sections/PageHero'
-import {
-  ProblemList,
-  type ProblemSpec,
-} from '@/components/sections/ProblemList'
+import { ProblemList } from '@/components/sections/ProblemList'
 import { Section } from '@/components/sections/Section'
 import { SectionHeading } from '@/components/sections/SectionHeading'
 import {
@@ -34,7 +31,7 @@ export type SolutionPageContent = {
   }
   /** Social proof, e.g. <ResultsInfographic />. */
   proof?: React.ReactNode
-  problem?: { title: string; items: ProblemSpec[] }
+  problem?: { title: string; items: string[] }
   approach?: {
     title: React.ReactNode
     benefits: {
@@ -112,7 +109,7 @@ export function SolutionPage({ content }: { content: SolutionPageContent }) {
             eyebrow="The problem"
             title={problem.title}
           />
-          <ProblemList specs={problem.items} />
+          <ProblemList items={problem.items} />
         </Section>
       )}
 

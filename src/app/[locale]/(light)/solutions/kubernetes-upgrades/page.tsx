@@ -43,27 +43,9 @@ const content: SolutionPageContent = {
   problem: {
     title: 'Managed Kubernetes still leaves the hard parts of upgrades to you.',
     items: [
-      {
-        title: 'Weeks of research mapping deprecated APIs and add-on versions.',
-        command: 'find deprecated APIs --all-clusters',
-        outcomes: [
-          { label: '38 found', tone: 'warning' },
-          { label: 'Across 6 repos', tone: 'neutral' },
-        ],
-      },
-      {
-        title: 'Testing integrations, node pools and configs by hand.',
-        command: 'run upgrade test plan',
-        outcomes: [
-          { label: 'Manual', tone: 'warning' },
-          { label: 'Senior engineers tied up', tone: 'warning' },
-        ],
-      },
-      {
-        title: 'Every delay adds CVEs, audit risk and support fees.',
-        command: 'describe-cluster prod-us-east',
-        outcomes: [{ label: 'Extended support' }, { label: 'Unpatched CVEs' }],
-      },
+      'Weeks of research mapping deprecated APIs and add-on versions.',
+      'Testing integrations, node pools and configs by hand.',
+      'Every delay adds CVEs, audit risk and support fees.',
     ],
   },
   approach: {

@@ -36,27 +36,9 @@ const content: SolutionPageContent = {
   problem: {
     title: 'Waiting on infrastructure slows every team down.',
     items: [
-      {
-        title: 'Every new environment starts with a ticket and a wait.',
-        command: 'open ticket: staging database',
-        outcomes: [
-          { label: 'Queued', tone: 'warning' },
-          { label: 'Day 4', tone: 'warning' },
-        ],
-      },
-      {
-        title: 'Each team provisions differently, so environments drift.',
-        command: 'terraform apply',
-        outcomes: [
-          { label: 'Unreviewed', tone: 'warning' },
-          { label: 'Drift' },
-        ],
-      },
-      {
-        title: 'Debugging production means asking someone with access.',
-        command: 'kubectl logs payments-api -n prod',
-        outcomes: [{ label: 'Forbidden' }],
-      },
+      'Every new environment starts with a ticket and a wait.',
+      'Each team provisions differently, so environments drift.',
+      'Debugging production means asking someone with access.',
     ],
   },
   approach: {
