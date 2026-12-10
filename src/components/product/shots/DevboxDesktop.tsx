@@ -1657,9 +1657,24 @@ function BrowserPane() {
         {/* Dock */}
         <span
           aria-hidden="true"
-          className="absolute bottom-2 flex size-6 items-center justify-center rounded-full bg-(--s-info-line) shadow-[0_2px_8px_rgb(0_0_0/0.35)]"
+          className="absolute bottom-2 flex size-7 items-center justify-center rounded-full bg-(--s-info-line) shadow-[0_2px_8px_rgb(0_0_0/0.35)]"
         >
-          <span className="size-2.5 rounded-full border-2 border-white bg-(--s-info-line)" />
+          <svg
+            viewBox="0 0 16 16"
+            width={15}
+            height={15}
+            fill="none"
+            stroke="white"
+            strokeWidth="1.3"
+            strokeLinecap="round"
+          >
+            <circle
+              cx="8"
+              cy="8"
+              r="6.25"
+            />
+            <path d="M1.75 8h12.5M8 1.75c1.7 1.7 2.5 3.8 2.5 6.25S9.7 12.55 8 14.25M8 1.75C6.3 3.45 5.5 5.55 5.5 8s.8 4.55 2.5 6.25" />
+          </svg>
         </span>
       </div>
     </div>
