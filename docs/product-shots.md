@@ -53,6 +53,22 @@ Page-level visuals that use the same kit live in `src/components/sections/`:
   "Root cause found · Opening PR" becomes "PR #232 opened · Review →". Use
   `StatusRow` in `AgentFlowPanels.tsx`. Don't use a chip for a next step.
 
+## Full-frame interactive shots
+
+A hero can use a whole app window instead of floating cards when the product
+is the place you work (`DevboxDesktop` in `shots/DevboxDesktop.tsx`). Same
+tokens, radius, chips and fonts as every other shot, plus:
+
+- **A real window, not a screenshot.** Title bar, sidebar and views are live:
+  tabs, Board/List, opening a session, sending a message, Approve. Every
+  control is a real button or input.
+- **It plays itself until touched.** A scripted loop (cursor, then the state
+  change) runs while on screen; the first click or keystroke pins it and stops
+  autoplay. Reduced motion skips autoplay.
+- **Layout follows the window's width**: sidebar from 680px, board columns
+  when the main area is at least 500px, list view and stacked panes below.
+- **Keep the script short**: open one thing, act once, show the outcome.
+
 ## Themes
 
 Every shot takes `theme="dark" | "light"`. Tokens are CSS variables set on the

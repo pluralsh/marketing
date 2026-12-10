@@ -1,65 +1,21 @@
-import { devboxIcons } from '@/components/product/DevboxMock'
+import { URLS } from '@/content/site'
 
-export const devboxAnchors = [
-  {
-    eyebrow: '01',
-    title: 'Full dev environment',
-    body: 'A VM with Docker, every repo the task touches, a terminal, and a browser.',
-    href: '#environment',
-  },
-  {
-    eyebrow: '02',
-    title: 'Safe autonomy',
-    body: 'Agents work for hours in a microVM sandbox with egress controls, with as many approvals as you want.',
-    href: '#autonomy',
-  },
-  {
-    eyebrow: '03',
-    title: 'Any harness, your credits',
-    body: 'Claude Code, Codex, OpenCode, Pi, or Gemini CLI, on subscriptions you already have.',
-    href: '#agents',
-  },
-  {
-    eyebrow: '04',
-    title: 'Your cloud, your context',
-    body: 'Self-host anywhere, with Plural’s knowledge of your infrastructure built in.',
-    href: '#cloud',
-  },
+export const devboxProblems = [
+  'Complex work calls for a hands-on approach, since no agent gets it right every time.',
+  'Long-running tasks keep you tied to your laptop or run without the guardrails you need.',
+  'They force new tools and workflows, lack visibility into your infra, and fall short on security.',
 ]
 
-export const environmentCells = [
+export const devboxResources = [
   {
-    title: 'VM with Docker',
-    body: 'Build images and run full Compose stacks, not just unit tests.',
-    icon: 'M4 4h16v6H4z M4 14h16v6H4z M8 7h.01 M8 17h.01',
+    label: 'Docs',
+    title: 'Set up Devboxes on your clusters',
+    href: 'https://docs.plural.sh/plural-features/workbenches/devboxes',
   },
   {
-    title: 'Multi-repo workspace',
-    body: 'Check out every service a change touches, side by side.',
-    icon: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
-  },
-  {
-    title: 'Terminal and browser',
-    body: 'Watch the agent work, test the UI, or take over the shell yourself.',
-    icon: 'M4 17l6-5-6-5 M12 19h8',
-  },
-]
-
-export const autonomyPoints = [
-  {
-    title: 'No laptop in the loop.',
-    icon: devboxIcons.moon,
-    body: 'Devboxes keep working in the background until the task is done. Check in from anywhere, or step in when an agent needs you.',
-  },
-  {
-    title: 'Approvals on your terms.',
-    icon: devboxIcons.check,
-    body: 'Set autonomy for each session: approve every action, let a reviewer approve the safe ones and ask you about the rest, or let the agent run on its own.',
-  },
-  {
-    title: 'A sandbox that limits the blast radius.',
-    icon: devboxIcons.shield,
-    body: 'Every Devbox runs in its own microVM on Agent Substrate, and egress policies block every host a task doesn’t need. That keeps even fully autonomous runs contained.',
+    label: 'Blog',
+    title: 'Plural Workbenches: build your own agents for DevOps',
+    href: URLS.workbenchesAnnouncement,
   },
 ]
 

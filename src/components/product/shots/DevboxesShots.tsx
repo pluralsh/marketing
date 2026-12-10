@@ -42,7 +42,7 @@ type ShotProps = { theme?: ShotTheme }
 /* ── Small shared pieces ─────────────────────────────────────────────── */
 
 /** Claude mark from the Plural design system, in its brand color. */
-function ClaudeMark({ size = 12 }: { size?: number }) {
+export function ClaudeMark({ size = 12 }: { size?: number }) {
   return (
     <svg
       width={size}
@@ -60,7 +60,7 @@ function ClaudeMark({ size = 12 }: { size?: number }) {
 }
 
 /** OpenAI mark; follows the theme's text color. */
-function OpenAIMark({ size = 12 }: { size?: number }) {
+export function OpenAIMark({ size = 12 }: { size?: number }) {
   return (
     <svg
       width={size}
@@ -269,7 +269,7 @@ export function DevboxSessionShot({ theme = 'dark' }: ShotProps) {
         <StatusRow
           icon={<Spinner />}
           status="Fuzzing for the full 4 hours"
-          next="PR at 4h"
+          next="PR in 4h"
           pending
         />
       </Card>
@@ -540,7 +540,7 @@ export function DevboxAutonomyShot({ theme = 'dark' }: ShotProps) {
         <StatusRow
           icon={<Spinner />}
           status="Working in the background"
-          next="PR at 4h"
+          next="PR in 4h"
           pending
         />
       </Card>
