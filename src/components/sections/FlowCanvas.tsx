@@ -12,6 +12,10 @@ import { Chip, shotThemes } from '@/components/product/shotKit'
 import { cn } from '@/utils/cn'
 
 /*
+ * DRAFT, not used on any page. A full-width "How it works" trial for the
+ * agents page, parked for a future section. Kept as a starting point for a
+ * full-bleed, Hex-style flow canvas.
+ *
  * "How it works" as one full-width canvas on the shot dark stage's dot grid.
  * One leading line rises from the window's bottom-left, through the three
  * step cards (which step up left to right), past a deploy node and off the

@@ -18,7 +18,6 @@ import {
 } from '@/components/product/ConsoleSnippets'
 import { CtaBand } from '@/components/sections/CtaBand'
 import { FeatureRow } from '@/components/sections/FeatureRow'
-import { FlowCanvas } from '@/components/sections/FlowCanvas'
 import { LinkCards } from '@/components/sections/LinkCards'
 import { PageHero } from '@/components/sections/PageHero'
 import { PlatformStack } from '@/components/sections/PlatformStack'
@@ -254,11 +253,6 @@ export default function AgentsForInfrastructurePage() {
           className="px-gutter pt-section pb-10"
         />
         <StepTimeline steps={steps} />
-      </section>
-
-      {/* Trial: full-width version of How it works, to compare with the one above. */}
-      <section>
-        <FlowCanvas />
       </section>
 
       <section className="rule-top">
