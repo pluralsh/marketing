@@ -20,11 +20,7 @@ const healthcare = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      image: {
-        src: '/images/content/terraform-stack-4a6394.svg',
-        width: 687,
-        height: 530,
-      },
+      shot: 'cluster-overview',
     },
     {
       type: 'statement',
@@ -53,11 +49,7 @@ const healthcare = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/clusters-with-violation-4a2878.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'clusters-table',
       layout: 'imageRight',
     },
     {
@@ -89,11 +81,7 @@ const healthcare = {
           href: '/products/upgrade-management',
         },
       ],
-      image: {
-        src: '/images/content/check-add-on-mutual-incompatibilities-b963c0.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'upgrade-plan',
       layout: 'imageLeft',
     },
     {
@@ -119,11 +107,7 @@ const healthcare = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/solutions-unify-visual-3845f6.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'insight-summary',
       layout: 'imageRight',
     },
     {
@@ -159,11 +143,7 @@ const healthcare = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/solutions-reduce-visual-5a7486.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'policy-violations',
       layout: 'imageLeft',
     },
     {

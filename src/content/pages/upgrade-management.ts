@@ -18,11 +18,7 @@ const upgradeManagement = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      image: {
-        src: '/images/content/upgarde-assistant-f2e3eb.jpg',
-        width: 942,
-        height: 530,
-      },
+      shot: 'upgrade-plan',
     },
     {
       type: 'featureGrid',

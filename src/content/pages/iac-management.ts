@@ -18,11 +18,7 @@ const iacManagement = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      image: {
-        src: '/images/content/terraform-stack-list-29d30a.svg',
-        width: 687,
-        height: 530,
-      },
+      shot: 'stack-runs',
     },
     {
       type: 'featureRow',
@@ -41,11 +37,7 @@ const iacManagement = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/seamless-integrations-aeae88.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'stack-manifest',
       layout: 'imageRight',
     },
     {
@@ -71,11 +63,7 @@ const iacManagement = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/ai-enterprise-visual-9ca2bc.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'terraform-to-helm',
       layout: 'imageLeft',
     },
     {
@@ -105,11 +93,7 @@ const iacManagement = {
           content: ['Leverage our semantic layer to power agentic workflows'],
         },
       ],
-      image: {
-        src: '/images/content/insurance-8911f1.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'infra-search',
       layout: 'imageRight',
     },
     {
@@ -135,11 +119,7 @@ const iacManagement = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/financial-services-f1d12f.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'stack-plan',
       layout: 'imageLeft',
     },
     {
@@ -171,11 +151,7 @@ const iacManagement = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/notifications-f84f6b.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'permissions',
       layout: 'imageRight',
     },
     {

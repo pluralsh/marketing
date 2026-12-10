@@ -19,11 +19,7 @@ const teamEfficiency = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      image: {
-        src: '/images/content/plural-git-stack-console-ui-47fa1e.svg',
-        width: 687,
-        height: 530,
-      },
+      shot: 'chat-to-pr',
     },
     {
       type: 'featureGrid',

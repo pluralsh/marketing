@@ -16,11 +16,7 @@ const lpDemo = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      image: {
-        src: '/images/content/homepageherobg-ab8e02.svg',
-        width: 1598,
-        height: 600,
-      },
+      shot: 'cluster-overview',
     },
     {
       type: 'statement',
@@ -43,11 +39,7 @@ const lpDemo = {
           href: '/contact#book-demo',
         },
       ],
-      image: {
-        src: '/images/content/ai-insights-3a6db8.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'ai-insights',
       layout: 'imageLeft',
     },
     {
@@ -67,11 +59,7 @@ const lpDemo = {
           href: '/contact#book-demo',
         },
       ],
-      image: {
-        src: '/images/content/safeguard-8b2379.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'policy-fix',
       layout: 'imageRight',
     },
     {
@@ -91,11 +79,7 @@ const lpDemo = {
           href: '/contact#book-demo',
         },
       ],
-      image: {
-        src: '/images/content/cluster-overview-f41ab8.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'clusters-table',
       layout: 'imageLeft',
     },
     {
@@ -115,11 +99,7 @@ const lpDemo = {
           href: '/contact#book-demo',
         },
       ],
-      image: {
-        src: '/images/content/eu-plan-2-d6b98d.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'upgrade-plan',
       layout: 'imageRight',
     },
     {

@@ -19,11 +19,7 @@ const selfServiceAutomations = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      image: {
-        src: '/images/content/product-ai-powered-visual-4d512b.svg',
-        width: 687,
-        height: 530,
-      },
+      shot: 'pr-automation',
     },
     {
       type: 'featureGrid',
@@ -80,11 +76,7 @@ const selfServiceAutomations = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/ai-instant-visual-1aa456.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'governed-pr',
       layout: 'imageLeft',
     },
     {
@@ -110,11 +102,7 @@ const selfServiceAutomations = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/seamless-integrations-aeae88.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'self-serve',
       layout: 'imageRight',
     },
     {
@@ -134,11 +122,7 @@ const selfServiceAutomations = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/ai-intelligent-visual-ade0a2.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'suggested-fix',
       layout: 'imageLeft',
     },
     {

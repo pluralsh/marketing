@@ -19,11 +19,7 @@ const democratizeKubernetesExpertise = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      image: {
-        src: '/images/content/financial-services-f1d12f.svg',
-        width: 687,
-        height: 530,
-      },
+      shot: 'ai-chat',
     },
     {
       type: 'statement',
@@ -52,11 +48,7 @@ const democratizeKubernetesExpertise = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/solutions-accelerate-visual-69c6f9.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'insight-summary',
       layout: 'imageRight',
     },
     {
@@ -88,11 +80,7 @@ const democratizeKubernetesExpertise = {
           href: '/products/self-service-automations',
         },
       ],
-      image: {
-        src: '/images/content/solutions-enable-visual-19bfb4.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'pr-automation',
       layout: 'imageLeft',
     },
     {
@@ -124,11 +112,7 @@ const democratizeKubernetesExpertise = {
           href: '/contact#book-demo',
         },
       ],
-      image: {
-        src: '/images/content/clusters-with-violation-recommended-action-fe809e.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'global-service',
       layout: 'imageRight',
     },
     {

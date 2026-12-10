@@ -19,11 +19,7 @@ const accelerateK8SUpgrades = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      image: {
-        src: '/images/content/solutions-visual-e4842f.svg',
-        width: 687,
-        height: 530,
-      },
+      shot: 'upgrade-plan',
     },
     {
       type: 'statement',
@@ -99,11 +95,7 @@ const accelerateK8SUpgrades = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/solutions-enable-visual-19bfb4.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'cluster-overview',
       layout: 'imageLeft',
     },
     {
@@ -134,11 +126,7 @@ const accelerateK8SUpgrades = {
           content: ['Replace manual QA cycles with smart, automated checks'],
         },
       ],
-      image: {
-        src: '/images/content/automated-pre-flight-670a11.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'preflight',
       layout: 'imageRight',
     },
     {
@@ -162,11 +150,7 @@ const accelerateK8SUpgrades = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/api-deprecations-113b01.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'api-deprecations',
       layout: 'imageLeft',
     },
     {
@@ -202,11 +186,7 @@ const accelerateK8SUpgrades = {
           href: '/contact#book-demo',
         },
       ],
-      image: {
-        src: '/images/content/solutions-streamline-visual-2c0418.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'addon-recommendations',
       layout: 'imageRight',
     },
     {
@@ -234,11 +214,7 @@ const accelerateK8SUpgrades = {
           content: ['Spend less time reading changelogs, more time shipping'],
         },
       ],
-      image: {
-        src: '/images/content/check-add-on-compatibilities-726a05.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'addon-compatibility',
       layout: 'imageLeft',
     },
     {
@@ -266,11 +242,7 @@ const accelerateK8SUpgrades = {
           content: ['Avoid regressions and configuration drift'],
         },
       ],
-      image: {
-        src: '/images/content/smart-version-selection-de7d52.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'version-selection',
       layout: 'imageRight',
     },
     {
@@ -296,11 +268,7 @@ const accelerateK8SUpgrades = {
           content: ['Standardize upgrades without writing custom tooling'],
         },
       ],
-      image: {
-        src: '/images/content/compatibility-checks-fd6cee.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'pipeline-rollout',
       layout: 'imageLeft',
     },
     {

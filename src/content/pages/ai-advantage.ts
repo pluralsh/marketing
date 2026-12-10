@@ -87,11 +87,7 @@ const aiAdvantage = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/ai-interactive-visual-b3dcbd.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'ai-chat',
       layout: 'imageRight',
     },
     {
@@ -115,11 +111,7 @@ const aiAdvantage = {
           content: ['Audit trails capture every interaction for compliance.'],
         },
       ],
-      image: {
-        src: '/images/content/product-platform-visual-53b075.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'secure-ai',
       layout: 'imageLeft',
     },
     {
@@ -143,11 +135,7 @@ const aiAdvantage = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/product-selfservice-visual-38ce4e.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'governed-pr',
       layout: 'imageRight',
     },
     {
@@ -169,11 +157,7 @@ const aiAdvantage = {
           content: ['Proactive right-sizing and cost-saving PRs.'],
         },
       ],
-      image: {
-        src: '/images/content/frame1996663892-afe28f.png',
-        width: 690,
-        height: 530,
-      },
+      shot: 'chat-to-pr',
       layout: 'imageLeft',
     },
     {
