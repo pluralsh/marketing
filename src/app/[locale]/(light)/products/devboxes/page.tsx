@@ -37,41 +37,34 @@ export const metadata: Metadata = pageMetadata('/products/devboxes', {
 export default function DevboxesPage() {
   return (
     <>
-      <div className="grid grid-cols-1 items-center xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        <PageHero
-          eyebrow="New in Plural · Devboxes"
-          size="xl"
-          title={
-            <>
-              Cloud coding environments for agents that{' '}
-              <Accent>know your infra</Accent>
-            </>
-          }
-          description="Devboxes give your coding agents a workspace with your infra context built in. Work with them interactively, guiding their work as it happens, or let them run autonomously. Every Devbox runs sandboxed in your own clusters, under the governance and controls you already have in Plural."
-          className="xl:pb-[clamp(56px,8vw,96px)]"
-          actions={
-            <>
-              <ButtonLink
-                href={URLS.bookDemo}
-                shortcut="B"
-              >
-                Get a live demo
-              </ButtonLink>
-              <ButtonLink
-                href={URLS.app}
-                variant="secondary"
-              >
-                Try it yourself
-              </ButtonLink>
-            </>
-          }
-        />
-        <div className="px-gutter pb-12 xl:pt-[clamp(56px,8vw,96px)] xl:pr-0 xl:pl-0">
-          <DevboxDesktop
-            theme="light"
-            className="xl:rounded-r-none xl:border-r-0"
-          />
-        </div>
+      <PageHero
+        eyebrow="New in Plural · Devboxes"
+        title={
+          <>
+            Cloud coding environments for agents that{' '}
+            <Accent>know your infra</Accent>
+          </>
+        }
+        description="Devboxes give your coding agents a workspace with your infra context built in. Work with them interactively, guiding their work as it happens, or let them run autonomously. Every Devbox runs sandboxed in your own clusters, under the governance and controls you already have in Plural."
+        actions={
+          <>
+            <ButtonLink
+              href={URLS.bookDemo}
+              shortcut="B"
+            >
+              Get a live demo
+            </ButtonLink>
+            <ButtonLink
+              href={URLS.app}
+              variant="secondary"
+            >
+              Try it yourself
+            </ButtonLink>
+          </>
+        }
+      />
+      <div className="relative px-[clamp(12px,2vw,24px)] pb-16">
+        <DevboxDesktop theme="dark" />
       </div>
 
       <Section className="grid items-start gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">

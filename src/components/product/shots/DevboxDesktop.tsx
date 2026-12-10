@@ -12,10 +12,17 @@ import { cn } from '@/utils/cn'
 
 import {
   AddIcon,
-  ArrowLeftIcon,
+  AiSparkleOutlineIcon,
+  CatalogIcon,
   CliIcon,
-  FolderIcon,
+  DropdownArrowIcon,
+  FlowIcon,
+  GitCompareIcon,
+  InfoIcon,
+  MonitorIcon,
   PrOpenIcon,
+  StackIcon,
+  WarningShieldIcon,
   WorkbenchIcon,
 } from '../consoleIcons'
 import {
@@ -25,7 +32,6 @@ import {
   Chip,
   Contours,
   Cursor,
-  doneButton,
   radius,
   type ShotTheme,
   shotThemes,
@@ -36,153 +42,78 @@ import {
 import { ClaudeMark, OpenAIMark } from './DevboxesShots'
 
 /*
- * The Devboxes hero: a full app window you can use, not a snippet. Visitors
- * switch Board and List, open a session, steer the agent mid-task, take over
- * the terminal, and approve an egress request. Until they touch it, it plays
- * the same story on its own (open the fuzz session, steer it, approve the
- * blocked request) while it's on screen. See docs/product-shots.md.
+ * The Devboxes hero: the Devbox workspace as it looks in the console
+ * (pluralsh/console, workbenches/workbench/devboxes), simplified. Icon rail,
+ * breadcrumb, the Devbox's sessions, the agent chat with its composer and a
+ * permission card, and the terminal panel. Visitors can switch sessions,
+ * message the agent, answer the permission request, change autonomy, and use
+ * the terminal, changes and browser tabs. Until they touch it, it plays a
+ * short script while on screen. See docs/product-shots.md.
  *
- * Data: the fuzz session (fancy-river, parseAmount) carries over from the
- * page's earlier shots, and "Fix Flow 500s" is the Workbenches demo
- * (PR #232 in pluralsh/plrl-cd-test). The other sessions, Devbox names and
- * PR #918 are illustrative.
+ * Data is illustrative: the fancy-river fuzz session follows the page's
+ * other shots, "Fix Flow 500s" is the Workbenches demo (PR #232); the other
+ * sessions and PR numbers are made up.
  */
 
-type Harness = 'claude' | 'codex' | 'opencode'
-type Column = 'running' | 'needs' | 'review'
+type Harness = 'claude' | 'codex'
 
 type Session = {
   id: string
   title: string
-  box: string
   harness: Harness
-  column: Column
-  status: string
-  task: string
-  reply: string
-  term: string[]
-  diff?: { file: string; lines: string[] }
+  age: string
+  running?: boolean
+  pr?: string
 }
 
 const sessions: Session[] = [
   {
     id: 'fuzz',
     title: 'Fuzz the ledger parser for 4 hours',
-    box: 'fancy-river',
     harness: 'claude',
-    column: 'running',
-    status: 'Running for 3h 12m',
-    task: 'Fuzz the ledger parser for 4 hours. Fix anything you find and open a PR.',
-    reply:
-      'Found a crasher: -0.00 in parseAmount. I fixed it, added a regression test and kept fuzzing.',
-    term: [
-      '$ go test -fuzz=FuzzParseAmount ./ledger',
-      'fuzz: elapsed: 3h11m, execs: 413M (36k/sec)',
-      'failure: parseAmount("-0.00") panicked',
-      'wrote testdata/fuzz/FuzzParseAmount/9f1c2e',
-      'fuzz: elapsed: 3h12m, execs: 418M (36k/sec)',
-    ],
-    diff: {
-      file: 'ledger/amount.go',
-      lines: [
-        ' func parseAmount(s string) (Amount, error) {',
-        '-\tv, err := strconv.ParseFloat(s, 64)',
-        '+\tv, err := decimal.Parse(s)',
-        '+\tif v.IsZero() {',
-        '+\t\tv = decimal.Zero',
-        '+\t}',
-      ],
-    },
+    age: '3h ago',
+    running: true,
+    pr: '#921',
   },
   {
     id: 'ingress',
     title: 'Upgrade ingress-nginx to 1.12 on staging',
-    box: 'quiet-lake',
     harness: 'codex',
-    column: 'running',
-    status: 'Running helm diff',
-    task: 'Upgrade ingress-nginx to 1.12 on staging and check every ingress still routes.',
-    reply:
-      'Two ingresses use an annotation 1.12 removes. Updating them before I apply the upgrade.',
-    term: [
-      '$ helm diff upgrade ingress-nginx ingress-nginx/ingress-nginx --version 4.12.0',
-      'ingress-nginx-controller, Deployment (apps) has changed:',
-      '-  image: registry.k8s.io/ingress-nginx/controller:v1.11.3',
-      '+  image: registry.k8s.io/ingress-nginx/controller:v1.12.0',
-    ],
-  },
-  {
-    id: 'stripe',
-    title: 'Bump stripe-go to v79',
-    box: 'bold-pine',
-    harness: 'opencode',
-    column: 'needs',
-    status: 'Wants to reach api.stripe.com',
-    task: 'Bump stripe-go to v79 and fix anything that breaks.',
-    reply:
-      'The billing tests call api.stripe.com, which isn’t on this Devbox’s allow list. Can I reach it?',
-    term: [
-      '$ go get github.com/stripe/stripe-go/v79',
-      '$ go test ./billing/...',
-      'blocked: egress to api.stripe.com needs approval',
-    ],
+    age: '1h ago',
+    running: true,
   },
   {
     id: 'flow',
     title: 'Fix Flow 500s on demo-prod',
-    box: 'calm-reef',
     harness: 'claude',
-    column: 'review',
-    status: 'PR #232 ready',
-    task: 'Fix the Flow 500s on demo-prod.',
-    reply:
-      'The /ping handler raised on 1 in 3 calls. I removed the exception and opened PR #232.',
-    term: ['$ curl -s localhost:8080/ping', '{"status": "ok"}'],
+    age: '5h ago',
+    pr: '#232',
+  },
+  {
+    id: 'stripe',
+    title: 'Bump stripe-go to v79',
+    harness: 'codex',
+    age: '6h ago',
+    pr: '#918',
   },
   {
     id: 'compose',
     title: 'Add a Compose stack for payments e2e',
-    box: 'swift-fern',
-    harness: 'codex',
-    column: 'review',
-    status: 'PR #918 merged',
-    task: 'Add a Compose stack so the payments e2e tests run locally.',
-    reply:
-      'Added docker-compose.e2e.yml with postgres, redis and payments-api. The e2e suite passes.',
-    term: [
-      '$ docker compose -f docker-compose.e2e.yml up -d',
-      '✔ Container postgres      Started',
-      '✔ Container redis         Started',
-      '✔ Container payments-api  Started',
-    ],
+    harness: 'claude',
+    age: '1d ago',
+    pr: '2 PRs',
   },
-]
-
-const steer = {
-  ask: 'Also fuzz parseCurrency while you’re at it',
-  reply: 'On it. I added FuzzParseCurrency and I’m running both targets.',
-  term: [
-    '$ go test -fuzz=FuzzParseCurrency ./ledger',
-    'fuzz: elapsed: 0m04s, execs: 146k (36k/sec)',
-  ],
-}
-
-const stripeApproved = [
-  'egress approved: api.stripe.com',
-  '$ go test ./billing/...',
-  'ok   billing  2.41s',
-]
-
-const columns: { id: Column; label: string }[] = [
-  { id: 'running', label: 'Running' },
-  { id: 'needs', label: 'Needs you' },
-  { id: 'review', label: 'Ready for review' },
+  {
+    id: 'nodes',
+    title: 'Right-size prod node groups',
+    harness: 'claude',
+    age: '2d ago',
+  },
 ]
 
 const harnessNames: Record<Harness, string> = {
   claude: 'Claude Code',
   codex: 'Codex',
-  opencode: 'OpenCode',
 }
 
 function HarnessMark({
@@ -192,69 +123,187 @@ function HarnessMark({
   harness: Harness
   size?: number
 }) {
-  if (harness === 'claude') return <ClaudeMark size={size} />
-  if (harness === 'codex') return <OpenAIMark size={size} />
-  return (
-    <span
-      aria-hidden="true"
-      style={{ width: size, height: size }}
-      className={cn(
-        'font-console-mono inline-flex shrink-0 items-center justify-center border text-[8px] leading-none',
-        radius.chip,
-        ui.line
-      )}
-    >
-      &gt;
-    </span>
+  return harness === 'claude' ? (
+    <ClaudeMark size={size} />
+  ) : (
+    <OpenAIMark size={size} />
   )
 }
 
+/** Inline code, as the console's chat markdown renders it. */
+function Code({ children }: React.PropsWithChildren) {
+  return (
+    <code
+      className={cn(
+        'font-console-mono px-1 py-px text-[11.5px]',
+        radius.chip,
+        ui.fillTwo
+      )}
+    >
+      {children}
+    </code>
+  )
+}
+
+/* ── Transcripts ─────────────────────────────────────────────────────── */
+
+type Turn =
+  | { from: 'you'; text: string }
+  | { from: 'agent'; body: React.ReactNode }
+  | { from: 'permission' }
+
+const fuzzReport = (
+  <>
+    <p className="m-0">
+      Found and fixed a crasher in <Code>parseAmount</Code>. The fix is on PR
+      #921; CI hasn’t run on it yet.
+    </p>
+    <p className="m-0">
+      <strong className="text-(--s-text)">What failed:</strong>{' '}
+      <Code>FuzzParseAmount</Code> panicked on the input{' '}
+      <Code>&quot;-0.00&quot;</Code> after 409M execs.
+    </p>
+    <p className="m-0">
+      <strong className="text-(--s-text)">Cause:</strong>{' '}
+      <Code>strconv.ParseFloat</Code> returns negative zero, and{' '}
+      <Code>Amount.Cents()</Code> divides by its sign (
+      <Code>amount.go:41-48</Code>).
+    </p>
+    <div className="flex flex-col gap-1">
+      <strong className="text-(--s-text)">How I confirmed it:</strong>
+      <ul className="m-0 flex list-disc flex-col gap-1 pl-5">
+        <li>The crasher fails on main and passes on this branch.</li>
+        <li>418M more execs since the fix, with no new crashers.</li>
+      </ul>
+    </div>
+  </>
+)
+
+const transcripts: Record<string, Turn[]> = {
+  fuzz: [
+    {
+      from: 'you',
+      text: 'Fuzz the ledger parser for 4 hours. Fix anything you find and open a PR.',
+    },
+    { from: 'agent', body: fuzzReport },
+  ],
+  ingress: [
+    {
+      from: 'you',
+      text: 'Upgrade ingress-nginx to 1.12 on staging and check every ingress still routes.',
+    },
+    {
+      from: 'agent',
+      body: (
+        <p className="m-0">
+          Two ingresses use a <Code>configuration-snippet</Code> annotation,
+          which 1.12 disables by default. I’m moving them to a ConfigMap before
+          I run <Code>helm diff</Code>.
+        </p>
+      ),
+    },
+  ],
+  flow: [
+    { from: 'you', text: 'Fix the Flow 500s on demo-prod.' },
+    {
+      from: 'agent',
+      body: (
+        <p className="m-0">
+          The <Code>/ping</Code> handler raised on 1 in 3 calls. I removed the
+          exception and opened PR #232 in pluralsh/plrl-cd-test.
+        </p>
+      ),
+    },
+  ],
+  stripe: [
+    {
+      from: 'you',
+      text: 'Bump stripe-go to v79 and fix anything that breaks.',
+    },
+    {
+      from: 'agent',
+      body: (
+        <p className="m-0">
+          v79 changed how payment intents confirm, so I updated 6 call sites.
+          The billing tests pass and PR #918 is open.
+        </p>
+      ),
+    },
+  ],
+  compose: [
+    {
+      from: 'you',
+      text: 'Add a Compose stack so the payments e2e tests run locally.',
+    },
+    {
+      from: 'agent',
+      body: (
+        <p className="m-0">
+          Added <Code>docker-compose.e2e.yml</Code> with postgres, redis and
+          payments-api, plus a CI job that runs it. Both PRs are merged.
+        </p>
+      ),
+    },
+  ],
+  nodes: [
+    {
+      from: 'you',
+      text: 'Right-size the prod node groups from last month’s usage.',
+    },
+    {
+      from: 'agent',
+      body: (
+        <p className="m-0">
+          CPU requests average 31% of allocatable. I’d move{' '}
+          <Code>general-m5</Code> to <Code>m6i.xlarge</Code> and cut the max
+          from 40 to 28 nodes. Want a PR?
+        </p>
+      ),
+    },
+  ],
+}
+
+const steerAsk = 'Also fuzz parseCurrency while you’re at it'
+
 /* ── State ────────────────────────────────────────────────────────────── */
 
-type Msg = { from: 'you' | 'agent'; text: string }
+type Tab = 'terminal' | 'changes' | 'browser'
+type Answer = 'once' | 'always' | 'reject' | null
 
 type DemoState = {
-  view: 'board' | 'list'
-  open: string | null
-  approved: boolean
-  steered: boolean
-  extra: Record<string, Msg[]>
+  session: string
   draft: string
+  steered: boolean
   typing: boolean
-  takeover: boolean
-  yourCommands: string[]
-  tab: 'terminal' | 'changes'
+  answer: Answer
+  extra: Record<string, Turn[]>
+  autonomy: 0 | 1 | 2
+  tab: Tab
+  main: 'chat' | Tab
+  shell: string[]
+  showDone: boolean
 }
 
 const initial: DemoState = {
-  view: 'board',
-  open: null,
-  approved: false,
-  steered: false,
-  extra: {},
+  session: 'fuzz',
   draft: '',
+  steered: false,
   typing: false,
-  takeover: false,
-  yourCommands: [],
+  answer: null,
+  extra: {},
+  autonomy: 1,
   tab: 'terminal',
+  main: 'chat',
+  shell: [],
+  showDone: true,
 }
 
-/** Where each session sits now, after approvals. */
-function placed(session: Session, s: DemoState) {
-  if (session.id === 'stripe' && s.approved)
-    return {
-      column: 'running' as Column,
-      status: 'Approved, running tests',
-    }
-  if (session.id === 'fuzz' && s.steered)
-    return { column: 'running' as Column, status: 'Fuzzing 2 targets' }
-  return { column: session.column, status: session.status }
-}
+const autonomyLevels = [
+  { label: 'Manual', body: 'Ask before every action that needs permission' },
+  { label: 'Auto', body: 'A reviewer approves safe actions and asks you' },
+  { label: 'Full', body: 'Approve everything without asking' },
+]
 
-/*
- * Autoplay script, one entry per step: how long to hold it, what the
- * cursor points at (a data-demo target) and what changes when it lands.
- */
 type Step = {
   ms: number
   target?: string
@@ -263,40 +312,39 @@ type Step = {
 }
 
 const script: Step[] = [
-  { ms: 1600, target: 'card-fuzz' },
-  { ms: 700, target: 'card-fuzz', press: true },
-  { ms: 2400, target: 'card-fuzz', apply: (s) => ({ ...s, open: 'fuzz' }) },
-  { ms: 1300, target: 'suggest' },
+  { ms: 2400, target: 'composer' },
+  { ms: 1300, target: 'composer', apply: (s) => ({ ...s, draft: steerAsk }) },
+  { ms: 600, target: 'send' },
   {
-    ms: 900,
-    target: 'send',
-    apply: (s) => ({ ...s, draft: steer.ask }),
-  },
-  {
-    ms: 1300,
+    ms: 1500,
     target: 'send',
     press: true,
     apply: (s) => ({ ...s, draft: '', typing: true }),
   },
   {
-    ms: 2600,
-    target: 'send',
+    ms: 1600,
+    target: 'allow-once',
     apply: (s) => ({ ...s, typing: false, steered: true }),
   },
-  { ms: 900, target: 'back' },
-  { ms: 1400, target: 'approve-stripe', apply: (s) => ({ ...s, open: null }) },
-  { ms: 700, target: 'approve-stripe', press: true },
+  { ms: 700, target: 'allow-once', press: true },
+  {
+    ms: 2600,
+    target: 'allow-once',
+    apply: (s) => ({ ...s, answer: 'once' }),
+  },
+  { ms: 900, target: 'tab-changes' },
   {
     ms: 3200,
-    target: 'approve-stripe',
-    apply: (s) => ({ ...s, approved: true }),
+    target: 'tab-changes',
+    press: true,
+    apply: (s) => ({ ...s, tab: 'changes' }),
   },
 ]
 
 /* ── The window ──────────────────────────────────────────────────────── */
 
 export function DevboxDesktop({
-  theme = 'light',
+  theme = 'dark',
   className,
 }: {
   theme?: ShotTheme
@@ -310,7 +358,7 @@ export function DevboxDesktop({
   const [s, setS] = useState<DemoState>(initial)
   const [pinned, setPinned] = useState(false)
   const [step, setStep] = useState(0)
-  const [width, setWidth] = useState(900)
+  const [width, setWidth] = useState(1200)
   const [cursor, setCursor] = useState<{ left: string; top: string } | null>(
     null
   )
@@ -328,10 +376,12 @@ export function DevboxDesktop({
     return () => ro.disconnect()
   }, [])
 
+  const full = width >= 960 // rail, sessions, chat and the side panel
+  const mid = width >= 720 // rail, sessions and chat
+
   // Autoplay: step through the script while on screen, then start over.
   useEffect(() => {
     if (!auto || !inView) return
-    const current = script[step]
     const timer = setTimeout(() => {
       const next = step + 1
       if (next >= script.length) {
@@ -342,7 +392,7 @@ export function DevboxDesktop({
       const apply = script[next].apply
       if (apply) setS(apply)
       setStep(next)
-    }, current.ms)
+    }, script[step].ms)
     return () => clearTimeout(timer)
   }, [auto, inView, step])
 
@@ -352,14 +402,17 @@ export function DevboxDesktop({
     const win = winRef.current
     const target = script[step].target
     const el = target && win?.querySelector(`[data-demo="${target}"]`)
-    if (!win || !el) return
+    if (!win || !el) {
+      setCursor(null)
+      return
+    }
     const w = win.getBoundingClientRect()
     const r = el.getBoundingClientRect()
     setCursor({
-      left: `${r.left - w.left + Math.min(r.width * 0.5, 60)}px`,
+      left: `${r.left - w.left + Math.min(r.width * 0.5, 48)}px`,
       top: `${r.top - w.top + r.height * 0.55}px`,
     })
-  }, [auto, step, s.open, width])
+  }, [auto, step, s, width])
 
   /** Any real input takes over from autoplay. */
   const act = (change: (s: DemoState) => DemoState) => {
@@ -367,20 +420,15 @@ export function DevboxDesktop({
     setS(change)
   }
 
-  const wide = width >= 680
-  const canBoard = width - (wide ? 172 : 0) >= 500
-  const board = s.view === 'board' && canBoard
-  const open = sessions.find((x) => x.id === s.open) ?? null
-
   const send = (text: string) => {
     const t = text.trim()
-    if (!t || !open) return
-    const id = open.id
-    if (id === 'fuzz' && t === steer.ask && !s.steered) {
+    if (!t) return
+    const id = s.session
+    if (id === 'fuzz' && !s.steered && t === steerAsk) {
       act((p) => ({ ...p, draft: '', typing: true }))
       setTimeout(
         () => setS((p) => ({ ...p, typing: false, steered: true })),
-        1100
+        1000
       )
       return
     }
@@ -404,14 +452,27 @@ export function DevboxDesktop({
               ...(p.extra[id] ?? []),
               {
                 from: 'agent',
-                text: 'Got it. I’ve added that to the plan and I’ll keep going.',
+                body: (
+                  <p className="m-0">
+                    Got it. I’ve added that to the plan and I’ll keep going.
+                  </p>
+                ),
               },
             ],
           },
         })),
-      1100
+      1000
     )
   }
+
+  const panel = (
+    <SidePanel
+      s={s}
+      onTab={(tab) => act((p) => ({ ...p, tab, main: full ? p.main : tab }))}
+      onCommand={(cmd) => act((p) => ({ ...p, shell: [...p.shell, cmd] }))}
+      onClose={full ? undefined : () => act((p) => ({ ...p, main: 'chat' }))}
+    />
+  )
 
   return (
     <div
@@ -419,7 +480,7 @@ export function DevboxDesktop({
       data-theme={theme}
       style={shotThemes[theme] as React.CSSProperties}
       className={cn(
-        'font-console relative overflow-hidden rounded-[16px] border border-(--s-stage-line) bg-(--s-stage) p-[clamp(12px,3vw,36px)] text-(--s-text)',
+        'font-console relative overflow-hidden rounded-[16px] border border-(--s-stage-line) bg-(--s-stage) p-[clamp(10px,3vw,40px)] text-(--s-text)',
         className
       )}
     >
@@ -429,53 +490,53 @@ export function DevboxDesktop({
         role="group"
         aria-label="Interactive Devboxes demo"
         className={cn(
-          'relative flex flex-col overflow-hidden border text-[13px] shadow-(--s-glow)',
+          'relative flex h-[620px] overflow-hidden border text-[13px] shadow-(--s-glow)',
           radius.card,
-          ui.card,
-          wide ? 'h-[580px]' : 'min-h-[540px]'
+          ui.card
         )}
       >
-        <TitleBar />
-        <div className="flex min-h-0 flex-1">
-          {wide && (
-            <Sidebar
-              s={s}
-              onOpen={(id) => act((p) => ({ ...p, open: id }))}
-            />
-          )}
-          <div className="flex min-w-0 flex-1 flex-col">
-            {open ? (
-              <Detail
-                session={open}
+        {mid && <Rail />}
+        <div className="flex min-w-0 flex-1 flex-col">
+          <TopBar compact={!mid} />
+          <div className="flex min-h-0 flex-1">
+            {mid && (
+              <SessionList
                 s={s}
-                wide={wide}
-                onBack={() => act((p) => ({ ...p, open: null }))}
-                onDraft={(draft) => act((p) => ({ ...p, draft }))}
-                onSend={send}
-                onApprove={() => act((p) => ({ ...p, approved: true }))}
-                onTab={(tab) => act((p) => ({ ...p, tab }))}
-                onTakeover={() =>
-                  act((p) => ({ ...p, takeover: !p.takeover, tab: 'terminal' }))
+                onOpen={(session) =>
+                  act((p) => ({ ...p, session, main: 'chat', draft: '' }))
                 }
-                onCommand={(cmd) =>
-                  act((p) => ({
-                    ...p,
-                    yourCommands: [...p.yourCommands, cmd],
-                  }))
+                onToggleDone={() =>
+                  act((p) => ({ ...p, showDone: !p.showDone }))
                 }
-              />
-            ) : (
-              <Sessions
-                s={s}
-                board={board}
-                canBoard={canBoard}
-                onView={(view) => act((p) => ({ ...p, view }))}
-                onOpen={(id) => act((p) => ({ ...p, open: id }))}
-                onApprove={() => act((p) => ({ ...p, approved: true }))}
               />
             )}
+            <div className="flex min-w-0 flex-1 flex-col">
+              {!full && s.main !== 'chat' ? (
+                panel
+              ) : (
+                <Chat
+                  s={s}
+                  full={full}
+                  onDraft={(draft) => act((p) => ({ ...p, draft }))}
+                  onSend={send}
+                  onAnswer={(answer) => act((p) => ({ ...p, answer }))}
+                  onAutonomy={() =>
+                    act((p) => ({
+                      ...p,
+                      autonomy: ((p.autonomy + 1) % 3) as 0 | 1 | 2,
+                    }))
+                  }
+                  onPanel={(tab) => act((p) => ({ ...p, tab, main: tab }))}
+                />
+              )}
+            </div>
           </div>
         </div>
+        {full && (
+          <div className={cn('flex w-[34%] shrink-0 border-l', ui.line)}>
+            {panel}
+          </div>
+        )}
         {auto && cursor && (
           <Cursor
             at={cursor}
@@ -487,590 +548,420 @@ export function DevboxDesktop({
   )
 }
 
-function TitleBar() {
+/* ── Chrome: rail and breadcrumb ─────────────────────────────────────── */
+
+const railIcons = [
+  WorkbenchIcon,
+  FlowIcon,
+  StackIcon,
+  CatalogIcon,
+  AiSparkleOutlineIcon,
+  WarningShieldIcon,
+]
+
+function Rail() {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        'flex w-12 shrink-0 flex-col items-center gap-1 border-r py-3',
+        ui.line,
+        ui.fill
+      )}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/images/brand/plural-app-logo.svg"
+        alt=""
+        width={18}
+        height={18}
+        className="mb-3"
+      />
+      {railIcons.map((Icon, i) => (
+        <span
+          key={i}
+          className={cn(
+            'flex size-8 items-center justify-center',
+            radius.inner,
+            i === 0 ? cn(ui.fillTwo, 'text-(--s-text)') : ui.xlight
+          )}
+        >
+          <Icon size={15} />
+        </span>
+      ))}
+      <span
+        className={cn(
+          'mt-auto flex size-7 items-center justify-center border text-[10px] font-semibold',
+          radius.inner,
+          ui.line,
+          ui.light
+        )}
+      >
+        MK
+      </span>
+    </div>
+  )
+}
+
+function TopBar({ compact }: { compact: boolean }) {
+  const crumbs = compact
+    ? ['devboxes', 'fancy-river']
+    : [
+        'all projects',
+        'workbenches',
+        'demo-workbench',
+        'devboxes',
+        'fancy-river',
+      ]
   return (
     <div
       className={cn(
-        'flex h-10 shrink-0 items-center gap-3 border-b px-3.5',
-        ui.line,
-        ui.fill
+        'flex h-10 shrink-0 items-center gap-2 border-b px-4 text-[12px]',
+        ui.line
       )}
     >
-      <span
-        aria-hidden="true"
-        className="flex gap-1.5"
-      >
-        {[0, 1, 2].map((i) => (
+      {crumbs.map((c, i) => (
+        <span
+          key={c}
+          className="flex min-w-0 items-center gap-2"
+        >
+          {i > 0 && <span className={ui.xlight}>/</span>}
           <span
-            key={i}
-            className="size-2.5 rounded-full bg-(--s-line-strong)"
-          />
-        ))}
-      </span>
-      <span className="font-semibold">Devboxes</span>
-      <span className="ml-auto flex items-center gap-2">
-        <span className={cn('hidden text-[12px] sm:inline', ui.xlight)}>
-          Workbench
-        </span>
-        <Chip>demo-workbench</Chip>
-      </span>
-    </div>
-  )
-}
-
-/* ── Sidebar ─────────────────────────────────────────────────────────── */
-
-const dotTone: Record<Column, string> = {
-  running: 'bg-(--s-info-line)',
-  needs: 'bg-(--s-warning-line)',
-  review: 'bg-(--s-success-line)',
-}
-
-function Sidebar({
-  s,
-  onOpen,
-}: {
-  s: DemoState
-  onOpen: (id: string) => void
-}) {
-  return (
-    <nav
-      aria-label="Demo navigation"
-      className={cn(
-        'flex w-[172px] shrink-0 flex-col gap-4 border-r p-3',
-        ui.line,
-        ui.fill
-      )}
-    >
-      <span
-        className={cn(
-          'flex items-center gap-2 px-2.5 py-1.5 text-[12px] font-semibold',
-          radius.inner,
-          actionButton
-        )}
-      >
-        <AddIcon size={12} /> New Devbox
-      </span>
-      <ul className="m-0 flex list-none flex-col gap-0.5 p-0 text-[12px]">
-        {[
-          { label: 'Sessions', icon: <CliIcon size={13} />, on: true },
-          { label: 'Workbenches', icon: <WorkbenchIcon size={13} /> },
-          { label: 'Repositories', icon: <FolderIcon size={13} /> },
-        ].map((item) => (
-          <li
-            key={item.label}
             className={cn(
-              'flex items-center gap-2 px-2.5 py-1.5',
-              radius.inner,
-              item.on ? cn(ui.fillTwo, 'font-semibold') : ui.light
+              'truncate',
+              i === crumbs.length - 1 ? 'text-(--s-text)' : ui.xlight
             )}
           >
-            {item.icon}
-            {item.label}
-          </li>
-        ))}
-      </ul>
-      <div className="flex min-h-0 flex-col gap-1">
-        <span className={cn('px-2.5 text-[11px] font-semibold', ui.xlight)}>
-          Recent
-        </span>
-        {sessions.map((session) => {
-          const { column } = placed(session, s)
-          return (
-            <button
-              key={session.id}
-              type="button"
-              onClick={() => onOpen(session.id)}
-              className={cn(
-                'flex items-center gap-2 px-2.5 py-1.5 text-left text-[12px] transition-colors hover:bg-(--s-fill2)',
-                radius.inner,
-                s.open === session.id && cn(ui.fillTwo, 'font-semibold')
-              )}
-            >
-              <span
-                aria-hidden="true"
-                className={cn(
-                  'size-1.5 shrink-0 rounded-full transition-colors',
-                  dotTone[column]
-                )}
-              />
-              <span className="truncate">{session.title}</span>
-            </button>
-          )
-        })}
-      </div>
-    </nav>
-  )
-}
-
-/* ── Sessions: board and list ────────────────────────────────────────── */
-
-function StatusIcon({ column }: { column: Column }) {
-  if (column === 'running') return <Spinner />
-  if (column === 'needs')
-    return (
-      <span
-        aria-hidden="true"
-        className="size-2 rounded-full bg-(--s-warning-line)"
-      />
-    )
-  return (
-    <PrOpenIcon
-      size={12}
-      className="text-(--s-success)"
-    />
-  )
-}
-
-function Sessions({
-  s,
-  board,
-  canBoard,
-  onView,
-  onOpen,
-  onApprove,
-}: {
-  s: DemoState
-  board: boolean
-  canBoard: boolean
-  onView: (view: DemoState['view']) => void
-  onOpen: (id: string) => void
-  onApprove: () => void
-}) {
-  return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <div
-        className={cn(
-          'flex flex-wrap items-center gap-2.5 border-b px-4 py-3',
-          ui.line
-        )}
-      >
-        <span className="font-semibold">Sessions</span>
-        {canBoard && (
-          <span
-            role="group"
-            aria-label="View"
-            className={cn(
-              'flex border p-0.5 text-[12px]',
-              radius.inner,
-              ui.line,
-              ui.fill
-            )}
-          >
-            {(['board', 'list'] as const).map((view) => (
-              <button
-                key={view}
-                type="button"
-                aria-pressed={s.view === view}
-                onClick={() => onView(view)}
-                className={cn(
-                  'px-2.5 py-0.5 capitalize transition-colors',
-                  radius.chip,
-                  s.view === view
-                    ? cn(ui.card, 'font-semibold shadow-sm')
-                    : ui.xlight
-                )}
-              >
-                {view}
-              </button>
-            ))}
+            {c}
           </span>
-        )}
-        <span className="ml-auto hidden gap-1.5 sm:flex">
-          {['Harness', 'Cluster'].map((f) => (
-            <span
-              key={f}
-              className={cn(
-                'border px-2 py-0.5 text-[12px]',
-                radius.inner,
-                ui.line,
-                ui.light
-              )}
-            >
-              {f}
-            </span>
-          ))}
         </span>
-      </div>
-      <div className="min-h-0 flex-1 overflow-y-auto p-3">
-        {board ? (
-          <div className="grid grid-cols-3 gap-3">
-            {columns.map((col) => {
-              const items = sessions.filter(
-                (x) => placed(x, s).column === col.id
-              )
-              return (
-                <div
-                  key={col.id}
-                  className="flex min-w-0 flex-col gap-2"
-                >
-                  <span className="flex items-center gap-2 px-1 text-[12px] font-semibold">
-                    <StatusIcon column={col.id} />
-                    {col.label}
-                    <span className={ui.xlight}>{items.length}</span>
-                  </span>
-                  <AnimatePresence initial={false}>
-                    {items.map((session) => (
-                      <motion.div
-                        key={session.id}
-                        layout
-                        layoutId={`card-${session.id}`}
-                        initial={{ opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.35, ease: 'easeOut' }}
-                      >
-                        <SessionCard
-                          session={session}
-                          s={s}
-                          onOpen={onOpen}
-                          onApprove={onApprove}
-                        />
-                      </motion.div>
-                    ))}
-                  </AnimatePresence>
-                </div>
-              )
-            })}
-          </div>
-        ) : (
-          <ul className="m-0 flex list-none flex-col p-0">
-            {sessions.map((session) => (
-              <SessionRow
-                key={session.id}
-                session={session}
-                s={s}
-                onOpen={onOpen}
-                onApprove={onApprove}
-              />
-            ))}
-          </ul>
-        )}
-      </div>
+      ))}
     </div>
   )
 }
 
-function ApproveButton({
-  approved,
-  onApprove,
+/* ── Sessions ────────────────────────────────────────────────────────── */
+
+function SessionList({
+  s,
+  onOpen,
+  onToggleDone,
 }: {
-  approved: boolean
-  onApprove: () => void
+  s: DemoState
+  onOpen: (id: string) => void
+  onToggleDone: () => void
+}) {
+  const running = sessions.filter((x) => x.running)
+  const done = sessions.filter((x) => !x.running)
+  return (
+    <div
+      className={cn(
+        'flex w-[232px] shrink-0 flex-col gap-1.5 overflow-y-auto border-r p-3',
+        ui.line
+      )}
+    >
+      <span
+        className={cn(
+          'mb-1.5 flex items-center gap-2.5 border px-3 py-2',
+          radius.inner,
+          ui.line,
+          ui.fill
+        )}
+      >
+        <span className="size-2 rounded-full bg-(--s-success-line) shadow-[0_0_0_3px_var(--s-success-bg)]" />
+        <span className="font-console-mono flex-1 text-[12px]">
+          fancy-river
+        </span>
+        <DropdownArrowIcon
+          size={12}
+          className={ui.xlight}
+        />
+      </span>
+      <span
+        className={cn(
+          'mb-1 flex items-center justify-between px-1 text-[12px]',
+          ui.xlight
+        )}
+      >
+        Sessions
+        <span className="flex items-center gap-1 font-semibold text-(--s-text)">
+          <AddIcon size={11} /> New session
+        </span>
+      </span>
+      <Group
+        label="Running"
+        count={running.length}
+        icon={<Spinner />}
+        open
+      />
+      {running.map((x) => (
+        <SessionRow
+          key={x.id}
+          session={x}
+          active={s.session === x.id}
+          onOpen={onOpen}
+        />
+      ))}
+      <Group
+        label="Completed"
+        count={done.length}
+        icon={<Check />}
+        open={s.showDone}
+        onToggle={onToggleDone}
+      />
+      <AnimatePresence initial={false}>
+        {s.showDone &&
+          done.map((x) => (
+            <motion.div
+              key={x.id}
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.2 }}
+            >
+              <SessionRow
+                session={x}
+                active={s.session === x.id}
+                onOpen={onOpen}
+              />
+            </motion.div>
+          ))}
+      </AnimatePresence>
+    </div>
+  )
+}
+
+function Group({
+  label,
+  count,
+  icon,
+  open,
+  onToggle,
+}: {
+  label: string
+  count: number
+  icon: React.ReactNode
+  open: boolean
+  onToggle?: () => void
 }) {
   return (
     <button
       type="button"
-      data-demo="approve-stripe"
-      disabled={approved}
-      onClick={onApprove}
+      aria-expanded={open}
+      disabled={!onToggle}
+      onClick={onToggle}
       className={cn(
-        'relative z-10 flex shrink-0 items-center gap-1 px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap transition-colors',
+        'mt-1 flex items-center gap-2 px-2.5 py-1.5 text-left font-semibold',
         radius.inner,
-        approved ? doneButton : actionButton
+        ui.fill
       )}
     >
-      {approved ? (
-        <>
-          <Check className="size-3" /> Approved
-        </>
-      ) : (
-        'Approve'
-      )}
+      <DropdownArrowIcon
+        size={10}
+        className={cn('transition-transform', ui.xlight, !open && '-rotate-90')}
+      />
+      <span className="flex">{icon}</span>
+      {label}
+      <span className={cn('font-normal', ui.xlight)}>{count}</span>
     </button>
-  )
-}
-
-function SessionCard({
-  session,
-  s,
-  onOpen,
-  onApprove,
-}: {
-  session: Session
-  s: DemoState
-  onOpen: (id: string) => void
-  onApprove: () => void
-}) {
-  const { column, status } = placed(session, s)
-  return (
-    <div
-      data-demo={`card-${session.id}`}
-      className={cn(
-        'relative flex flex-col gap-2 border p-3 transition-colors hover:border-(--s-line-strong)',
-        radius.card,
-        ui.card
-      )}
-    >
-      <span className={cn('flex items-center gap-1.5 text-[11px]', ui.xlight)}>
-        <HarnessMark harness={session.harness} />
-        <span className="font-console-mono truncate">{session.box}</span>
-      </span>
-      <button
-        type="button"
-        onClick={() => onOpen(session.id)}
-        className="text-left leading-snug font-semibold after:absolute after:inset-0"
-      >
-        {session.title}
-      </button>
-      <span className="flex items-center gap-2 text-[12px]">
-        <span className="flex shrink-0">
-          <StatusIcon column={column} />
-        </span>
-        <span className={cn('min-w-0 truncate', ui.xlight)}>{status}</span>
-      </span>
-      {session.id === 'stripe' && (
-        <span className="flex">
-          <ApproveButton
-            approved={s.approved}
-            onApprove={onApprove}
-          />
-        </span>
-      )}
-    </div>
   )
 }
 
 function SessionRow({
   session,
-  s,
+  active,
   onOpen,
-  onApprove,
 }: {
   session: Session
-  s: DemoState
+  active: boolean
   onOpen: (id: string) => void
-  onApprove: () => void
 }) {
-  const { column, status } = placed(session, s)
   return (
-    <li
-      data-demo={`card-${session.id}`}
+    <button
+      type="button"
+      onClick={() => onOpen(session.id)}
       className={cn(
-        'relative flex items-center gap-3 border-b px-2 py-2.5 last:border-b-0',
-        ui.line
+        'flex w-full items-center gap-2 px-2.5 py-2 text-left transition-colors hover:bg-(--s-fill)',
+        radius.inner,
+        active && ui.fillTwo
       )}
     >
-      <span className="flex w-3 shrink-0 justify-center">
-        <StatusIcon column={column} />
-      </span>
-      <span className="flex min-w-0 flex-1 flex-col">
-        <button
-          type="button"
-          onClick={() => onOpen(session.id)}
-          className="truncate text-left font-semibold after:absolute after:inset-0"
-        >
-          {session.title}
-        </button>
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span className="truncate text-[12.5px]">{session.title}</span>
         <span
-          className={cn('flex items-center gap-1.5 text-[12px]', ui.xlight)}
+          className={cn('flex items-center gap-1.5 text-[11px]', ui.xlight)}
         >
-          <HarnessMark harness={session.harness} />
-          <span className="truncate">{status}</span>
+          <HarnessMark
+            harness={session.harness}
+            size={10}
+          />
+          <span className="truncate">
+            {harnessNames[session.harness]} · {session.age}
+          </span>
         </span>
       </span>
-      {session.id === 'stripe' && (
-        <ApproveButton
-          approved={s.approved}
-          onApprove={onApprove}
-        />
+      {session.pr && (
+        <span
+          className={cn(
+            'flex shrink-0 items-center gap-1 border px-1.5 py-px text-[11px]',
+            radius.chip,
+            ui.line,
+            ui.light
+          )}
+        >
+          <PrOpenIcon size={10} />
+          {session.pr}
+        </span>
       )}
-    </li>
+    </button>
   )
 }
 
-/* ── Session detail: chat, terminal, changes ─────────────────────────── */
+/* ── Chat ────────────────────────────────────────────────────────────── */
 
-function Detail({
-  session,
+function Chat({
   s,
-  wide,
-  onBack,
+  full,
   onDraft,
   onSend,
-  onApprove,
-  onTab,
-  onTakeover,
-  onCommand,
+  onAnswer,
+  onAutonomy,
+  onPanel,
 }: {
-  session: Session
   s: DemoState
-  wide: boolean
-  onBack: () => void
+  full: boolean
   onDraft: (draft: string) => void
   onSend: (text: string) => void
-  onApprove: () => void
-  onTab: (tab: DemoState['tab']) => void
-  onTakeover: () => void
-  onCommand: (cmd: string) => void
+  onAnswer: (answer: Answer) => void
+  onAutonomy: () => void
+  onPanel: (tab: Tab) => void
 }) {
+  const session = sessions.find((x) => x.id === s.session) ?? sessions[0]
   const isFuzz = session.id === 'fuzz'
-  const messages: Msg[] = [
-    { from: 'you', text: session.task },
-    { from: 'agent', text: session.reply },
+  const turns: Turn[] = [
+    ...transcripts[session.id],
     ...(isFuzz && s.steered
-      ? [
-          { from: 'you' as const, text: steer.ask },
-          { from: 'agent' as const, text: steer.reply },
-        ]
+      ? ([
+          { from: 'you', text: steerAsk },
+          {
+            from: 'agent',
+            body: (
+              <p className="m-0">
+                On it. I added <Code>FuzzParseCurrency</Code> next to the
+                existing target and started both. I need to push the new seed
+                corpus to the PR branch.
+              </p>
+            ),
+          },
+          { from: 'permission' },
+        ] as Turn[])
+      : []),
+    ...(isFuzz && s.answer && s.answer !== 'reject'
+      ? ([
+          {
+            from: 'agent',
+            body: (
+              <p className="m-0">
+                Pushed to <Code>fuzz/parse-amount</Code> and updated PR #921.
+                Both targets are running, and I’ll report back at the 4 hour
+                mark.
+              </p>
+            ),
+          },
+        ] as Turn[])
       : []),
     ...(s.extra[session.id] ?? []),
   ]
-  const term = [
-    ...session.term,
-    ...(isFuzz && s.steered ? steer.term : []),
-    ...(session.id === 'stripe' && s.approved ? stripeApproved : []),
-  ]
+
+  const listRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = listRef.current
+    if (el) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
+  }, [turns.length, s.typing, s.session])
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div
         className={cn(
-          'flex flex-wrap items-center gap-2.5 border-b px-4 py-2.5',
+          'flex h-11 shrink-0 items-center gap-2.5 border-b px-4',
           ui.line
         )}
       >
-        <button
-          type="button"
-          data-demo="back"
-          onClick={onBack}
-          className={cn(
-            'flex shrink-0 items-center gap-1.5 px-1.5 py-1 text-[12px] transition-colors hover:bg-(--s-fill2)',
-            radius.inner,
-            ui.light
-          )}
-        >
-          <ArrowLeftIcon size={12} />
-          {wide ? 'Sessions' : <span className="sr-only">Sessions</span>}
-        </button>
+        <span className="min-w-0 truncate font-semibold">{session.title}</span>
+        <InfoIcon
+          size={12}
+          className={cn('hidden shrink-0 sm:block', ui.xlight)}
+        />
         <span
-          className={cn(
-            'min-w-0 flex-1 font-semibold',
-            wide ? 'truncate' : 'leading-snug'
-          )}
+          className={cn('hidden shrink-0 text-[12px] sm:inline', ui.xlight)}
         >
-          {session.title}
+          Up 3h 12m
         </span>
-        {wide && (
-          <Chip>
-            <HarnessMark harness={session.harness} />
-            {harnessNames[session.harness]}
-          </Chip>
-        )}
-        {wide && (
-          <Chip>
-            <span className="font-console-mono font-normal">{session.box}</span>
-          </Chip>
-        )}
+        <span className="ml-auto flex shrink-0 items-center gap-2">
+          {!full && (
+            <button
+              type="button"
+              onClick={() => onPanel('terminal')}
+              aria-label="Terminal"
+              className={cn(
+                'flex items-center gap-1.5 border px-2 py-1 text-[12px]',
+                radius.inner,
+                ui.line
+              )}
+            >
+              <CliIcon size={12} />
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => onPanel('changes')}
+            className={cn(
+              'flex items-center gap-1.5 border px-2 py-1 text-[12px]',
+              radius.inner,
+              ui.line
+            )}
+          >
+            <GitCompareIcon size={12} />
+            <span className="hidden sm:inline">3 files</span>
+            <span className="text-(--s-success)">+48</span>
+            <span className="text-(--s-danger)">−6</span>
+          </button>
+        </span>
       </div>
-      <div
-        className={cn('flex min-h-0 flex-1', wide ? 'flex-row' : 'flex-col')}
-      >
-        <Chat
-          session={session}
-          messages={messages}
-          s={s}
-          wide={wide}
-          onDraft={onDraft}
-          onSend={onSend}
-          onApprove={onApprove}
-        />
-        <Workspace
-          session={session}
-          term={term}
-          s={s}
-          wide={wide}
-          onTab={onTab}
-          onTakeover={onTakeover}
-          onCommand={onCommand}
-        />
-      </div>
-    </div>
-  )
-}
 
-function Chat({
-  session,
-  messages,
-  s,
-  wide,
-  onDraft,
-  onSend,
-  onApprove,
-}: {
-  session: Session
-  messages: Msg[]
-  s: DemoState
-  wide: boolean
-  onDraft: (draft: string) => void
-  onSend: (text: string) => void
-  onApprove: () => void
-}) {
-  const listRef = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const el = listRef.current
-    if (el) el.scrollTop = el.scrollHeight
-  }, [messages.length, s.typing])
-
-  const suggest = session.id === 'fuzz' && !s.steered
-
-  return (
-    <div
-      className={cn(
-        'flex min-h-0 min-w-0 flex-col',
-        wide ? 'w-[46%] border-r' : 'border-b',
-        ui.line
-      )}
-    >
       <div
         ref={listRef}
-        className={cn(
-          'flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 py-3.5',
-          !wide && 'max-h-[300px]'
-        )}
+        className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-5 py-4 text-[13px] leading-[1.6]"
       >
-        {messages.map((m, i) =>
-          m.from === 'you' ? (
+        {turns.map((t, i) =>
+          t.from === 'you' ? (
             <motion.p
-              key={i}
+              key={`${session.id}-${i}`}
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               className={cn(
-                'm-0 ml-6 self-end px-3 py-2 text-[12.5px] leading-snug',
+                'm-0 ml-10 self-end px-3.5 py-2.5 leading-snug',
                 radius.card,
                 ui.fillTwo
               )}
             >
-              {m.text}
+              {t.text}
             </motion.p>
-          ) : (
+          ) : t.from === 'agent' ? (
             <motion.div
-              key={i}
+              key={`${session.id}-${i}`}
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              className="flex flex-col gap-1.5"
+              className={cn('flex flex-col gap-2.5', ui.light)}
             >
-              <span className="flex items-center gap-1.5 text-[11px] font-semibold">
-                <HarnessMark harness={session.harness} />
-                {harnessNames[session.harness]}
-              </span>
-              <p className={cn('m-0 text-[12.5px] leading-snug', ui.light)}>
-                {m.text}
-              </p>
-              {session.id === 'stripe' && i === 1 && (
-                <span className="flex items-center gap-2">
-                  <ApproveButton
-                    approved={s.approved}
-                    onApprove={onApprove}
-                  />
-                  <span className={cn('text-[11px]', ui.xlight)}>
-                    {s.approved
-                      ? 'Added to the allow list for this session'
-                      : 'Egress request'}
-                  </span>
-                </span>
-              )}
+              {t.body}
             </motion.div>
+          ) : (
+            <Permission
+              key={`${session.id}-${i}`}
+              answer={s.answer}
+              onAnswer={onAnswer}
+            />
           )
         )}
         {s.typing && (
@@ -1081,213 +972,443 @@ function Chat({
           </span>
         )}
       </div>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault()
-          onSend(s.draft)
-        }}
-        className={cn('flex flex-col gap-2 border-t p-3', ui.line)}
-      >
-        {suggest && (
-          <button
-            type="button"
-            data-demo="suggest"
-            onClick={() => onDraft(steer.ask)}
-            className={cn(
-              'self-start border px-2 py-0.5 text-left text-[11px] transition-colors hover:bg-(--s-fill2)',
-              radius.chip,
-              ui.line,
-              ui.light
-            )}
-          >
-            {steer.ask}
-          </button>
-        )}
-        <span
-          className={cn(
-            'flex items-center gap-2 border py-1 pr-1 pl-3 focus-within:border-(--s-action-line)',
-            radius.inner,
-            ui.line,
-            ui.fill
-          )}
-        >
-          <input
-            value={s.draft}
-            onChange={(e) => onDraft(e.target.value)}
-            placeholder="Guide the agent"
-            aria-label="Message the agent"
-            className="min-w-0 flex-1 bg-transparent text-[12.5px] outline-none placeholder:text-(--s-faint)"
-          />
-          <button
-            type="submit"
-            data-demo="send"
-            className={cn(
-              'shrink-0 px-2.5 py-1 text-[12px] font-semibold',
-              radius.inner,
-              actionButton
-            )}
-          >
-            Send
-          </button>
-        </span>
-      </form>
+
+      <Composer
+        s={s}
+        harness={session.harness}
+        onDraft={onDraft}
+        onSend={onSend}
+        onAutonomy={onAutonomy}
+      />
     </div>
   )
 }
 
-function Workspace({
-  session,
-  term,
-  s,
-  wide,
-  onTab,
-  onTakeover,
-  onCommand,
+function Permission({
+  answer,
+  onAnswer,
 }: {
-  session: Session
-  term: string[]
-  s: DemoState
-  wide: boolean
-  onTab: (tab: DemoState['tab']) => void
-  onTakeover: () => void
-  onCommand: (cmd: string) => void
+  answer: Answer
+  onAnswer: (answer: Answer) => void
 }) {
-  const reduced = useReducedMotion()
-  const [shown, setShown] = useState(reduced ? term.length : 0)
-  const [cmd, setCmd] = useState('')
-
-  // Stream terminal lines in, a few hundred ms apart.
-  useEffect(() => {
-    if (reduced) {
-      setShown(term.length)
-      return
-    }
-    if (shown >= term.length) return
-    const t = setTimeout(() => setShown((n) => n + 1), shown === 0 ? 250 : 420)
-    return () => clearTimeout(t)
-  }, [shown, term.length, reduced])
-
-  const tabs = session.diff
-    ? (['terminal', 'changes'] as const)
-    : (['terminal'] as const)
-  const tab = session.diff ? s.tab : 'terminal'
-
+  const options = [
+    { id: 'once' as const, label: 'Allow once' },
+    { id: 'always' as const, label: 'Always allow' },
+    { id: 'reject' as const, label: 'Reject' },
+  ]
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 0, y: 6 }}
+      animate={{ opacity: 1, y: 0 }}
       className={cn(
-        'flex min-h-0 min-w-0 flex-1 flex-col',
-        !wide && 'min-h-[200px]'
+        'flex flex-col gap-2.5 border px-3.5 py-3',
+        radius.card,
+        answer ? ui.line : 'border-(--s-warning-line)',
+        ui.fill
       )}
     >
-      <div
+      <span className="flex items-center gap-2 font-semibold">
+        {answer ? (
+          <Check />
+        ) : (
+          <span className="size-2 rounded-full bg-(--s-warning-line)" />
+        )}
+        Permission requested
+      </span>
+      <code
         className={cn(
-          'flex items-center gap-1 border-b px-3 py-2 text-[12px]',
+          'font-console-mono block truncate border bg-(--s-well) px-2.5 py-1.5 text-[11.5px]',
+          radius.inner,
           ui.line
         )}
       >
+        git push origin fuzz/parse-amount
+      </code>
+      <span className={cn('text-[12px]', ui.xlight)}>
+        {answer === 'reject'
+          ? 'Rejected. The agent keeps the corpus local.'
+          : answer
+            ? `Allowed ${answer === 'always' ? 'for this session' : 'once'} by you`
+            : 'Asked you because it pushes to a remote'}
+      </span>
+      {!answer && (
+        <span className="flex flex-wrap gap-2">
+          {options.map((o) => (
+            <button
+              key={o.id}
+              type="button"
+              data-demo={o.id === 'once' ? 'allow-once' : undefined}
+              onClick={() => onAnswer(o.id)}
+              className={cn(
+                'px-2.5 py-1 text-[12px] font-semibold whitespace-nowrap transition-colors',
+                radius.inner,
+                o.id === 'once'
+                  ? actionButton
+                  : cn('border hover:bg-(--s-fill2)', ui.line)
+              )}
+            >
+              {o.label}
+            </button>
+          ))}
+        </span>
+      )}
+    </motion.div>
+  )
+}
+
+function Composer({
+  s,
+  harness,
+  onDraft,
+  onSend,
+  onAutonomy,
+}: {
+  s: DemoState
+  harness: Harness
+  onDraft: (draft: string) => void
+  onSend: (text: string) => void
+  onAutonomy: () => void
+}) {
+  const level = autonomyLevels[s.autonomy]
+  const pill = cn(
+    'flex shrink-0 items-center gap-1.5 border px-2 py-1 text-[11.5px] whitespace-nowrap',
+    radius.inner,
+    ui.line,
+    ui.light
+  )
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault()
+        onSend(s.draft)
+      }}
+      className="shrink-0 px-4 pb-4"
+    >
+      <div
+        data-demo="composer"
+        className={cn(
+          '@container flex flex-col gap-3 border p-3 focus-within:border-(--s-action-line)',
+          radius.card,
+          ui.line,
+          ui.fill
+        )}
+      >
+        <input
+          value={s.draft}
+          onChange={(e) => onDraft(e.target.value)}
+          placeholder="Message the agent, / for commands or @ for files"
+          aria-label="Message the agent"
+          className="min-w-0 bg-transparent text-[13px] outline-none placeholder:text-(--s-faint)"
+        />
+        <div className="flex items-center gap-1.5 overflow-hidden">
+          <span className={cn(pill, 'hidden @[400px]:flex')}>
+            <AddIcon size={11} />
+          </span>
+          <span className={pill}>
+            <HarnessMark harness={harness} />
+            {harnessNames[harness]}
+          </span>
+          <span className={cn(pill, 'hidden @[520px]:flex')}>
+            Default (recommended) <DropdownArrowIcon size={10} />
+          </span>
+          <button
+            type="button"
+            onClick={onAutonomy}
+            title={level.body}
+            className={cn(pill, 'hover:bg-(--s-fill2)')}
+          >
+            <span
+              aria-hidden="true"
+              className="flex gap-px"
+            >
+              {[0, 1, 2].map((b) => (
+                <span
+                  key={b}
+                  className={cn(
+                    'h-2.5 w-[3px]',
+                    b <= s.autonomy
+                      ? 'bg-(--s-warning-line)'
+                      : 'bg-(--s-line-strong)'
+                  )}
+                />
+              ))}
+            </span>
+            {level.label}
+          </button>
+          <span className="ml-auto flex shrink-0 items-center gap-2">
+            {s.typing && <Spinner />}
+            <button
+              type="submit"
+              data-demo="send"
+              aria-label="Send"
+              className={cn(
+                'flex size-7 items-center justify-center',
+                radius.inner,
+                actionButton
+              )}
+            >
+              ↑
+            </button>
+          </span>
+        </div>
+      </div>
+    </form>
+  )
+}
+
+/* ── Side panel: terminal, changes, browser ──────────────────────────── */
+
+const shellPrompt = 'ledger git:(fuzz/parse-amount)'
+
+const shellReplies: Record<string, string[]> = {
+  ls: ['amount.go  amount_test.go  currency.go  go.mod  testdata'],
+  'git status': [
+    'On branch fuzz/parse-amount',
+    'nothing to commit, working tree clean',
+  ],
+  'go test ./...': [
+    'ok   acme/ledger        1.82s',
+    'ok   acme/ledger/money  0.44s',
+  ],
+  'docker ps': [
+    'CONTAINER ID   IMAGE         STATUS',
+    '3f9a2c1d8e7b   postgres:16   Up 3 hours',
+  ],
+}
+
+const changedFiles = [
+  { file: 'ledger/amount.go', add: 9, del: 4 },
+  { file: 'ledger/amount_test.go', add: 18, del: 0 },
+  { file: 'ledger/testdata/fuzz/FuzzParseAmount/9f1c2e', add: 21, del: 2 },
+]
+
+const diff = [
+  ' func parseAmount(s string) (Amount, error) {',
+  '-\tv, err := strconv.ParseFloat(s, 64)',
+  '+\tv, err := decimal.Parse(s)',
+  ' \tif err != nil {',
+  ' \t\treturn Amount{}, err',
+  ' \t}',
+  '+\tif v.IsZero() {',
+  '+\t\tv = decimal.Zero // normalize -0.00',
+  '+\t}',
+]
+
+function SidePanel({
+  s,
+  onTab,
+  onCommand,
+  onClose,
+}: {
+  s: DemoState
+  onTab: (tab: Tab) => void
+  onCommand: (cmd: string) => void
+  onClose?: () => void
+}) {
+  const [cmd, setCmd] = useState('')
+  const tabs: { id: Tab; label: string; icon: React.ReactNode }[] = [
+    { id: 'terminal', label: 'Terminal', icon: <CliIcon size={12} /> },
+    { id: 'changes', label: 'Changes', icon: <GitCompareIcon size={12} /> },
+    { id: 'browser', label: 'Browser', icon: <MonitorIcon size={12} /> },
+  ]
+  return (
+    <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+      <div
+        className={cn(
+          'flex h-10 shrink-0 items-center gap-1 border-b px-2.5',
+          ui.line,
+          ui.fill
+        )}
+      >
+        {onClose && (
+          <button
+            type="button"
+            onClick={onClose}
+            className={cn('mr-1 px-1.5 py-1 text-[12px]', ui.xlight)}
+          >
+            ← Chat
+          </button>
+        )}
         {tabs.map((t) => (
           <button
-            key={t}
+            key={t.id}
             type="button"
-            aria-pressed={tab === t}
-            onClick={() => onTab(t)}
+            data-demo={`tab-${t.id}`}
+            aria-pressed={s.tab === t.id}
+            onClick={() => onTab(t.id)}
             className={cn(
-              'px-2 py-0.5 capitalize transition-colors',
+              'flex items-center gap-1.5 px-2 py-1 text-[12px] transition-colors',
               radius.inner,
-              tab === t ? cn(ui.fillTwo, 'font-semibold') : ui.xlight
+              s.tab === t.id
+                ? cn(ui.fillTwo, 'font-semibold text-(--s-text)')
+                : ui.xlight
             )}
           >
-            {t}
+            {t.icon}
+            <span className={onClose ? 'hidden sm:inline' : undefined}>
+              {t.label}
+            </span>
           </button>
         ))}
-        <button
-          type="button"
-          onClick={onTakeover}
-          className={cn(
-            'ml-auto shrink-0 px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap',
-            radius.inner,
-            s.takeover ? doneButton : actionButton
-          )}
-        >
-          {s.takeover ? 'Hand back to agent' : 'Take over terminal'}
-        </button>
+        <span className="ml-auto">
+          <Chip tone="success">connected</Chip>
+        </span>
       </div>
-      <div className="font-console-mono min-h-0 flex-1 overflow-y-auto bg-(--s-well) px-3.5 py-3 text-[11px] leading-[1.75]">
-        {tab === 'changes' && session.diff ? (
-          <>
-            <div className={cn('pb-1.5', ui.xlight)}>{session.diff.file}</div>
-            {session.diff.lines.map((line, i) => (
+
+      {s.tab === 'terminal' && (
+        <div className="flex min-h-0 flex-1 flex-col bg-(--s-well)">
+          <div
+            className={cn(
+              'flex items-center gap-2 border-b px-3 py-1.5 text-[11.5px]',
+              ui.line
+            )}
+          >
+            <span
+              className={cn(
+                'flex items-center gap-1.5 px-1.5 py-0.5',
+                radius.chip,
+                ui.fillTwo
+              )}
+            >
+              <CliIcon size={10} /> zsh dev
+            </span>
+            <AddIcon
+              size={10}
+              className={ui.xlight}
+            />
+          </div>
+          <div className="font-console-mono min-h-0 flex-1 overflow-y-auto px-3.5 py-3 text-[11.5px] leading-[1.75]">
+            <ShellLine cmd="go test ./..." />
+            {shellReplies['go test ./...'].map((l) => (
+              <div
+                key={l}
+                className={ui.xlight}
+              >
+                {l}
+              </div>
+            ))}
+            {s.shell.map((c, i) => (
+              <div key={i}>
+                <ShellLine cmd={c} />
+                {(
+                  shellReplies[c] ?? [
+                    `zsh: command not found: ${c.split(' ')[0]}`,
+                  ]
+                ).map((l) => (
+                  <div
+                    key={l}
+                    className={ui.xlight}
+                  >
+                    {l}
+                  </div>
+                ))}
+              </div>
+            ))}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault()
+                if (cmd.trim()) onCommand(cmd.trim())
+                setCmd('')
+              }}
+              className="flex items-center gap-2"
+            >
+              <span className="shrink-0 text-(--s-success)">➜</span>
+              <span className="shrink-0 truncate text-(--s-info)">
+                {shellPrompt}
+              </span>
+              <input
+                value={cmd}
+                onChange={(e) => setCmd(e.target.value)}
+                aria-label="Terminal command"
+                placeholder="try ls"
+                className="min-w-0 flex-1 bg-transparent text-(--s-text) caret-(--s-text) outline-none placeholder:text-(--s-faint)"
+              />
+            </form>
+          </div>
+        </div>
+      )}
+
+      {s.tab === 'changes' && (
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+          <ul className={cn('m-0 list-none border-b p-0 text-[12px]', ui.line)}>
+            {changedFiles.map((f, i) => (
+              <li
+                key={f.file}
+                className={cn(
+                  'flex items-center gap-2 px-3.5 py-2',
+                  i === 0 && ui.fill
+                )}
+              >
+                <span className="font-console-mono min-w-0 flex-1 truncate">
+                  {f.file}
+                </span>
+                <span className="text-(--s-success)">+{f.add}</span>
+                <span className="text-(--s-danger)">−{f.del}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="font-console-mono flex-1 bg-(--s-well) px-2 py-2.5 text-[11.5px] leading-[1.75]">
+            {diff.map((line, i) => (
               <div
                 key={i}
                 className={cn(
                   'px-1.5 whitespace-pre',
                   line.startsWith('+') &&
                     'bg-(--s-success-bg) text-(--s-success)',
-                  line.startsWith('-') && 'bg-(--s-danger-bg) text-(--s-danger)'
+                  line.startsWith('-') &&
+                    'bg-(--s-danger-bg) text-(--s-danger)',
+                  line.startsWith(' ') && ui.light
                 )}
               >
                 {line.replace(/\t/g, '  ')}
               </div>
             ))}
-          </>
-        ) : (
-          <>
-            {term.slice(0, shown).map((line, i) => (
-              <motion.div
-                key={i}
-                initial={reduced ? false : { opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className={cn(
-                  'truncate',
-                  line.startsWith('$')
-                    ? 'text-(--s-text)'
-                    : line.startsWith('failure') || line.startsWith('blocked')
-                      ? 'text-(--s-danger)'
-                      : ui.xlight
-                )}
-              >
-                {line}
-              </motion.div>
-            ))}
-            {s.yourCommands.map((c, i) => (
-              <div
-                key={`you-${i}`}
-                className="truncate text-(--s-action)"
-              >
-                $ {c}
-              </div>
-            ))}
-            {s.takeover ? (
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault()
-                  if (cmd.trim()) onCommand(cmd.trim())
-                  setCmd('')
-                }}
-                className="mt-1 flex items-center gap-1.5"
-              >
-                <span className="text-(--s-action)">$</span>
-                <input
-                  autoFocus
-                  value={cmd}
-                  onChange={(e) => setCmd(e.target.value)}
-                  aria-label="Terminal command"
-                  placeholder="You’re driving. The agent is paused."
-                  className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-(--s-faint)"
-                />
-              </form>
-            ) : (
-              shown >= term.length &&
-              placed(session, s).column === 'running' && (
-                <span
-                  aria-hidden="true"
-                  className="mt-1 inline-block h-3 w-1.5 animate-pulse bg-(--s-muted)"
-                />
-              )
-            )}
-          </>
-        )}
-      </div>
+          </div>
+        </div>
+      )}
+
+      {s.tab === 'browser' && (
+        <div className="flex min-h-0 flex-1 flex-col">
+          <div className={cn('border-b px-3 py-2', ui.line)}>
+            <span
+              className={cn(
+                'font-console-mono block truncate border px-2.5 py-1 text-[11.5px]',
+                radius.inner,
+                ui.line,
+                ui.fill
+              )}
+            >
+              localhost:8080/amounts?value=-0.00
+            </span>
+          </div>
+          <div className="flex flex-1 flex-col gap-3 bg-(--s-well) p-4 text-[12px]">
+            <span className="font-semibold">Ledger dev server</span>
+            <span
+              className={cn(
+                'font-console-mono border px-3 py-2 text-[11.5px]',
+                radius.inner,
+                ui.line,
+                ui.light
+              )}
+            >
+              {'{ "input": "-0.00", "cents": 0, "ok": true }'}
+            </span>
+            <span className={cn('flex items-center gap-2', ui.xlight)}>
+              <Check /> Returns 200 on the input that crashed it
+            </span>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+function ShellLine({ cmd }: { cmd: string }) {
+  return (
+    <div className="flex gap-2">
+      <span className="shrink-0 text-(--s-success)">➜</span>
+      <span className="shrink-0 truncate text-(--s-info)">{shellPrompt}</span>
+      <span className="truncate">{cmd}</span>
     </div>
   )
 }
@@ -1321,9 +1442,11 @@ export function SteerShot({ theme = 'light' }: { theme?: ShotTheme }) {
               ui.fillTwo
             )}
           >
-            {steer.ask}
+            {steerAsk}
           </p>
-          <p className={cn('m-0', ui.light)}>{steer.reply}</p>
+          <p className={cn('m-0', ui.light)}>
+            On it. I added FuzzParseCurrency and I’m running both targets.
+          </p>
         </div>
         <div
           className={cn(

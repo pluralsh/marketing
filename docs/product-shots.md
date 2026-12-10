@@ -55,19 +55,25 @@ Page-level visuals that use the same kit live in `src/components/sections/`:
 
 ## Full-frame interactive shots
 
-A hero can use a whole app window instead of floating cards when the product
-is the place you work (`DevboxDesktop` in `shots/DevboxDesktop.tsx`). Same
-tokens, radius, chips and fonts as every other shot, plus:
+A hero can show a whole product screen instead of floating cards when the
+product is the place you work (`DevboxDesktop` in `shots/DevboxDesktop.tsx`).
+It follows the real console screen closely (here
+`workbenches/workbench/devboxes` in pluralsh/console): the same regions,
+labels and controls, with realistic demo data and fewer of them. Same tokens,
+radius, chips and fonts as every other shot, plus:
 
-- **A real window, not a screenshot.** Title bar, sidebar and views are live:
-  tabs, Board/List, opening a session, sending a message, Approve. Every
-  control is a real button or input.
+- **A real window, not a screenshot.** Every control is a real button or
+  input: switch sessions, message the agent, answer the permission card,
+  change autonomy, type in the terminal, open Changes and Browser.
 - **It plays itself until touched.** A scripted loop (cursor, then the state
   change) runs while on screen; the first click or keystroke pins it and stops
   autoplay. Reduced motion skips autoplay.
-- **Layout follows the window's width**: sidebar from 680px, board columns
-  when the main area is at least 500px, list view and stacked panes below.
-- **Keep the script short**: open one thing, act once, show the outcome.
+- **Layout follows the window's width**: everything from 960px; icon rail,
+  sessions and chat from 720px (the side panel opens in place of the chat);
+  chat alone below that, with the panel behind a button.
+- **Give it the full width.** A full screen needs room, so it sits under the
+  hero copy rather than beside it.
+- **Keep the script short**: act once, show the outcome.
 
 ## Themes
 
