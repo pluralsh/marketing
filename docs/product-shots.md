@@ -8,15 +8,23 @@ the product-shot system in
 
 Code lives in `src/components/product/`:
 
-| File                   | What it holds                                                                   |
-| ---------------------- | ------------------------------------------------------------------------------- |
-| `shotKit.tsx`          | Stage, card, chip, spinner, check, cursor, connector, theme tokens. Start here. |
-| `contourPaths.ts`      | Contour lines for the stage background (copied from console#4566).              |
-| `ConsoleSnippets.tsx`  | Animated, interactive shots (PR approval, upgrade prep, sentinels, triggers).   |
-| `AgentFlowPanels.tsx`  | Fixed-height looping shots for "How it works" timelines.                        |
-| `BenefitShots.tsx`     | Static shots for benefit cards.                                                 |
-| `integrationLogos.tsx` | Integration logos (Linear, Slack, PagerDuty, clock) from the design system.     |
-| `useLoopPhase.ts`      | Steps a shot through phases while it's on screen, then holds and loops.         |
+| File                   | What it holds                                                                            |
+| ---------------------- | ---------------------------------------------------------------------------------------- |
+| `shotKit.tsx`          | Stage, card, chip, spinner, check, cursor, connector, theme tokens. Start here.          |
+| `contourPaths.ts`      | Contour lines for the stage background (copied from console#4566).                       |
+| `ConsoleSnippets.tsx`  | Animated, interactive shots (PR approval, upgrade prep, sentinels, triggers).            |
+| `AgentFlowPanels.tsx`  | Looping shots for "How it works" timelines (300px min, grow to fit).                     |
+| `BenefitShots.tsx`     | Static shots for benefit cards.                                                          |
+| `integrationLogos.tsx` | Logos from the design system: Linear, Slack, PagerDuty, clock, Prometheus, Loki, GitHub. |
+| `useLoopPhase.ts`      | Steps a shot through phases while it's on screen, then holds and loops.                  |
+
+Page-level visuals that use the same kit live in `src/components/sections/`:
+
+| File                     | What it holds                                                    |
+| ------------------------ | ---------------------------------------------------------------- |
+| `ProblemList.tsx`        | Problem rows, each with a framed failure trace that plays once.  |
+| `PlatformStack.tsx`      | Isometric stack (agents, context, guardrails) with integrations. |
+| `ResultsInfographic.tsx` | Case-study results: headline stats and direct-labeled bars.      |
 
 ## Composition
 
@@ -33,6 +41,15 @@ Code lives in `src/components/product/`:
   on the right.
 - **Agent cards get the purple outline** (`agentFrame`, purple-300 `#747AF6`).
   Everything else uses the normal card border.
+- **Anchor UI in a frame.** Chips, commands and status never float loose under
+  text. Put them in a bordered card (or a framed console panel: command in a
+  shaded header strip, outcome in the body) so they read as product, not
+  decoration.
+- **Card footers say what happens next.** One line: current status on the left
+  (spinner, check or icon plus text), the next step on the right (muted with a
+  spinner while it runs, action-colored with `→` once it's ready). Example:
+  "Root cause found · Opening PR" becomes "PR #232 opened · Review →". Use
+  `StatusRow` in `AgentFlowPanels.tsx`. Don't use a chip for a next step.
 
 ## Themes
 
@@ -104,7 +121,10 @@ One nested scale (`radius` in `shotKit.tsx`). Never hardcode another value.
   PagerDuty, or a clock for schedules). Logos come from the console design
   system; add new ones to `integrationLogos.tsx`.
 - **Lists of things become chips** (`Prometheus` `Loki` `GitHub`), not a
-  dotted string.
+  dotted string. Where space is tight, show tools as logo-only chips (with a
+  screen-reader name) instead of long text chips.
+- **Tool logos keep their brand colors** (Prometheus orange, Loki gradient);
+  app logos (Linear, GitHub) use `currentColor` so they follow the theme.
 
 - **Purple outline marks the agent, not the focus.** Only use `agentFrame` on
   a card that _is_ the agent (a workbench or sandbox), never to highlight an
@@ -112,6 +132,36 @@ One nested scale (`radius` in `shotKit.tsx`). Never hardcode another value.
 - **No redundant labels.** Don't repeat what a number, icon or title already
   says ("Step 1 · Configure" over "Configure your agent", "Subagent" on every
   row).
+
+## Small screens
+
+- **Nothing important wraps or clips.** Buttons and chips are `whitespace-nowrap`
+  and `shrink-0`. Titles stay whole; secondary text (`demo-prod`, long status)
+  truncates first.
+- **Shorten copy before shrinking type.** "Ready for review", not "Awaiting
+  your review"; "Approved LLM", not "Your approved LLM".
+- **Panels grow instead of clipping.** Use a min height for alignment
+  (`min-h-[300px]`), never a fixed height that cuts content off.
+- **Switch layouts on the visual's own width, not the viewport's**
+  (`ResizeObserver`), so in-between sizes like two-column laptops don't get
+  cramped. The platform stack shows labels beside the layers only when the
+  diagram is at least 620px wide, otherwise it lists them below.
+- Check 1440, 1280, 1024, 768 and 375px.
+
+## Diagrams and data
+
+- **Isometric diagrams** (`PlatformStack`): draw each layer's art flat in a
+  -1..1 square and lay it onto the plane with one SVG matrix, using
+  `vectorEffect="non-scaling-stroke"`. Avoid glyphs on the planes (a check
+  mark skews into an "L"); use simple shapes. Labels and logos sit off the
+  planes, connected by leader lines or flowing dashed connectors. Layers spread
+  apart once on scroll.
+- **Infographics follow Tufte:** one encoding (bar length equals the labeled
+  value on a 0–100% track), direct labels, one accent color, no legend, no
+  decorative count-ups. Show final numbers. Add a small source line. Cut any
+  line that doesn't add information.
+- **Lead with the strongest signal.** If a proof point matters most ("Trusted
+  by one of the largest US banks"), make it the heading, not a footnote.
 
 ## Motion
 
@@ -131,4 +181,6 @@ One nested scale (`radius` in `shotKit.tsx`). Never hardcode another value.
    `Check`, `Spinner`. Use `ui.*` tokens and `radius.*` only.
 4. Add a `theme` prop and choose dark or light so it alternates with its
    neighbors.
-5. Check it at 1440px and 375px wide, in both themes, and with reduced motion.
+5. Frame any loose chips or commands; give card footers a next step.
+6. Check it at 1440, 1024, 768 and 375px wide, in both themes, and with
+   reduced motion.
