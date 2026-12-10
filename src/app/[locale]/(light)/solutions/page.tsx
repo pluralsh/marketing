@@ -31,7 +31,7 @@ export default function SolutionsPage() {
         }
         description="Plural’s agents and fleet management fit how your platform, DevOps, and security teams already work, in the cloud, on-prem, and at the edge."
       />
-      <Section className="grid gap-10 md:grid-cols-2">
+      <Section className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
         {solutionsMenu.kind === 'solutions' &&
           solutionsMenu.columns.map((column) => (
             <div key={column.heading}>

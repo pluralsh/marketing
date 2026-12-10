@@ -21,28 +21,63 @@ const panelClass =
   'border-line-strong bg-surface shadow-menu absolute top-full z-(--z-popover) overflow-hidden rounded-sm border'
 
 function MegaMenu({ menu }: { menu: Extract<NavMenu, { columns: unknown }> }) {
+  // Four columns sit side by side on wide screens and stack 2×2 below xl.
+  const fourUp = menu.columns.length === 4
+  // A wide column takes two of four tracks and splits its items in two.
+  const isWide = (column: (typeof menu.columns)[number]) =>
+    'wide' in column && !!column.wide
+  const hasWide = menu.columns.some(isWide)
   const columns = (
-    <div className="flex flex-wrap">
+    <div
+      className={cn(
+        hasWide
+          ? 'grid grid-cols-4'
+          : fourUp
+            ? 'grid grid-cols-2 xl:grid-cols-4'
+            : 'flex flex-wrap'
+      )}
+    >
       {menu.columns.map((column, i) => (
         <div
           key={column.heading}
           className={cn(
-            'min-w-0 flex-1 basis-90 px-2 pt-5 pb-3',
-            i < menu.columns.length - 1 && 'border-line border-r'
+            'border-line min-w-0 px-2 pt-5 pb-3',
+            hasWide
+              ? [
+                  isWide(column) && 'col-span-2',
+                  i < menu.columns.length - 1 && 'border-r',
+                ]
+              : fourUp
+                ? [
+                    i % 2 === 0 && 'border-r',
+                    i === 1 && 'xl:border-r',
+                    i >= 2 && 'border-t xl:border-t-0',
+                  ]
+                : ['flex-1 basis-90', i < menu.columns.length - 1 && 'border-r']
           )}
         >
           <p className="text-label mb-2 ml-3">{column.heading}</p>
-          {column.items.map((item) => (
-            <NavigationMenu.Link
-              key={item.title}
-              asChild
-            >
-              <NavMenuItem
-                item={item}
-                tile={menu.kind === 'product'}
-              />
-            </NavigationMenu.Link>
-          ))}
+          <div className={cn(isWide(column) && 'grid grid-cols-2')}>
+            {column.items.map((item) =>
+              item.comingSoon ? (
+                <NavMenuItem
+                  key={item.title}
+                  item={item}
+                  tile={menu.kind === 'product'}
+                />
+              ) : (
+                <NavigationMenu.Link
+                  key={item.title}
+                  asChild
+                >
+                  <NavMenuItem
+                    item={item}
+                    tile={menu.kind === 'product'}
+                  />
+                </NavigationMenu.Link>
+              )
+            )}
+          </div>
         </div>
       ))}
     </div>
