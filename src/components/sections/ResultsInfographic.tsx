@@ -1,19 +1,12 @@
 'use client'
 
-import {
-  animate,
-  motion,
-  useInView,
-  useMotionValue,
-  useReducedMotion,
-  useTransform,
-} from 'motion/react'
-import { useEffect, useRef } from 'react'
+import { motion, useInView, useReducedMotion } from 'motion/react'
+import { useRef } from 'react'
 
 import { ArrowLink } from '@/components/ui/Button'
 
 /*
- * Reduction bars and count-up stats from the large-bank case study
+ * Reduction bars and headline stats from the large-bank case study
  * (/customers/large-enterprise-financial-services). Plays once on scroll.
  */
 
@@ -28,29 +21,6 @@ const stats = [
   { value: 2, prefix: '$', suffix: 'M', label: 'saved every year' },
   { value: 30, prefix: '~', suffix: 'x', label: 'ROI over three years' },
 ]
-
-function CountUp({
-  to,
-  prefix,
-  suffix,
-  run,
-}: {
-  to: number
-  prefix: string
-  suffix: string
-  run: boolean
-}) {
-  const value = useMotionValue(0)
-  const text = useTransform(value, (v) => `${prefix}${Math.round(v)}${suffix}`)
-
-  useEffect(() => {
-    if (!run) return
-    const controls = animate(value, to, { duration: 1.4, ease: 'easeOut' })
-    return () => controls.stop()
-  }, [run, to, value])
-
-  return <motion.span>{text}</motion.span>
-}
 
 export function ResultsInfographic() {
   const ref = useRef<HTMLDivElement>(null)
@@ -78,16 +48,9 @@ export function ResultsInfographic() {
               className="flex flex-col gap-1"
             >
               <span className="text-accent-ink font-serif text-[clamp(40px,5vw,56px)] leading-none">
-                {reduced ? (
-                  `${stat.prefix}${stat.value}${stat.suffix}`
-                ) : (
-                  <CountUp
-                    to={stat.value}
-                    prefix={stat.prefix}
-                    suffix={stat.suffix}
-                    run={run}
-                  />
-                )}
+                {stat.prefix}
+                {stat.value}
+                {stat.suffix}
               </span>
               <span className="text-body text-[15px]">{stat.label}</span>
             </div>
@@ -99,7 +62,12 @@ export function ResultsInfographic() {
       </div>
 
       <div className="flex flex-col justify-center gap-6">
-        <p className="text-label m-0">Reduction after moving to Plural</p>
+        <div className="flex flex-col gap-1">
+          <p className="text-label m-0">Reduction after moving to Plural</p>
+          <p className="text-muted m-0 text-sm">
+            Each bar compares that metric to its own level before Plural.
+          </p>
+        </div>
         {reductions.map((row, i) => (
           <div
             key={row.label}
@@ -129,6 +97,9 @@ export function ResultsInfographic() {
         ))}
         <p className="text-muted m-0 text-sm">
           Environment setup went from weeks to hours.
+        </p>
+        <p className="text-muted m-0 text-xs">
+          Source: Plural customer case study, large US bank.
         </p>
       </div>
     </div>
