@@ -5,6 +5,7 @@ import { motion } from 'motion/react'
 import { cn } from '@/utils/cn'
 
 import { PrOpenIcon, WorkbenchIcon } from './consoleIcons'
+import { GitHubLogo, LokiLogo, PrometheusLogo } from './integrationLogos'
 import {
   Card,
   Check,
@@ -57,7 +58,7 @@ function PanelStage({
       <SnippetStage
         stageRef={stageRef}
         theme={theme}
-        className="h-[300px] min-h-0 items-start px-5 py-6"
+        className="h-auto min-h-[300px] items-start px-5 py-6"
       >
         {children}
       </SnippetStage>
@@ -96,11 +97,18 @@ function CardHeader({
   )
 }
 
+// Tools show as logos so the row stays one line on narrow panels.
+const tools = [
+  { name: 'Prometheus', Logo: PrometheusLogo },
+  { name: 'Loki', Logo: LokiLogo },
+  { name: 'GitHub', Logo: GitHubLogo },
+]
+
 const configRows: [string, string[]][] = [
-  ['Tools', ['Prometheus', 'Loki', 'GitHub']],
+  ['Tools', []],
   ['Runbook', ['flow-5xx-triage.md']],
   ['Access', ['demo-prod', 'read-only']],
-  ['Model', ['Your approved LLM']],
+  ['Model', ['Approved LLM']],
 ]
 
 /** Step 1: a workbench fills in its tools, runbook, access and model. */
@@ -129,9 +137,17 @@ export function ConfigurePanel({ theme }: { theme?: ShotTheme } = {}) {
                 {key}
               </span>
               <span className="flex min-w-0 flex-wrap gap-1">
-                {values.map((value) => (
-                  <Chip key={value}>{value}</Chip>
-                ))}
+                {key === 'Tools'
+                  ? tools.map(({ name, Logo }) => (
+                      <Chip
+                        key={name}
+                        className="px-1.5 py-1"
+                      >
+                        <Logo size={12} />
+                        <span className="sr-only">{name}</span>
+                      </Chip>
+                    ))
+                  : values.map((value) => <Chip key={value}>{value}</Chip>)}
               </span>
             </Reveal>
           ))}
@@ -160,10 +176,59 @@ export function ConfigurePanel({ theme }: { theme?: ShotTheme } = {}) {
 
 const subagents = ['Logs', 'Metrics', 'Traces', 'Cluster state']
 
+/**
+ * Card footer that says where the job is and what happens next, on one line:
+ * current status on the left, the next step (with a spinner while it runs,
+ * an arrow once it's ready for you) on the right.
+ */
+function StatusRow({
+  icon,
+  status,
+  strong,
+  next,
+  pending,
+}: {
+  icon: React.ReactNode
+  status: string
+  strong?: boolean
+  next?: string
+  pending?: boolean
+}) {
+  return (
+    <div
+      className={cn(
+        'flex items-center justify-between gap-3 border-t px-4 py-3 text-[12px]',
+        ui.line
+      )}
+    >
+      <span className="flex min-w-0 items-center gap-2">
+        <span className="flex shrink-0">{icon}</span>
+        <span className={cn('truncate', strong ? 'font-semibold' : ui.xlight)}>
+          {status}
+        </span>
+      </span>
+      {next && (
+        <span
+          key={next}
+          className={cn(
+            'flex shrink-0 items-center gap-1.5 whitespace-nowrap',
+            pending ? ui.xlight : 'font-semibold text-(--s-action)'
+          )}
+        >
+          {pending && <Spinner />}
+          {next}
+          {!pending && <span aria-hidden="true">→</span>}
+        </span>
+      )}
+    </div>
+  )
+}
+
 /** Step 2: an alert arrives and subagents investigate in turn. */
 export function InvestigatePanel({ theme }: { theme?: ShotTheme } = {}) {
-  const { ref, phase } = useLoopPhase(subagents.length + 2)
+  const { ref, phase } = useLoopPhase(subagents.length + 3)
   const found = phase > subagents.length + 1
+  const opened = phase > subagents.length + 2
 
   return (
     <PanelStage
@@ -178,7 +243,7 @@ export function InvestigatePanel({ theme }: { theme?: ShotTheme } = {}) {
           )}
         >
           <Chip tone="danger">Firing</Chip>
-          <span className="truncate font-semibold">Flow 500s</span>
+          <span className="shrink-0 font-semibold">Flow 500s</span>
           <span className={cn('truncate text-[12px]', ui.xlight)}>
             demo-prod
           </span>
@@ -199,17 +264,21 @@ export function InvestigatePanel({ theme }: { theme?: ShotTheme } = {}) {
             )
           })}
         </div>
-        <div
-          className={cn(
-            'flex items-center justify-between gap-3 border-t px-4 py-3',
-            ui.line
-          )}
-        >
-          <span className={found ? 'font-semibold' : ui.xlight}>
-            {found ? 'Root cause found' : 'Investigating'}
-          </span>
-          {found && <Chip tone="info">Opening PR</Chip>}
-        </div>
+        <StatusRow
+          icon={
+            opened ? <PrOpenIcon size={13} /> : found ? <Check /> : <Spinner />
+          }
+          status={
+            opened
+              ? 'PR #232 opened'
+              : found
+                ? 'Root cause found'
+                : 'Investigating'
+          }
+          strong={found}
+          next={opened ? 'Review' : found ? 'Opening PR' : undefined}
+          pending={found && !opened}
+        />
       </Card>
     </PanelStage>
   )
@@ -254,20 +323,33 @@ export function ApprovePanel({ theme }: { theme?: ShotTheme } = {}) {
             ui.line
           )}
         >
-          <span className={cn('text-[12px]', ui.xlight)}>
-            {phase >= 4 ? 'Recorded in the audit log' : 'Awaiting your review'}
+          <span className="flex min-w-0 items-center gap-2 text-[12px]">
+            {phase >= 4 ? <Check /> : approved ? <Spinner /> : null}
+            <span
+              className={cn(
+                'truncate',
+                phase >= 4 ? 'font-semibold' : ui.xlight
+              )}
+            >
+              {phase >= 4
+                ? 'Merged and logged'
+                : approved
+                  ? 'Merging'
+                  : 'Ready for review'}
+            </span>
           </span>
           <motion.span
             initial={false}
             animate={{ scale: phase === 3 ? [1, 0.94, 1] : 1 }}
             transition={{ duration: 0.25 }}
             className={cn(
-              'inline-flex min-h-8 items-center px-3 text-[12px] font-semibold transition-colors',
+              'inline-flex min-h-8 shrink-0 items-center gap-1.5 px-3 text-[12px] font-semibold whitespace-nowrap transition-colors',
               radius.inner,
               approved ? doneButton : actionButton
             )}
           >
-            {approved ? '✓ Approved' : 'Approve'}
+            {approved && <Check />}
+            {approved ? 'Approved' : 'Approve'}
           </motion.span>
         </div>
       </Card>
