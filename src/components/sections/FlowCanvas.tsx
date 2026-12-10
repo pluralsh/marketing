@@ -12,12 +12,12 @@ import { Chip, shotThemes } from '@/components/product/shotKit'
 import { cn } from '@/utils/cn'
 
 /*
- * "How it works" as one full-width canvas: the three step cards float on a
- * dark field at staggered positions, joined by long curves that enter and
- * leave past the section's edges. An alert feeds in at the top right; the
- * merged change ships to a deploy node at the bottom right.
+ * "How it works" as one full-width canvas on the shot dark stage's dot grid.
+ * One leading line rises from the window's bottom-left, through the three
+ * step cards (which step up left to right), past a deploy node and off the
+ * top-right corner. The alert that starts the agent rises into step two.
  * Curves are measured from the cards, so they follow any layout change.
- * Below xl the cards stack, joined by a plain vertical line.
+ * Below xl the cards stack, with no curves.
  */
 
 type Step = {
@@ -52,11 +52,11 @@ const steps: Step[] = [
   },
 ]
 
-// Desktop placement of each step: left, right, then center-left. Stacked below xl.
+// Desktop placement: the cards step up left to right along the line.
 const placement = [
-  'xl:self-start xl:ml-[8%]',
-  'xl:self-end xl:mr-[8%] xl:-mt-[200px]',
-  'xl:self-start xl:ml-[12%] xl:mt-16',
+  'xl:left-0 xl:top-[230px]',
+  'xl:left-[34%] xl:top-[115px]',
+  'xl:left-[68%] xl:top-0',
 ]
 
 type Box = { x: number; y: number; w: number; h: number }
@@ -64,17 +64,13 @@ type Layout = {
   w: number
   h: number
   cards: Box[]
-  tags: Box[]
   alert: Box
-  deploy: Box
 }
 
 function useLayout(
   container: React.RefObject<HTMLDivElement | null>,
   cards: React.RefObject<(HTMLDivElement | null)[]>,
-  tags: React.RefObject<(HTMLSpanElement | null)[]>,
-  alert: React.RefObject<HTMLDivElement | null>,
-  deploy: React.RefObject<HTMLDivElement | null>
+  alert: React.RefObject<HTMLDivElement | null>
 ) {
   const [layout, setLayout] = useState<Layout | null>(null)
 
@@ -98,9 +94,7 @@ function useLayout(
         w: origin.width,
         h: origin.height,
         cards: (cards.current ?? []).map(box),
-        tags: (tags.current ?? []).map(box),
         alert: box(alert.current),
-        deploy: box(deploy.current),
       })
     }
     measure()
@@ -108,74 +102,94 @@ function useLayout(
     observer.observe(root)
     cards.current?.forEach((el) => el && observer.observe(el))
     return () => observer.disconnect()
-  }, [container, cards, tags, alert, deploy])
+  }, [container, cards, alert])
 
   return layout
 }
 
-/** The curves between cards, as path strings. */
-function paths({ cards, tags, alert, deploy }: Layout) {
+type Point = { x: number; y: number }
+
+/** A horizontal-in, horizontal-out S curve between two points. */
+function sCurve(a: Point, b: Point) {
+  const mid = (a.x + b.x) / 2
+  return `M${a.x} ${a.y} C ${mid} ${a.y}, ${mid} ${b.y}, ${b.x} ${b.y}`
+}
+
+/** A point on a cubic Bézier at t. */
+function bezier(p: Point[], t: number): Point {
+  const u = 1 - t
+  const k = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t]
+  return {
+    x: p.reduce((sum, q, i) => sum + q.x * k[i], 0),
+    y: p.reduce((sum, q, i) => sum + q.y * k[i], 0),
+  }
+}
+
+/**
+ * The leading line in segments, plus the alert branch. Every segment rises
+ * to the right, so the eye travels from bottom-left to top-right.
+ */
+function paths({ w, h, cards, alert }: Layout) {
   const [one, two, three] = cards
-  const [, tagTwo, tagThree] = tags
-  if (!one || !two || !three || !tagTwo || !tagThree) return []
-  const midY = (b: Box) => b.y + Math.min(b.h / 2, 120)
+  if (!one || !two || !three) return null
+  const at = (b: Box) => b.y + 44 // a little below each card's header
+  const left = (b: Box) => ({ x: b.x, y: at(b) })
+  const right = (b: Box) => ({ x: b.x + b.w, y: at(b) })
 
-  // In from the left edge to card one.
-  const enter = `M0 ${midY(one) + 60} C ${one.x * 0.6} ${midY(one) + 60}, ${one.x * 0.5} ${midY(one)}, ${one.x} ${midY(one)}`
-  // Card one's right side to card two's left side.
-  const a = { x: one.x + one.w, y: midY(one) }
-  const b = { x: two.x, y: midY(two) + 40 }
-  const oneToTwo = `M${a.x} ${a.y} C ${a.x + (b.x - a.x) * 0.55} ${a.y}, ${b.x - (b.x - a.x) * 0.55} ${b.y}, ${b.x} ${b.y}`
-  // The alert drops down the right margin into card two's right side.
-  const al = { x: alert.x + alert.w / 2, y: alert.y + alert.h }
-  const twoSide = { x: two.x + two.w, y: two.y + 36 }
-  const alertIn = `M${al.x} ${al.y} C ${al.x} ${twoSide.y}, ${twoSide.x + 30} ${twoSide.y}, ${twoSide.x} ${twoSide.y}`
-  // Down from under card two and around into card three's right side.
-  const c = { x: two.x + two.w / 2, y: tagTwo.y + tagTwo.h + 6 }
-  const d = { x: three.x + three.w, y: midY(three) }
-  const twoToThree = `M${c.x} ${c.y} C ${c.x} ${d.y}, ${Math.min(d.x + 120, c.x)} ${d.y}, ${d.x} ${d.y}`
-  // The merged change ships: card three's output runs right to the deploy
-  // node, mirroring the alert that started the flow.
-  const e = { x: tagThree.x + tagThree.w + 8, y: tagThree.y + tagThree.h / 2 }
-  const f = { x: deploy.x - 4, y: deploy.y + deploy.h / 2 }
-  const ship = `M${e.x} ${e.y} C ${(e.x + f.x) / 2} ${e.y}, ${(e.x + f.x) / 2} ${f.y}, ${f.x} ${f.y}`
-
-  return [
-    { d: enter, arrow: true },
-    { d: oneToTwo, arrow: true },
-    { d: alertIn, arrow: true },
-    { d: twoToThree, arrow: true },
-    { d: ship, arrow: true },
+  // In from the window's bottom-left corner, rising into card one's base.
+  const start = { x: 0, y: h - 30 }
+  const base = { x: one.x + one.w * 0.62, y: one.y + one.h + 4 }
+  const enter = `M${start.x} ${start.y} C ${base.x * 0.6} ${start.y}, ${base.x} ${start.y - 20}, ${base.x} ${base.y}`
+  // Out of card three, up and off the window's top-right corner, passing
+  // the deploy node on the way.
+  const a = right(three)
+  const ship = [
+    a,
+    { x: a.x + 70, y: a.y },
+    { x: w - 60, y: a.y - 170 },
+    { x: w + 4, y: a.y - 220 },
   ]
+  const deployAt = bezier(ship, 0.4)
+  // The alert comes in from the lower left and rises into card two.
+  const al = { x: alert.x + alert.w, y: alert.y + alert.h / 2 }
+  const into = { x: two.x + two.w * 0.5, y: two.y + two.h + 4 }
+  const trigger = `M${al.x} ${al.y} C ${into.x - 40} ${al.y}, ${into.x} ${al.y - 20}, ${into.x} ${into.y}`
+
+  return {
+    lines: [
+      { d: enter, arrow: true },
+      { d: sCurve(right(one), left(two)), arrow: true },
+      { d: sCurve(right(two), left(three)), arrow: true },
+      {
+        d: `M${ship[0].x} ${ship[0].y} C ${ship[1].x} ${ship[1].y}, ${ship[2].x} ${ship[2].y}, ${ship[3].x} ${ship[3].y}`,
+        arrow: false,
+      },
+      { d: trigger, arrow: true },
+    ],
+    deployAt,
+  }
 }
 
 export function FlowCanvas() {
   const container = useRef<HTMLDivElement>(null)
   const cards = useRef<(HTMLDivElement | null)[]>([])
-  const tags = useRef<(HTMLSpanElement | null)[]>([])
   const alert = useRef<HTMLDivElement>(null)
-  const deploy = useRef<HTMLDivElement>(null)
-  const layout = useLayout(container, cards, tags, alert, deploy)
+  const layout = useLayout(container, cards, alert)
+  const drawn = layout && paths(layout)
   const reduced = useReducedMotion()
 
   return (
-    // Full window width, on the product-shot dark stage with its contours.
+    // Full window width, on the product-shot dark stage and its dot grid.
     <div
       style={shotThemes.dark as React.CSSProperties}
-      className="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden bg-(--s-stage) text-(--s-text)"
+      className="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden bg-(--s-stage) bg-[radial-gradient(rgba(255,255,255,0.07)_1px,transparent_1px)] [background-size:20px_20px] text-(--s-text)"
     >
       <div
         ref={container}
         className="relative"
       >
-        {layout && (
-          <ContourField
-            w={layout.w}
-            h={layout.h}
-          />
-        )}
-        {/* Curves, desktop only. They run from the window's edges. */}
-        {layout && (
+        {/* The line and its branch, desktop only. */}
+        {layout && drawn && (
           <svg
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 hidden size-full xl:block"
@@ -199,7 +213,7 @@ export function FlowCanvas() {
                 />
               </marker>
             </defs>
-            {paths(layout).map((p, i) => (
+            {drawn.lines.map((p, i) => (
               <g key={i}>
                 <path
                   d={p.d}
@@ -214,8 +228,8 @@ export function FlowCanvas() {
                     fill="var(--s-action)"
                   >
                     <animateMotion
-                      dur={`${8 + i * 0.8}s`}
-                      begin={`${i * 1.4}s`}
+                      dur={`${6 + i * 0.6}s`}
+                      begin={`${i * 1.2}s`}
                       repeatCount="indefinite"
                       path={p.d}
                     />
@@ -223,128 +237,99 @@ export function FlowCanvas() {
                 )}
               </g>
             ))}
+            {/* The outcome sits on the line as it leaves: the change deployed. */}
+            <rect
+              x={drawn.deployAt.x - 9}
+              y={drawn.deployAt.y - 9}
+              width={18}
+              height={18}
+              rx={4}
+              fill="var(--s-stage)"
+              stroke="var(--s-success-line)"
+            />
+            <rect
+              x={drawn.deployAt.x - 9}
+              y={drawn.deployAt.y - 9}
+              width={18}
+              height={18}
+              rx={4}
+              fill="var(--s-success-bg)"
+            />
+            <text
+              x={drawn.deployAt.x}
+              y={drawn.deployAt.y - 34}
+              textAnchor="middle"
+              fontSize={12}
+              fill="var(--s-muted)"
+              className="font-console"
+            >
+              <tspan>Deployed to</tspan>
+              <tspan
+                x={drawn.deployAt.x}
+                dy={15}
+              >
+                demo-prod
+              </tspan>
+            </text>
           </svg>
         )}
 
-        <div className="px-gutter pt-section pb-section relative mx-auto flex max-w-[1280px] flex-col gap-14 xl:gap-0">
-          <div className="mb-12 flex max-w-[760px] flex-col gap-3.5 xl:mb-8">
+        <div className="px-gutter pt-section pb-section relative mx-auto max-w-[1280px]">
+          <div className="mb-12 flex max-w-[640px] flex-col gap-3.5">
             <p className="text-eyebrow m-0 text-(--s-muted)">How it works</p>
             <h2 className="text-heading-xl m-0 text-balance text-(--s-text)">
               From trigger to approved PR
             </h2>
           </div>
 
-          {/* The trigger: an alert node at the top right, desktop only. */}
-          <div
-            ref={alert}
-            className="absolute top-[calc(var(--spacing-section,96px)+150px)] right-[3%] hidden flex-col items-center gap-2 xl:flex"
-          >
-            <span className="font-console text-[12px] text-(--s-muted)">
-              PagerDuty alert
-            </span>
-            <span className="size-5 rounded-[4px] border border-(--s-danger-line) bg-(--s-danger-bg)" />
-          </div>
-
-          {/* The outcome: the change deployed, bottom right, desktop only. */}
-          <div className="pb-section absolute right-[8%] bottom-0 hidden xl:block">
-            <div
-              ref={deploy}
-              className="flex items-center gap-2.5"
-            >
-              <span className="size-5 rounded-[4px] border border-(--s-success-line) bg-(--s-success-bg)" />
+          <div className="relative flex flex-col gap-14 xl:h-[680px] xl:gap-0">
+            {/* The trigger: an alert, lower left of step two, desktop only. */}
+            <div className="absolute top-[640px] left-[29%] hidden items-center gap-2.5 xl:flex">
               <span className="font-console text-[12px] text-(--s-muted)">
-                Deployed to demo-prod
+                PagerDuty alert
               </span>
-            </div>
-          </div>
-
-          {steps.map((step, i) => (
-            <div
-              key={step.key}
-              className={cn(
-                'relative flex w-full max-w-[560px] flex-col gap-3 xl:w-[420px]',
-                placement[i]
-              )}
-            >
-              <div className="flex flex-col gap-1.5">
-                <span className="font-console text-[13px] text-(--s-muted)">
-                  {String(i + 1).padStart(2, '0')} · {step.title}
-                </span>
-                <p className="m-0 max-w-[400px] text-[15px] leading-snug text-(--s-light)">
-                  {step.body}
-                </p>
-              </div>
               <div
-                ref={(el) => {
-                  cards.current[i] = el
-                }}
-                className="rounded-[12px] shadow-(--s-glow)"
+                ref={alert}
+                className="size-5 rounded-[4px] border border-(--s-danger-line) bg-(--s-danger-bg)"
+              />
+            </div>
+
+            {steps.map((step, i) => (
+              <div
+                key={step.key}
+                className={cn(
+                  'relative flex w-full max-w-[560px] flex-col gap-3 xl:absolute xl:w-[26%]',
+                  placement[i]
+                )}
               >
-                <step.Panel
-                  theme="dark"
-                  bare
-                />
-              </div>
-              <span className="font-console flex items-center gap-2 text-[13px] text-(--s-faint)">
-                <span aria-hidden="true">↳</span>
-                <span
+                <div className="flex flex-col gap-1.5">
+                  <span className="font-console text-[13px] text-(--s-muted)">
+                    {String(i + 1).padStart(2, '0')} · {step.title}
+                  </span>
+                  <p className="m-0 text-[15px] leading-snug text-(--s-light)">
+                    {step.body}
+                  </p>
+                </div>
+                <div
                   ref={(el) => {
-                    tags.current[i] = el
+                    cards.current[i] = el
                   }}
+                  className="rounded-[12px] shadow-(--s-glow)"
                 >
+                  <step.Panel
+                    theme="dark"
+                    bare
+                  />
+                </div>
+                <span className="font-console flex items-center gap-2 text-[13px] text-(--s-faint)">
+                  <span aria-hidden="true">↳</span>
                   <Chip tone="success">{step.output}</Chip>
                 </span>
-              </span>
-            </div>
-          ))}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </div>
-  )
-}
-
-/**
- * The shot-kit contour lines, drawn at a fixed spacing instead of scaled to
- * fit, so a wide canvas keeps the same line density as a small shot.
- */
-function ContourField({ w, h }: { w: number; h: number }) {
-  const spacing = 34 // px between lines
-  const slope = -0.45 // rising to the right, like the shot contours
-  const step = 24
-  const lines: string[] = []
-  const reach = h - slope * w
-  for (let base = -spacing; base < reach + spacing; base += spacing) {
-    let d = ''
-    for (let x = -step; x <= w + step; x += step) {
-      // Two slow waves give the hand-drawn drift of the original contours.
-      const y =
-        base +
-        slope * x +
-        28 * Math.sin(x / 260 + base / 180) +
-        14 * Math.sin(x / 97 + base / 70)
-      d += `${d ? 'L' : 'M'}${x.toFixed(0)} ${y.toFixed(1)}`
-    }
-    lines.push(d)
-  }
-  return (
-    <svg
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 size-full"
-      viewBox={`0 0 ${w} ${h}`}
-    >
-      <g
-        fill="none"
-        stroke="var(--s-contour)"
-        strokeWidth={1}
-        strokeLinejoin="round"
-      >
-        {lines.map((d, i) => (
-          <path
-            key={i}
-            d={d}
-          />
-        ))}
-      </g>
-    </svg>
   )
 }
