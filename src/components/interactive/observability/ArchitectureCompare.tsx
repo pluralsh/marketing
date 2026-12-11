@@ -38,7 +38,6 @@ import {
  */
 
 const QUERY_LOAD = 2
-const MAX_PODS = 24
 
 const pathColor: Record<ShotTheme, Record<Mode, string>> = {
   dark: { write: '#747AF6', read: '#3CECAF' },
@@ -119,14 +118,15 @@ export function ArchitectureCompare({
                   {mode === 'write' ? 'Write path' : 'Read path'}
                 </span>
               ))}
-              <span className={cn('flex items-center gap-2', ui.light)}>
-                <span className="size-[7px] rounded-[2px] bg-(--s-line-strong)" />
-                One pod
-              </span>
-              <span className={cn('flex items-center gap-1.5', ui.light)}>
-                <DiskIcon className="text-[#C98A00]" />
-                Data on local disk
-              </span>
+              {(['deploy', 'sts', 'pvc'] as const).map((kind) => (
+                <span
+                  key={kind}
+                  className={cn('flex items-center gap-1.5', ui.light)}
+                >
+                  <K8sIcon kind={kind} />
+                  {K8S[kind]}
+                </span>
+              ))}
               <span className={cn('flex items-center gap-2', ui.light)}>
                 <span className="h-2.5 w-4 rounded-[3px] border border-dashed border-(--s-line-strong)" />
                 Cache
@@ -258,7 +258,9 @@ function Side({
           {side.title}
         </h3>
         <span className={cn('text-[12px]', ui.xlight)}>
-          {ours ? 'Writers and stateless readers on S3' : 'Microservices mode'}
+          {ours
+            ? 'Writers and per-shard reader groups on SlateDB'
+            : 'Microservices mode'}
         </span>
       </header>
 
@@ -273,8 +275,8 @@ function Side({
           <Client node={node('grafana')} />
         </div>
         <Gap
-          write="Ingest"
-          read="Query"
+          write={ours ? 'Ingest to any\u00a0writer' : 'Ingest'}
+          read={ours ? 'Query any\u00a0reader' : 'Query'}
         />
 
         <div className="grid grid-cols-2 items-start gap-2.5">
@@ -329,7 +331,7 @@ function Side({
               ))}
             </div>
           ) : (
-            <span className="flex items-center gap-2 text-[12px] font-semibold">
+            <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] font-semibold">
               {/kubernetes/i.test(ring?.label ?? '') && (
                 <StackLogo
                   src="/images/logos/stack/kubernetes.svg"
@@ -337,6 +339,11 @@ function Side({
                 />
               )}
               {ring?.label}
+              {ours && (
+                <span className={cn('font-normal', ui.xlight)}>
+                  One owner per shard; failover reopens it from S3
+                </span>
+              )}
             </span>
           )}
         </Shared>
@@ -354,8 +361,8 @@ function Side({
         )}
 
         <Gap
-          write={ours ? 'Flush to S3' : 'Flush chunks'}
-          read={ours ? 'Read from S3' : 'Fetch chunks'}
+          write={ours ? 'Commit to S3' : 'Flush chunks'}
+          read={ours ? 'Visible in ~10\u00a0s' : 'Fetch chunks'}
         />
         <Shared
           label="Object storage"
@@ -478,7 +485,18 @@ function Shared({
   )
 }
 
-/** One component: its name, replica count and a dot per pod. */
+/**
+ * One component, drawn as Kubernetes would describe it: its workload kind
+ * (Deployment or StatefulSet), replica count, and a PVC when it keeps data on
+ * local disk. Kinds follow the vendors' Helm charts and the Telemetry docs.
+ */
+function workload(node: ArchNode, ours: boolean) {
+  if (ours) return { kind: 'sts' as const, pvc: false }
+  if (node.tone === 'stateful') return { kind: 'sts' as const, pvc: true }
+  if (node.tone === 'cache') return { kind: 'sts' as const, pvc: false }
+  return { kind: 'deploy' as const, pvc: false }
+}
+
 function Tile({
   node,
   count,
@@ -488,9 +506,8 @@ function Tile({
   count: number
   ours: boolean
 }) {
-  const shown = Math.min(count, MAX_PODS)
-  const stateful = node.tone === 'stateful'
   const cache = node.tone === 'cache'
+  const { kind, pvc } = workload(node, ours)
   // Replication is on the line ("3 copies"), so it's not repeated here.
   const notes = [
     ...(node.sub ? splitLabel(node.sub).items : []).filter(
@@ -513,12 +530,12 @@ function Tile({
         cache && 'border-dashed border-(--s-line-strong)'
       )}
     >
-      <div className="flex min-w-0 items-baseline justify-between gap-2">
+      <div className="flex min-w-0 items-center justify-between gap-2">
         <span className="font-console-mono flex min-w-0 items-center gap-1.5 text-[11.5px] [overflow-wrap:anywhere]">
-          {stateful && (
-            <DiskIcon
-              className="shrink-0 text-[#C98A00]"
-              title="Keeps data on local disk"
+          {count > 0 && (
+            <K8sIcon
+              kind={kind}
+              title={K8S[kind]}
             />
           )}
           {splitLabel(node.label).items.join(' + ')}
@@ -526,10 +543,16 @@ function Tile({
         {count > 0 && (
           <span
             className={cn(
-              'font-console-mono shrink-0 text-[11px] tabular-nums',
-              ui.xlight
+              'font-console-mono flex shrink-0 items-center gap-1.5 text-[11px] tabular-nums',
+              ui.light
             )}
           >
+            {pvc && (
+              <K8sIcon
+                kind="pvc"
+                title={`${count} PVCs`}
+              />
+            )}
             ×{count}
           </span>
         )}
@@ -545,36 +568,6 @@ function Tile({
               {n}
             </Chip>
           ))}
-        </div>
-      )}
-      {count > 0 && (
-        <div className="flex flex-wrap gap-[3px]">
-          {Array.from({ length: shown }, (_, i) => (
-            <motion.span
-              key={i}
-              initial={{ scale: 0, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: i * 0.012, duration: 0.2 }}
-              className="size-[7px] rounded-[2px]"
-              style={{
-                backgroundColor: ours
-                  ? '#747AF6'
-                  : stateful
-                    ? 'var(--s-muted)'
-                    : 'var(--s-line-strong)',
-              }}
-            />
-          ))}
-          {count > shown && (
-            <span
-              className={cn(
-                'font-console-mono text-[9px] leading-[7px]',
-                ui.xlight
-              )}
-            >
-              +{count - shown}
-            </span>
-          )}
         </div>
       )}
     </div>
@@ -788,37 +781,27 @@ function StorageProviders() {
   )
 }
 
-/** A small disk: the component keeps data on a local volume. */
-function DiskIcon({
-  className,
-  title,
-}: {
-  className?: string
-  title?: string
-}) {
+const K8S = {
+  deploy: 'Deployment',
+  sts: 'StatefulSet',
+  pvc: 'PersistentVolumeClaim',
+} as const
+
+/**
+ * Official Kubernetes icons (kubernetes/community, icons/svg/resources/
+ * unlabeled; Apache-2.0 or CC-BY-4.0).
+ */
+function K8sIcon({ kind, title }: { kind: keyof typeof K8S; title?: string }) {
   return (
-    <svg
-      viewBox="0 0 12 12"
-      width={11}
-      height={11}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.3}
-      className={className}
-      role={title ? 'img' : undefined}
-      aria-label={title}
-      aria-hidden={title ? undefined : true}
-    >
-      {title && <title>{title}</title>}
-      <ellipse
-        cx="6"
-        cy="3"
-        rx="4.5"
-        ry="1.8"
-      />
-      <path d="M1.5 3v6c0 1 2 1.8 4.5 1.8s4.5-.8 4.5-1.8V3" />
-      <path d="M1.5 6c0 1 2 1.8 4.5 1.8s4.5-.8 4.5-1.8" />
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`/images/logos/k8s/${kind}.svg`}
+      alt={title ?? ''}
+      title={title}
+      width={16}
+      height={16}
+      className="size-4 shrink-0"
+    />
   )
 }
 

@@ -67,7 +67,7 @@ function ours(
 
   return {
     title: `Plural ${product[0].toUpperCase()}${product.slice(1)}`,
-    subtitle: 'writers + stateless readers on S3',
+    subtitle: 'writers and per-shard reader groups on SlateDB',
     nodes: [
       {
         id: 'agents',
@@ -106,7 +106,7 @@ function ours(
       {
         id: 'readers',
         label: 'reader',
-        sub: 'stateless · disk is cache',
+        sub: '1 group / shard · stateless',
         x: 240,
         y: 90,
         w: 200,
