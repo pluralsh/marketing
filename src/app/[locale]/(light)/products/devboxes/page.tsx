@@ -118,7 +118,10 @@ export default function DevboxesPage() {
         </FeatureRow>
       </Section>
 
-      <Section className="flex flex-col gap-[clamp(48px,6vw,80px)]">
+      <Section
+        id="features"
+        className="flex flex-col gap-[clamp(48px,6vw,80px)]"
+      >
         <SectionHeading
           eyebrow="Features"
           title="A dev environment with the tools, context, and guardrails agents need"
