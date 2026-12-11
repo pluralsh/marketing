@@ -370,6 +370,8 @@ type Pr = {
   created: string
   branch: string
   automation: string
+  /** The visitor's chosen repository; scripted PRs use REPO. */
+  repo?: string
   /** How many checks have passed. */
   checks: number
 }
@@ -485,6 +487,7 @@ function createPr(s: DemoState): DemoState {
     created: 'just now',
     branch: m.branch,
     automation: a.name,
+    repo: m.repo.trim() || REPO,
     checks: 0,
   }
   return {
@@ -1702,7 +1705,7 @@ function PrDetails({ pr, onMerge }: { pr: Pr; onMerge: () => void }) {
                 size={12}
                 className="shrink-0"
               />
-              <span className="truncate">{REPO}</span>
+              <span className="truncate">{pr.repo ?? REPO}</span>
             </span>,
           ],
           [

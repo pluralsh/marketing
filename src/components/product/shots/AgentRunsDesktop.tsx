@@ -275,6 +275,8 @@ export function AgentRunsDesktop({
 
   // If a visitor takes over mid-script, the scripted runs still finish:
   // each one in flight moves to its next state as the script would have.
+  // A run waiting for approval, the visitor's own included, is approved the
+  // way the scripted one is, so it never waits forever.
   useEffect(() => {
     if (demo.auto) return
     const next = s.runs.flatMap((r) =>
@@ -282,13 +284,18 @@ export function AgentRunsDesktop({
         ? [setRun(r.id, { status: 'Successful', cost: askRun.cost })]
         : r.id === changeRun.id && r.status === 'Running'
           ? [setRun(r.id, { status: 'PendingApproval' })]
-          : r.id === changeRun.id && r.status === 'PendingApproval'
+          : r.status === 'PendingApproval'
             ? [
-                setRun(r.id, {
-                  status: 'Successful',
-                  cost: changeRun.cost,
-                  pr: changeRun.pr,
-                }),
+                setRun(
+                  r.id,
+                  r.id === changeRun.id
+                    ? {
+                        status: 'Successful',
+                        cost: changeRun.cost,
+                        pr: changeRun.pr,
+                      }
+                    : { status: 'Successful', cost: '$0.14' }
+                ),
               ]
             : []
     )
