@@ -1,6 +1,7 @@
 'use client'
 
 import { AnimatePresence, motion } from 'motion/react'
+import { useEffect } from 'react'
 
 import { cn } from '@/utils/cn'
 
@@ -288,10 +289,11 @@ const gradeTone = {
 
 const grades: Grade[] = ['A', 'B', 'C', 'D', 'F']
 
+/** Fixes are per report: the same CVE can appear in several images. */
+const fixKey = (report: string, cve: string) => `${report}/${cve}`
+
 function liveCves(report: Report, fixed: string[]) {
-  return report.cves.filter(
-    (c) => !(report.id === 'payments' && fixed.includes(c.id))
-  )
+  return report.cves.filter((c) => !fixed.includes(fixKey(report.id, c.id)))
 }
 
 function summaryOf(cves: Cve[]) {
@@ -491,9 +493,10 @@ type DemoState = {
   bulk: boolean
   selected: string[]
   modal: boolean
-  fixing: string[]
+  /** Keys from fixKey. */
   fixed: string[]
-  banner: null | 'working' | 'done'
+  /** The fix in flight, or just finished, and the report it's for. */
+  banner: null | { report: string; ids: string[]; done: boolean }
   created: string[]
 }
 
@@ -513,7 +516,6 @@ const initial: DemoState = {
   bulk: false,
   selected: [],
   modal: false,
-  fixing: [],
   fixed: [],
   banner: null,
   created: [],
@@ -569,19 +571,11 @@ const script: DemoStep<DemoState>[] = [
       bulk: false,
       selected: [],
       expanded: null,
-      fixing: [CRITICAL_ID],
-      banner: 'working',
+      banner: { report: 'payments', ids: [CRITICAL_ID], done: false },
     }),
   },
-  {
-    ms: 2600,
-    apply: (s) => ({
-      ...s,
-      fixing: [],
-      fixed: [CRITICAL_ID],
-      banner: 'done',
-    }),
-  },
+  // The fix lands on its own (see the effect in SecurityDesktop).
+  { ms: 2600 },
   {
     ms: 3800,
     target: 'back',
@@ -656,20 +650,26 @@ export function SecurityDesktop({
       bulk: false,
       selected: [],
       expanded: null,
-      fixing: ids,
-      banner: 'working',
+      banner: { report: p.report, ids, done: false },
     }))
-    setTimeout(
+  }
+
+  // A fix in flight lands a moment later, whether autoplay or a visitor
+  // started it, so taking over mid-fix never leaves it spinning.
+  useEffect(() => {
+    const fix = s.banner
+    if (!fix || fix.done) return
+    const timer = setTimeout(
       () =>
         setS((p) => ({
           ...p,
-          fixing: [],
-          fixed: [...p.fixed, ...ids],
-          banner: 'done',
+          fixed: [...p.fixed, ...fix.ids.map((id) => fixKey(fix.report, id))],
+          banner: { ...fix, done: true },
         })),
       2200
     )
-  }
+    return () => clearTimeout(timer)
+  }, [s.banner, setS])
 
   const report = reports.find((r) => r.id === s.report) ?? reports[0]
 
@@ -2135,7 +2135,14 @@ function ReportDetails({
         ? '14px minmax(0,1.3fr) minmax(0,0.8fr) 100px 76px'
         : '14px minmax(0,1fr) 70px'
   const cols = s.bulk ? `16px ${base}` : base
-  const banner = report.id === 'payments' && s.banner
+  const fix = s.banner?.report === report.id ? s.banner : null
+  const banner = fix && (fix.done ? 'done' : 'working')
+  const fixPkgs = [
+    ...new Set(
+      report.cves.filter((c) => fix?.ids.includes(c.id)).map((c) => c.pkg)
+    ),
+  ].join(', ')
+  const criticalLeft = cves.some((c) => c.severity === 'Critical')
 
   return (
     <>
@@ -2186,8 +2193,10 @@ function ReportDetails({
               {banner === 'working' ? <AgentAvatar size={18} /> : <Check />}
               <span className="min-w-0 flex-1 truncate">
                 {banner === 'working'
-                  ? 'demo-workbench is fixing openssl'
-                  : 'Merged and rescanned: no critical CVEs'}
+                  ? `demo-workbench is fixing ${fixPkgs}`
+                  : criticalLeft
+                    ? `Merged and rescanned: ${fixPkgs} fixed`
+                    : 'Merged and rescanned: no critical CVEs'}
               </span>
               {banner === 'working' ? (
                 <Spinner />
@@ -2217,7 +2226,7 @@ function ReportDetails({
         <AnimatePresence initial={false}>
           {cves.map((c) => {
             const open = s.expanded === c.id
-            const fixing = s.fixing.includes(c.id)
+            const fixing = banner === 'working' && !!fix?.ids.includes(c.id)
             const isCritical = c.id === CRITICAL_ID
             return (
               <motion.div

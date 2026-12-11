@@ -273,6 +273,33 @@ export function AgentRunsDesktop({
     if (reduced) setS(finished)
   }, [reduced, setS])
 
+  // If a visitor takes over mid-script, the scripted runs still finish:
+  // each one in flight moves to its next state as the script would have.
+  useEffect(() => {
+    if (demo.auto) return
+    const next = s.runs.flatMap((r) =>
+      r.id === askRun.id && r.status === 'Running'
+        ? [setRun(r.id, { status: 'Successful', cost: askRun.cost })]
+        : r.id === changeRun.id && r.status === 'Running'
+          ? [setRun(r.id, { status: 'PendingApproval' })]
+          : r.id === changeRun.id && r.status === 'PendingApproval'
+            ? [
+                setRun(r.id, {
+                  status: 'Successful',
+                  cost: changeRun.cost,
+                  pr: changeRun.pr,
+                }),
+              ]
+            : []
+    )
+    if (next.length === 0) return
+    const timer = setTimeout(
+      () => setS((p) => next.reduce((acc, f) => f(acc), p)),
+      1800
+    )
+    return () => clearTimeout(timer)
+  }, [demo.auto, s.runs, setS])
+
   // A visitor's own run finishes a moment later.
   const timers = useRef<ReturnType<typeof setTimeout>[]>([])
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
