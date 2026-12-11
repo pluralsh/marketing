@@ -12,6 +12,8 @@ import {
   shotThemes,
   ui,
 } from '@/components/product/shotKit'
+import { SiFluentbit, SiOpentelemetry } from 'react-icons/si'
+
 import { LokiLogo, PrometheusLogo } from '@/components/product/integrationLogos'
 import { cn } from '@/utils/cn'
 
@@ -411,7 +413,7 @@ function Client({ node }: { node?: ArchNode }) {
                 key={item}
                 className="font-normal"
               >
-                {/prometheus/i.test(item) && <PrometheusLogo size={11} />}
+                <AgentLogo name={item} />
                 {item}
               </Chip>
             ))}
@@ -818,4 +820,26 @@ function DiskIcon({
       <path d="M1.5 6c0 1 2 1.8 4.5 1.8s4.5-.8 4.5-1.8" />
     </svg>
   )
+}
+
+/** Each agent's own mark, where one exists (Simple Icons via react-icons). */
+function AgentLogo({ name }: { name: string }) {
+  if (/prometheus/i.test(name)) return <PrometheusLogo size={11} />
+  if (/otel|opentelemetry/i.test(name))
+    return (
+      <SiOpentelemetry
+        size={11}
+        aria-hidden="true"
+        className="shrink-0"
+      />
+    )
+  if (/fluent/i.test(name))
+    return (
+      <SiFluentbit
+        size={11}
+        aria-hidden="true"
+        className="shrink-0"
+      />
+    )
+  return null
 }
