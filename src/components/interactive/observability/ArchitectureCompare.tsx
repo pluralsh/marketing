@@ -555,7 +555,7 @@ function Tile({
         <p className={cn('m-0 text-[11px] leading-snug', ui.light)}>
           {notes.map((n, i) => (
             <Fragment key={n}>
-              {i > 0 && <span className={ui.xlight}> · </span>}
+              {i > 0 && ', '}
               <span className={cn(/WAL|PVC|head/.test(n) && 'text-[#B07800]')}>
                 {n}
               </span>
