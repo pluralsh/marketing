@@ -478,7 +478,7 @@ function Shared({
   )
 }
 
-/** One component: its name, replica count and a dot per pod. */
+/** One component: its name and a square per pod, ending in the count. */
 function Tile({
   node,
   count,
@@ -523,16 +523,6 @@ function Tile({
           )}
           {splitLabel(node.label).items.join(' + ')}
         </span>
-        {count > 0 && (
-          <span
-            className={cn(
-              'font-console-mono shrink-0 text-[11px] tabular-nums',
-              ui.xlight
-            )}
-          >
-            ×{count}
-          </span>
-        )}
       </div>
       {notes.length > 0 && (
         <div className="flex min-w-0 flex-wrap gap-1">
@@ -548,7 +538,10 @@ function Tile({
         </div>
       )}
       {count > 0 && (
-        <div className="flex flex-wrap gap-[3px]">
+        <div
+          className="flex flex-wrap items-center gap-[3px]"
+          aria-label={`${count} pods`}
+        >
           {Array.from({ length: shown }, (_, i) => (
             <motion.span
               key={i}
@@ -557,24 +550,18 @@ function Tile({
               transition={{ delay: i * 0.012, duration: 0.2 }}
               className="size-[7px] rounded-[2px]"
               style={{
-                backgroundColor: ours
-                  ? '#747AF6'
-                  : stateful
-                    ? 'var(--s-muted)'
-                    : 'var(--s-line-strong)',
+                backgroundColor: ours ? '#747AF6' : 'var(--s-line-strong)',
               }}
             />
           ))}
-          {count > shown && (
-            <span
-              className={cn(
-                'font-console-mono text-[9px] leading-[7px]',
-                ui.xlight
-              )}
-            >
-              +{count - shown}
-            </span>
-          )}
+          <span
+            className={cn(
+              'font-console-mono ml-1 text-[11px] leading-none tabular-nums',
+              ui.light
+            )}
+          >
+            {count > shown && '… '}×{count}
+          </span>
         </div>
       )}
     </div>
