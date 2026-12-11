@@ -223,7 +223,7 @@ const prChip = 'w-[64px] justify-center'
  */
 export function PrAutomationShot({ theme = 'light' }: ShotProps) {
   // 0 configured, 1 Create PR pressed, 2 PR opened, 3 in the queue
-  const { ref, phase, setPhase } = useLoopPhase(3, { stepMs: 950 })
+  const { ref, phase, takeOver } = useLoopPhase(3, { stepMs: 950 })
   const created = phase >= 1
   const opened = phase >= 2
 
@@ -279,7 +279,7 @@ export function PrAutomationShot({ theme = 'light' }: ShotProps) {
               label="Create PR"
               icon={<GitHubLogo size={12} />}
               pressed={phase === 1}
-              onClick={() => setPhase(1)}
+              onClick={() => takeOver(1)}
             />
           </Footer>
         </Card>
@@ -386,7 +386,7 @@ const diffLines = [
 export function GovernedPrShot({ theme = 'light' }: ShotProps) {
   // 0 blocked, 1 cursor on Approve, 2 approved, 3 merged
   const APPROVE = 2
-  const { ref, phase, setPhase } = useLoopPhase(3, {
+  const { ref, phase, takeOver } = useLoopPhase(3, {
     stepMs: 950,
     holdMs: 3000,
   })
@@ -514,7 +514,7 @@ export function GovernedPrShot({ theme = 'light' }: ShotProps) {
             doneLabel="Approved"
             label="Approve"
             pressed={phase === APPROVE}
-            onClick={() => setPhase(APPROVE)}
+            onClick={() => takeOver(APPROVE)}
           />
         </Footer>
       </Card>
@@ -543,7 +543,7 @@ const CURRENT_STEP = 1
  */
 export function DeployServiceShot({ theme = 'light' }: ShotProps) {
   // 0 folder empty, 1 folder set, 2 deploying, 3 healthy
-  const { ref, phase, setPhase } = useLoopPhase(3, { stepMs: 1000 })
+  const { ref, phase, takeOver } = useLoopPhase(3, { stepMs: 1000 })
   const folderSet = phase >= 1
   const deploying = phase >= 2
   const healthy = phase >= 3
@@ -624,7 +624,7 @@ export function DeployServiceShot({ theme = 'light' }: ShotProps) {
               doneLabel="Deployed"
               label="Deploy service"
               pressed={phase === 2}
-              onClick={() => setPhase(2)}
+              onClick={() => takeOver(2)}
             />
           )}
         </Footer>

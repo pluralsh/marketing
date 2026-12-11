@@ -288,7 +288,7 @@ const runs: {
 export function StackRunsShot({ theme = 'light' }: ShotProps) {
   // 0 planning, 1 pending approval, 2 approved (applying), 3 succeeded
   const APPROVE = 2
-  const { ref, phase, setPhase } = useLoopPhase(3, {
+  const { ref, phase, takeOver } = useLoopPhase(3, {
     stepMs: 1100,
     holdMs: 3000,
   })
@@ -411,7 +411,7 @@ export function StackRunsShot({ theme = 'light' }: ShotProps) {
               {phase >= 1 && (
                 <ApproveButton
                   approved={approved}
-                  onClick={() => setPhase(APPROVE)}
+                  onClick={() => takeOver(APPROVE)}
                 />
               )}
             </StatusRow>
@@ -607,7 +607,7 @@ export function StackPlanShot({ theme = 'dark' }: ShotProps) {
   const PLANNED = planLines.length
   const APPROVE = PLANNED + 1
   // 0..PLANNED lines stream in, APPROVE approved and applying, +1 succeeded
-  const { ref, phase, setPhase } = useLoopPhase(APPROVE + 1, {
+  const { ref, phase, takeOver } = useLoopPhase(APPROVE + 1, {
     stepMs: 520,
     holdMs: 3000,
   })
@@ -703,7 +703,7 @@ export function StackPlanShot({ theme = 'dark' }: ShotProps) {
           {planned && (
             <ApproveButton
               approved={approved}
-              onClick={() => setPhase(APPROVE)}
+              onClick={() => takeOver(APPROVE)}
             />
           )}
         </StatusRow>
