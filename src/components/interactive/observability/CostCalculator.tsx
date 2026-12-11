@@ -107,9 +107,10 @@ export function CostCalculator() {
       caption="Estimates for comparison only, using AWS us-east-1 on-demand prices and Datadog list prices with an annual commitment. They exclude engineering time, Datadog Flex Logs, and committed-use discounts."
     >
       {/* Inputs left, costs right whenever the frame has room for both, so
-          dragging a slider shows its effect beside it. */}
+          dragging a slider shows its effect beside it. The inputs take one
+          third, so their edge lines up with the breakdown's first column. */}
       <div className="@container">
-        <div className="grid @2xl:grid-cols-[minmax(240px,300px)_1fr]">
+        <div className="grid @2xl:grid-cols-3">
           <div className="border-line flex flex-col gap-2.5 border-b p-5 @2xl:border-r @2xl:border-b-0">
             {FIELDS.map((f) => (
               <label
@@ -140,7 +141,7 @@ export function CostCalculator() {
 
           <div
             aria-live="polite"
-            className="flex min-w-0 flex-col justify-center gap-5 p-5"
+            className="flex min-w-0 flex-col justify-center gap-5 p-5 @2xl:col-span-2"
           >
             {results.map((r, i) => (
               <div key={r.name}>
@@ -183,40 +184,42 @@ export function CostCalculator() {
             ))}
           </div>
         </div>
-      </div>
 
-      <div className="border-line grid border-t md:grid-cols-3">
-        {results.map((r, i) => (
-          <div
-            key={r.name}
-            className={cn(
-              i > 0 && 'border-line border-t md:border-t-0 md:border-l'
-            )}
-          >
-            <div className="border-line flex items-center gap-2 border-b px-4 py-2.5 text-[14px] font-medium">
-              <VendorLogo name={r.name} />
-              {r.name}
+        <div className="border-line grid border-t @2xl:grid-cols-3">
+          {results.map((r, i) => (
+            <div
+              key={r.name}
+              className={cn(
+                i > 0 && 'border-line border-t @2xl:border-t-0 @2xl:border-l'
+              )}
+            >
+              <div className="border-line flex items-center gap-2 border-b px-4 py-2.5 text-[14px] font-medium">
+                <VendorLogo name={r.name} />
+                {r.name}
+              </div>
+              <table className="w-full border-collapse text-[12.5px]">
+                <tbody>
+                  {r.lines.map((l) => (
+                    <tr
+                      key={l.label}
+                      className="border-line border-b last:border-b-0"
+                    >
+                      <td className="px-4 py-2">
+                        <div className="text-ink">{l.label}</div>
+                        <div className="text-muted text-[11.5px]">
+                          {l.detail}
+                        </div>
+                      </td>
+                      <td className="text-ink px-4 py-2 text-right align-top font-mono tabular-nums">
+                        {usd(l.usd)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
-            <table className="w-full border-collapse text-[12.5px]">
-              <tbody>
-                {r.lines.map((l) => (
-                  <tr
-                    key={l.label}
-                    className="border-line border-b last:border-b-0"
-                  >
-                    <td className="px-4 py-2">
-                      <div className="text-ink">{l.label}</div>
-                      <div className="text-muted text-[11.5px]">{l.detail}</div>
-                    </td>
-                    <td className="text-ink px-4 py-2 text-right align-top font-mono tabular-nums">
-                      {usd(l.usd)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </DiagramFrame>
   )
