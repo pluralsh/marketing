@@ -6,7 +6,6 @@ import { motion, useInView, useReducedMotion } from 'motion/react'
 
 import {
   Chip,
-  Contours,
   radius,
   type ShotTheme,
   shotThemes,
@@ -93,19 +92,28 @@ export function ArchitectureCompare({
   const colors = pathColor[theme]
 
   return (
-    <figure className="m-0">
+    // Bleeds past the section gutter to the rails, like the page's other
+    // full-width bands: no stage, the two sides split by a hairline.
+    <figure className="-mx-gutter my-0">
       <div
         ref={ref}
         data-theme={theme}
         style={shotThemes[theme] as React.CSSProperties}
         className={cn(
-          'font-console @container relative overflow-hidden rounded-[16px] border border-(--s-stage-line) bg-(--s-stage) text-(--s-text)'
+          'font-console @container relative border-y text-(--s-text)',
+          ui.line,
+          'bg-(--s-card)'
         )}
       >
-        <Contours />
-        <div className="relative flex flex-col gap-4 p-[clamp(12px,3vw,32px)]">
+        <div className="relative flex flex-col">
           {/* Header: legend and signal picker */}
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div
+            className={cn(
+              'flex flex-wrap items-center justify-between gap-3 border-b py-3',
+              PAD,
+              ui.line
+            )}
+          >
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px]">
               {(['write', 'read'] as const).map((mode) => (
                 <span
@@ -152,7 +160,7 @@ export function ArchitectureCompare({
                     onClick={() => setProduct(o.value)}
                     className={cn(
                       'px-3 py-1 text-[12px] font-semibold transition-colors',
-                      radius.inner,
+                      INNER,
                       on
                         ? 'bg-(--s-card) text-(--s-text) shadow-[0_0_0_1px_var(--s-line-strong)]'
                         : cn(ui.xlight, 'hover:text-(--s-text)')
@@ -165,7 +173,7 @@ export function ArchitectureCompare({
             </div>
           </div>
 
-          <div className="grid items-start gap-3 @3xl:grid-cols-2">
+          <div className="grid @3xl:grid-cols-2">
             <Side
               side={cfg.ours}
               level={cfg.defaultLevel}
@@ -179,17 +187,24 @@ export function ArchitectureCompare({
               ours={false}
               colors={colors}
               live={inView && !reduced}
+              className={cn('border-t @3xl:border-t-0 @3xl:border-l', ui.line)}
             />
           </div>
         </div>
       </div>
-      <figcaption className="text-muted mt-3 text-[13px] leading-relaxed">
+      <figcaption className="text-muted px-gutter mt-3 text-[13px] leading-relaxed">
         Illustrative sizing at {sizing(product, cfg)}, from vendor capacity
         guides. Not benchmark results.
       </figcaption>
     </figure>
   )
 }
+
+/** Tiles, client cards and buttons: sharper than the shot kit's 6px. */
+const INNER = 'rounded-[3px]'
+
+/** Inner padding of the band and its two sides. */
+const PAD = 'px-[clamp(12px,2vw,24px)]'
 
 /* ── One side ─────────────────────────────────────────────────────────────
    Both sides use the same tiles, groups and spacing, so the difference in
@@ -204,12 +219,14 @@ function Side({
   ours,
   colors,
   live,
+  className,
 }: {
   side: ArchSide
   level: number
   ours: boolean
   colors: Record<Mode, string>
   live: boolean
+  className?: string
 }) {
   const node = (id: string) => side.nodes.find((n) => n.id === id)
   const tile = (id: string) => {
@@ -239,14 +256,7 @@ function Side({
   const rings = ring ? splitLabel(ring.label) : null
 
   return (
-    <section
-      className={cn(
-        'flex min-w-0 flex-col border p-3',
-        radius.card,
-        ui.card,
-        ours && 'border-[#747AF6]/60'
-      )}
-    >
+    <section className={cn('flex min-w-0 flex-col py-4', PAD, className)}>
       <header className="mb-3 flex min-w-0 flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
         <h3
           className={cn(
@@ -389,7 +399,7 @@ function Client({ node }: { node?: ArchNode }) {
     <div
       className={cn(
         'relative flex min-w-0 flex-col gap-1.5 border border-(--s-line-strong) bg-(--s-card) px-2.5 py-2',
-        radius.inner
+        INNER
       )}
     >
       <span className="flex items-center gap-2 text-[12px] font-semibold">
@@ -507,7 +517,7 @@ function Tile({
     <div
       className={cn(
         'relative flex min-w-0 flex-col gap-1.5 border px-2 py-1.5',
-        radius.inner,
+        INNER,
         ours
           ? 'border-[#747AF6]/50 bg-(--s-card) bg-[linear-gradient(rgb(116_122_246/0.07),rgb(116_122_246/0.07))]'
           : cn(ui.fill, ui.line),
