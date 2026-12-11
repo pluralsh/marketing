@@ -38,7 +38,7 @@ export default function DevboxesPage() {
   return (
     <>
       <PageHero
-        eyebrow="New in Plural · Devboxes"
+        eyebrow="New"
         title={
           <>
             Cloud coding environments for agents that{' '}
@@ -121,7 +121,7 @@ export default function DevboxesPage() {
       <Section className="flex flex-col gap-[clamp(48px,6vw,80px)]">
         <SectionHeading
           eyebrow="Features"
-          title="Everything an agent needs to ship"
+          title="A dev environment with the tools, context, and guardrails agents need"
         />
         <FeatureRow
           reverse
