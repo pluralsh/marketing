@@ -1,5 +1,5 @@
 import type { FeatureCell } from '@/components/sections/FeatureCells'
-import type { ContentShotId } from '@/components/product/shots/contentShots'
+import type { HomeShotId } from '@/components/product/shots/homeShots'
 
 export const pillars: FeatureCell[] = [
   {
@@ -22,7 +22,7 @@ export type UseCase = {
   body: string
   outcome: string
   /** Product snippet shown beside the copy. */
-  shot: ContentShotId
+  shot: HomeShotId
 }
 
 export const agentUseCases: UseCase[] = [
