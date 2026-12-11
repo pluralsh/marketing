@@ -371,8 +371,8 @@ function Side({
         </Shared>
 
         <Gap
-          write={ours ? 'Flush to S3' : 'Flush chunks'}
-          read={ours ? 'Read from S3' : 'Fetch chunks'}
+          write={ours ? 'Flush to S3' : 'Flush to storage'}
+          read={ours ? 'Read from S3' : 'Read from storage'}
         />
         <Shared
           label="Object storage"
