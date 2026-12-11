@@ -554,7 +554,7 @@ export function GlobalServiceShot({ theme = 'dark' }: { theme?: ShotTheme }) {
 export function PipelineShot({ theme = 'dark' }: { theme?: ShotTheme }) {
   // 0 waiting, 1 cursor on Approve, 2 approved, 3 promoting, 4 promoted
   const APPROVE = 2
-  const { ref, phase, setPhase } = useLoopPhase(4, {
+  const { ref, phase, takeOver } = useLoopPhase(4, {
     stepMs: 900,
     holdMs: 3000,
   })
@@ -619,7 +619,7 @@ export function PipelineShot({ theme = 'dark' }: { theme?: ShotTheme }) {
           </span>
           <button
             type="button"
-            onClick={() => setPhase(APPROVE)}
+            onClick={() => takeOver(APPROVE)}
             disabled={approved}
             className={cn(
               'inline-flex min-h-8 shrink-0 cursor-pointer items-center gap-1.5 px-3 text-[12px] font-semibold whitespace-nowrap transition-colors',

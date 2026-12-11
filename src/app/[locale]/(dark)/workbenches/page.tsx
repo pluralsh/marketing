@@ -5,6 +5,7 @@ import {
   PrApprovalSnippet,
   TriggerSnippet,
 } from '@/components/product/ConsoleSnippets'
+import { WorkbenchDesktop } from '@/components/product/shots/WorkbenchDesktop'
 import {
   AuditTrailShot,
   JobTraceShot,
@@ -102,8 +103,8 @@ export default function WorkbenchesPage() {
           aria-hidden="true"
           className="bg-accent/20 absolute inset-x-[15%] top-10 bottom-10 -z-10 blur-3xl"
         />
-        <div className="mx-auto max-w-[1080px]">
-          <PrApprovalSnippet theme="dark" />
+        <div className="mx-auto max-w-[1200px]">
+          <WorkbenchDesktop />
         </div>
       </div>
 
@@ -185,6 +186,17 @@ export default function WorkbenchesPage() {
         <div className="grid gap-3 md:grid-cols-2">
           <TriggerSnippet theme="dark" />
           <JobTraceShot theme="dark" />
+        </div>
+      </Section>
+
+      <Section className="flex flex-col gap-8">
+        <SectionHeading
+          eyebrow="From alert to PR"
+          title="An alert fires, a fix waits for review"
+          description="A workbench picks up the alert, finds the cause, and opens a PR. Nothing merges without you."
+        />
+        <div className="mx-auto w-full max-w-[1080px]">
+          <PrApprovalSnippet theme="dark" />
         </div>
       </Section>
 
