@@ -491,11 +491,12 @@ function Tile({
   const shown = Math.min(count, MAX_PODS)
   const stateful = node.tone === 'stateful'
   const cache = node.tone === 'cache'
+  const subs = node.sub ? splitLabel(node.sub).items : []
+  // "×3 pools" splits the pod count, so it joins the count: "×6, 3 pools".
+  const pools = subs.map((t) => t.match(/^×(\d+) pools?$/)?.[1]).find(Boolean)
   // Replication is on the line ("3 copies"), so it's not repeated here.
   const notes = [
-    ...(node.sub ? splitLabel(node.sub).items : []).filter(
-      (t) => !/^RF=/.test(t)
-    ),
+    ...subs.filter((t) => !/^RF=/.test(t) && !/^×\d+ pools?$/.test(t)),
     // Readers combine every writer's shard to answer a query.
     ...(node.id === 'readers' ? ['merges shards over gRPC'] : []),
     // Recent data is still only in the ingesters' memory.
@@ -548,6 +549,7 @@ function Tile({
             )}
           >
             {count > shown && '… '}×{count}
+            {pools && `, ${pools} pools`}
           </span>
         </div>
       )}
