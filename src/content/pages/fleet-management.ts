@@ -19,11 +19,7 @@ const fleetManagement = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      image: {
-        src: '/images/content/cluster-overview-f41ab8.svg',
-        width: 687,
-        height: 530,
-      },
+      shot: 'home-desktop',
     },
     {
       type: 'statement',
@@ -59,11 +55,7 @@ const fleetManagement = {
           href: '/contact#book-demo',
         },
       ],
-      image: {
-        src: '/images/content/solutions-accelerate-visual-69c6f9.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'clusters-table',
       layout: 'imageRight',
     },
     {
@@ -95,11 +87,7 @@ const fleetManagement = {
           href: '/products/iac-management',
         },
       ],
-      image: {
-        src: '/images/content/solutions-enable-visual-19bfb4.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'global-service',
       layout: 'imageLeft',
     },
     {
@@ -125,11 +113,7 @@ const fleetManagement = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/solutions-unify-visual-3845f6.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'insight-summary',
       layout: 'imageRight',
     },
     {
@@ -161,11 +145,7 @@ const fleetManagement = {
           href: '/products/upgrade-management',
         },
       ],
-      image: {
-        src: '/images/content/check-add-on-mutual-incompatibilities-b963c0.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'upgrade-plan',
       layout: 'imageLeft',
     },
     {

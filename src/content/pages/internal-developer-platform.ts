@@ -19,11 +19,7 @@ const internalDeveloperPlatform = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      image: {
-        src: '/images/content/terraform-stack-4a6394.svg',
-        width: 687,
-        height: 530,
-      },
+      shot: 'self-service-desktop',
     },
     {
       type: 'statement',
@@ -58,11 +54,7 @@ const internalDeveloperPlatform = {
           href: '/products/self-service-automations',
         },
       ],
-      image: {
-        src: '/images/content/solutions-accelerate-visual-69c6f9.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'deploy-service',
       layout: 'imageRight',
     },
     {
@@ -88,11 +80,7 @@ const internalDeveloperPlatform = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/notifications-f84f6b.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'global-service',
       layout: 'imageLeft',
     },
     {
@@ -118,11 +106,7 @@ const internalDeveloperPlatform = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/financial-services-f1d12f.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'permissions',
       layout: 'imageRight',
     },
     {
@@ -148,11 +132,7 @@ const internalDeveloperPlatform = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/clusters-with-violation-recommended-action-fe809e.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'ai-chat',
       layout: 'imageLeft',
     },
     {

@@ -19,11 +19,7 @@ const financialServices = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      image: {
-        src: '/images/content/financial-services-f1d12f.svg',
-        width: 687,
-        height: 530,
-      },
+      shot: 'home-desktop',
     },
     {
       type: 'statement',
@@ -52,11 +48,7 @@ const financialServices = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/fix-instance-type-from-aae9b2.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'clusters-table',
       layout: 'imageRight',
     },
     {
@@ -80,11 +72,7 @@ const financialServices = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/pull-based-architecture-fc0180.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'upgrade-plan',
       layout: 'imageLeft',
     },
     {
@@ -110,11 +98,7 @@ const financialServices = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/solutions-unify-visual-3845f6.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'insight-summary',
       layout: 'imageRight',
     },
     {
@@ -150,11 +134,7 @@ const financialServices = {
           href: '/products/platform-foundations',
         },
       ],
-      image: {
-        src: '/images/content/enhanced-security-5d7f94.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'policy-violations',
       layout: 'imageLeft',
     },
     {

@@ -18,11 +18,7 @@ const securityAndCompliance = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      image: {
-        src: '/images/content/terraform-stack-list-29d30a.svg',
-        width: 687,
-        height: 530,
-      },
+      shot: 'security-desktop',
     },
     {
       type: 'statement',
@@ -51,11 +47,7 @@ const securityAndCompliance = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/fix-instance-type-from-aae9b2.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'policy-fix',
       layout: 'imageRight',
     },
     {
@@ -87,11 +79,7 @@ const securityAndCompliance = {
           href: '/products/upgrade-management',
         },
       ],
-      image: {
-        src: '/images/content/api-deprecations-113b01.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'vulnerabilities',
       layout: 'imageLeft',
     },
     {
@@ -117,11 +105,7 @@ const securityAndCompliance = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/permissions-6aa496.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'permissions',
       layout: 'imageRight',
     },
     {

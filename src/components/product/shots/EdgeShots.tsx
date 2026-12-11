@@ -360,7 +360,7 @@ export function EdgeConnectivityShot({ theme }: ShotProps = {}) {
                       key={i}
                       style={{ flexGrow: share }}
                       className={cn(
-                        'rounded-full transition-colors duration-500',
+                        'rounded-[3px] transition-colors duration-500',
                         lit ? 'bg-(--s-success-line)' : 'bg-(--s-line-strong)'
                       )}
                     />

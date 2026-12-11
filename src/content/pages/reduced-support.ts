@@ -19,11 +19,7 @@ const reducedSupport = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      image: {
-        src: '/images/content/solutions-visual-e4842f.svg',
-        width: 687,
-        height: 530,
-      },
+      shot: 'ai-desktop',
     },
     {
       type: 'statement',
@@ -59,11 +55,7 @@ const reducedSupport = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/solutions-accelerate-visual-69c6f9.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'insight-summary',
       layout: 'imageRight',
     },
     {
@@ -95,11 +87,7 @@ const reducedSupport = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/solutions-enable-visual-19bfb4.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'pr-automation',
       layout: 'imageLeft',
     },
     {
@@ -133,11 +121,7 @@ const reducedSupport = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/solutions-unify-visual-3845f6.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'clusters-table',
       layout: 'imageRight',
     },
     {
@@ -165,11 +149,7 @@ const reducedSupport = {
           content: ['Built-in guardrails that prevent misconfigurations'],
         },
       ],
-      image: {
-        src: '/images/content/solutions-reduce-visual-5a7486.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'suggested-fix',
       layout: 'imageLeft',
     },
     {
@@ -203,11 +183,7 @@ const reducedSupport = {
           href: '/contact#book-demo',
         },
       ],
-      image: {
-        src: '/images/content/solutions-streamline-visual-2c0418.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'explain-with-ai',
       layout: 'imageRight',
     },
     {
