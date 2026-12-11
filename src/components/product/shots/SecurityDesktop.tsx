@@ -644,14 +644,21 @@ export function SecurityDesktop({
 
   const approve = () => {
     const ids = s.selected
-    act((p) => ({
-      ...p,
-      modal: false,
-      bulk: false,
-      selected: [],
-      expanded: null,
-      banner: { report: p.report, ids, done: false },
-    }))
+    act((p) => {
+      // A fix still in flight lands now, so a second approval can't drop it.
+      const pending = p.banner && !p.banner.done ? p.banner : null
+      return {
+        ...p,
+        modal: false,
+        bulk: false,
+        selected: [],
+        expanded: null,
+        fixed: pending
+          ? [...p.fixed, ...pending.ids.map((id) => fixKey(pending.report, id))]
+          : p.fixed,
+        banner: { report: p.report, ids, done: false },
+      }
+    })
   }
 
   // A fix in flight lands a moment later, whether autoplay or a visitor
