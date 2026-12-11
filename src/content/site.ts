@@ -19,21 +19,30 @@ export const URLS = {
   bookDemo: '/contact#book-demo',
   workbenchesAnnouncement:
     'https://www.plural.sh/blog/introducing-plural-workbenches-build-your-own-agents-for-devops/',
+  telemetryAnnouncement:
+    'https://www.plural.sh/blog/observability-built-for-the-agentic-era/',
 } as const
 
 export const announcement = {
   label: 'New:',
-  text: 'Workbenches are here. Build your own DevOps agents.',
-  href: '/workbenches',
+  text: 'Plural Telemetry: faster, lower-cost observability built for the agentic era',
+  href: URLS.telemetryAnnouncement,
 }
 
 export type NavItem = {
   title: string
-  description: string
-  href: string
+  /** One line under the title. Product items have one; solutions are
+      self-explanatory names under their group heading, so they don't. */
+  description?: string
   /** SVG path for the menu icon (24x24 grid). */
   icon?: string
-}
+  /** Recently launched: shows a "New" tag beside the title. */
+  isNew?: boolean
+} & (
+  | { href: string; comingSoon?: never }
+  /** Shown greyed out with a "Coming soon" tag until its page exists. */
+  | { href?: never; comingSoon: true }
+)
 
 export type NavMenu =
   | {
@@ -45,7 +54,12 @@ export type NavMenu =
   | {
       label: string
       kind: 'solutions'
-      columns: { heading: string; items: NavItem[] }[]
+      columns: {
+        heading: string
+        /** Spans two tracks and lays its items out in two columns. */
+        wide?: boolean
+        items: NavItem[]
+      }[]
       feature: { title: string; description: string; href: string }
     }
   | { label: string; kind: 'list'; items: NavItem[] }
@@ -67,12 +81,14 @@ export const navigation: NavMenu[] = [
           },
           {
             title: 'Devboxes',
+            isNew: true,
             description: 'Run coding agents in your own cloud',
             icon: 'M7 8l-4 4 4 4 M17 8l4 4-4 4 M14 4l-4 16',
             href: '/products/devboxes',
           },
           {
             title: 'Agent-Ready Observability',
+            isNew: true,
             description: 'Low-cost logs, metrics, and traces on S3',
             icon: 'M3 12h4l3-8 4 16 3-8h4',
             href: '/products/observability',
@@ -151,31 +167,68 @@ export const navigation: NavMenu[] = [
     kind: 'solutions',
     columns: [
       {
+        heading: 'By use case',
+        wide: true,
+        items: [
+          {
+            title: 'Agents for platform engineering',
+            icon: 'M5 8h14v11H5z M12 4v4 M9 13h.01 M15 13h.01 M9 16h6',
+            href: '/ai-for-platform-teams',
+          },
+          {
+            title: 'Kubernetes fleet management',
+            icon: 'M12 3l9 5-9 5-9-5z M3 13l9 5 9-5',
+            href: '/fleet-management',
+          },
+          {
+            title: 'Kubernetes upgrades',
+            icon: 'M12 19V5 M5 12l7-7 7 7',
+            href: '/accelerate-k8s-upgrades',
+          },
+          {
+            title: 'CVE remediation',
+            icon: 'M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z M9 12l2 2 4-4',
+            href: '/security-and-compliance',
+          },
+          {
+            title: 'Root cause analysis',
+            icon: 'M12 3v4 M12 17v4 M3 12h4 M17 12h4 M6 6l2.5 2.5 M15.5 15.5L18 18 M18 6l-2.5 2.5 M8.5 15.5L6 18',
+            href: '/products/ai-powered-platform',
+          },
+          {
+            title: 'Internal developer platform',
+            icon: 'M4 5h16v14H4z M4 9h16 M9 9v10',
+            href: '/internal-developer-platform',
+          },
+          {
+            title: 'Edge computing',
+            icon: 'M12 2v4 M12 18v4 M4.9 4.9l2.8 2.8 M16.3 16.3l2.8 2.8 M2 12h4 M18 12h4 M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z',
+            href: '/solutions/edge',
+          },
+          {
+            title: 'Cost management',
+            icon: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M15 9h-4.5a1.5 1.5 0 0 0 0 3h3a1.5 1.5 0 0 1 0 3H9 M12 7v2 M12 15v2',
+            href: '/kubernetes-cost-savings',
+          },
+        ],
+      },
+      {
         heading: 'By team',
         items: [
           {
             title: 'Platform engineering',
-            description: 'Multiply your platform team’s impact',
             icon: 'M12 3l9 5-9 5-9-5z M3 13l9 5 9-5',
             href: '/internal-developer-platform',
           },
           {
             title: 'DevOps & SRE',
-            description: 'Ship upgrades, not outages',
             icon: 'M3 12h4l3-8 4 16 3-8h4',
             href: '/solutions/devops-sre',
           },
           {
             title: 'Engineering leaders',
-            description: 'Unblock developers and cut infra cost',
             icon: 'M4 20V12 M10 20V6 M16 20v-4 M2 20h20',
             href: '/why-plural/developer-velocity',
-          },
-          {
-            title: 'Security & compliance',
-            description: 'Patch CVEs fast and prove compliance',
-            icon: 'M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z',
-            href: '/security-and-compliance',
           },
         ],
       },
@@ -183,26 +236,17 @@ export const navigation: NavMenu[] = [
         heading: 'By industry',
         items: [
           {
-            title: 'Edge computing',
-            description: 'Kubernetes where connectivity is intermittent',
-            icon: 'M12 2v4 M12 18v4 M4.9 4.9l2.8 2.8 M16.3 16.3l2.8 2.8 M2 12h4 M18 12h4 M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z',
-            href: '/solutions/edge',
-          },
-          {
             title: 'Financial services',
-            description: 'Governed, auditable change at scale',
             icon: 'M3 10h18 M5 10v8 M10 10v8 M14 10v8 M19 10v8 M3 21h18 M12 3l9 5H3z',
             href: '/financial-services',
           },
           {
             title: 'Healthcare',
-            description: 'Secure, compliant platforms for patient data',
             icon: 'M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11z',
             href: '/healthcare',
           },
           {
-            title: 'Retail',
-            description: 'Uptime and scale through peak demand',
+            title: 'Retail & QSR',
             icon: 'M4 7h16l-1.5 12h-13z M9 7V5a3 3 0 0 1 6 0v2',
             href: '/retail',
           },

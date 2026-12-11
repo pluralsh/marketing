@@ -1,6 +1,6 @@
 import { NextIntlClientProvider } from 'next-intl'
 import { getLocale, getMessages } from 'next-intl/server'
-import { JetBrains_Mono, Newsreader } from 'next/font/google'
+import { Inter, JetBrains_Mono, Newsreader } from 'next/font/google'
 import localFont from 'next/font/local'
 import Script from 'next/script'
 
@@ -47,6 +47,32 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ['400', '500'],
 })
 
+// Console fonts, used only inside product shots (see docs/product-shots.md).
+const inter = Inter({
+  variable: '--font-inter',
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  // Only product shots use these; don't make every page fetch them first.
+  preload: false,
+})
+
+const monumentSemiMono = localFont({
+  variable: '--font-monument-semi-mono',
+  src: [
+    {
+      path: '../MonumentSemiMono-Regular.woff',
+      weight: '400',
+      style: 'normal',
+    },
+    {
+      path: '../MonumentSemiMono-Medium.woff',
+      weight: '500',
+      style: 'normal',
+    },
+  ],
+  preload: false,
+})
+
 export default async function RootLayout({
   children,
 }: React.PropsWithChildren) {
@@ -60,7 +86,9 @@ export default async function RootLayout({
         'scroll-smooth',
         articulat.variable,
         newsreader.variable,
-        jetbrainsMono.variable
+        jetbrainsMono.variable,
+        inter.variable,
+        monumentSemiMono.variable
       )}
     >
       <body className="antialiased">
