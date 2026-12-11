@@ -55,6 +55,7 @@ export function NavMenuItem({
         aria-disabled="true"
         className={cn(
           'text-muted flex cursor-default items-start gap-3.5 rounded-xs p-3 opacity-60',
+          !item.description && 'items-center py-2',
           className
         )}
       >
