@@ -708,7 +708,8 @@ function JobRow({ job, cols }: { job: Job; cols: Cols }) {
   const chip = cn(
     'inline-flex h-[22px] shrink-0 items-center gap-1 border px-1.5 text-[11px] whitespace-nowrap',
     radius.chip,
-    ui.line
+    ui.line,
+    ui.fillTwo
   )
   return (
     <motion.li
@@ -738,13 +739,12 @@ function JobRow({ job, cols }: { job: Job; cols: Cols }) {
       )}
       {cols === 'full' && (
         <>
-          <span className="flex w-[22px] shrink-0 justify-center">
+          <span className="flex w-[26px] shrink-0 justify-center">
             {job.grade && (
               <span
                 className={cn(
-                  'flex size-[22px] items-center justify-center border text-[11px] font-semibold',
-                  radius.chip,
-                  'border-(--s-success-line) text-(--s-success)'
+                  chip,
+                  'font-console-mono justify-center px-1 text-(--s-success)'
                 )}
               >
                 {job.grade}
