@@ -56,14 +56,14 @@ export const agentUseCases: UseCase[] = [
   },
   {
     label: 'FinOps',
-    shot: 'stack-plan',
+    shot: 'cost-report',
     title: 'FinOps that pays for itself',
     body: 'Agents inventory cloud spend by cluster, run SQL against your billing tables, and open a Terraform PR with right-sizing changes. A generated dashboard shows the breakdown.',
     outcome: 'Savings land as reviewable code',
   },
   {
     label: 'Drift detection',
-    shot: 'job-trace',
+    shot: 'drift-check',
     title: 'Catch drift before it is an incident',
     body: 'Schedule jobs that routinely check for drift, misconfiguration, and silent failures, and fix them before they page anyone.',
     outcome: 'Fewer surprises in production',

@@ -4,8 +4,9 @@ import { motion } from 'motion/react'
 
 import { cn } from '@/utils/cn'
 
-import { PrOpenIcon } from '../consoleIcons'
+import { PrOpenIcon, StackIcon } from '../consoleIcons'
 import {
+  ClockIcon,
   GitHubLogo,
   LinearLogo,
   PagerDutyLogo,
@@ -639,6 +640,250 @@ export function ModelChoiceShot({ theme = 'dark' }: ShotProps) {
               </span>
             ))}
           </div>
+        </Card>
+      </SnippetStage>
+    </div>
+  )
+}
+
+/* ── Scheduled jobs (homepage use cases) ────────────────────────────────── */
+
+/** Clock and schedule line for a cron-triggered job. */
+function Schedule({ children }: React.PropsWithChildren) {
+  return (
+    <span className="flex items-center gap-1.5">
+      <ClockIcon size={11} />
+      <span className="truncate">{children}</span>
+    </span>
+  )
+}
+
+// Docs, Workbenches use cases: a weekly cron job queries billing tables
+// through the Cloud tool (SQL plus a calculator), flags anomalies against
+// the prior week and posts to Slack. Figures are illustrative.
+const spend = [
+  { cluster: 'prod-us-east', cost: '$4,820', share: 100, delta: '+3%' },
+  { cluster: 'prod-eu-west', cost: '$3,110', share: 65, delta: '−2%' },
+  {
+    cluster: 'staging-us',
+    cost: '$1,940',
+    share: 40,
+    delta: '+41%',
+    flag: 'Anomaly',
+  },
+  {
+    cluster: 'dev-sandbox',
+    cost: '$690',
+    share: 14,
+    delta: '0%',
+    flag: 'Idle 9d',
+  },
+]
+
+/** FinOps: the weekly cost report job, spend by cluster with flags. */
+export function CostReportShot({ theme = 'light' }: ShotProps) {
+  const { ref, phase } = useLoopPhase(spend.length + 1, { stepMs: 750 })
+  const done = phase > spend.length
+
+  return (
+    <div
+      aria-hidden="true"
+      className="h-full"
+    >
+      <SnippetStage
+        stageRef={ref}
+        theme={theme}
+        className="h-full"
+      >
+        <Card className="text-[12px]">
+          <CardHeader
+            icon={<AgentAvatar size={24} />}
+            title="Cost report"
+            sub={<Schedule>Mondays 09:00 UTC</Schedule>}
+            aside={
+              done ? (
+                <Chip tone="success">Done</Chip>
+              ) : (
+                <Chip tone="info">
+                  <Spinner /> Running
+                </Chip>
+              )
+            }
+          />
+          <div className="flex flex-col gap-2.5 px-4 py-3.5">
+            {spend.map((row, i) => {
+              const shown = phase > i
+              return (
+                <div
+                  key={row.cluster}
+                  className="flex flex-col gap-1.5"
+                >
+                  <div className="flex min-h-[18px] items-center gap-2">
+                    <span className={cn('min-w-0 flex-1 truncate', ui.light)}>
+                      {row.cluster}
+                    </span>
+                    {shown && (
+                      <>
+                        <span className="font-console-mono shrink-0 text-[11px]">
+                          {row.cost}
+                        </span>
+                        {row.flag ? (
+                          <Chip tone="warning">{row.flag}</Chip>
+                        ) : (
+                          <span
+                            className={cn(
+                              'font-console-mono w-[30px] shrink-0 text-right text-[11px]',
+                              ui.xlight
+                            )}
+                          >
+                            {row.delta}
+                          </span>
+                        )}
+                      </>
+                    )}
+                  </div>
+                  <span
+                    className={cn(
+                      'relative h-1 overflow-hidden rounded-[2px]',
+                      ui.fillTwo
+                    )}
+                  >
+                    <motion.span
+                      className={cn(
+                        'absolute inset-y-0 left-0 rounded-[2px]',
+                        row.flag ? 'bg-(--s-warning)' : 'bg-(--s-action)'
+                      )}
+                      initial={false}
+                      animate={{ width: shown ? `${row.share}%` : '0%' }}
+                      transition={{ duration: 0.45, ease: 'easeOut' }}
+                    />
+                  </span>
+                </div>
+              )
+            })}
+          </div>
+          <StatusFooter
+            icon={done ? <SlackLogo size={13} /> : <Spinner />}
+            status={
+              done ? 'Posted to #platform-costs' : 'Querying billing tables'
+            }
+            strong={done}
+          />
+        </Card>
+      </SnippetStage>
+    </div>
+  )
+}
+
+// Docs, coding agent: Stacks in Write mode detect drift in Terraform state
+// and open a PR to reconcile the IaC definition; the docs homepage shows it
+// as a cron job. Stack names, the change and PR #241 are illustrative.
+const driftStacks = [
+  { name: 'network-prod', drift: false },
+  { name: 'payments-db', drift: true },
+  { name: 'eks-prod', drift: false },
+]
+
+/** Drift detection: a scheduled check finds drift and opens a fix PR. */
+export function DriftCheckShot({ theme = 'light' }: ShotProps) {
+  const steps = driftStacks.length + 2 // stacks, the diff, the PR
+  const { ref, phase } = useLoopPhase(steps, { stepMs: 850 })
+  const diff = phase > driftStacks.length
+  const done = phase >= steps
+
+  return (
+    <div
+      aria-hidden="true"
+      className="h-full"
+    >
+      <SnippetStage
+        stageRef={ref}
+        theme={theme}
+        className="h-full"
+      >
+        <Card className="text-[12px]">
+          <CardHeader
+            icon={<AgentAvatar size={24} />}
+            title="Drift check"
+            sub={<Schedule>Every 30 min</Schedule>}
+            aside={
+              done ? (
+                <Chip tone="warning">1 drifted</Chip>
+              ) : (
+                <Chip tone="info">
+                  <Spinner /> Running
+                </Chip>
+              )
+            }
+          />
+          <div className="flex flex-col gap-2.5 px-4 py-3.5">
+            {driftStacks.map((stack, i) => {
+              const checked = phase > i
+              return (
+                <div key={stack.name}>
+                  <div className="flex items-center gap-2.5">
+                    <IconTile>
+                      <StackIcon size={12} />
+                    </IconTile>
+                    <span className="min-w-0 flex-1 truncate">
+                      {stack.name}
+                    </span>
+                    {checked ? (
+                      stack.drift ? (
+                        <Chip tone="warning">Drift found</Chip>
+                      ) : (
+                        <span
+                          className={cn(
+                            'flex items-center gap-1.5 text-[11.5px]',
+                            ui.xlight
+                          )}
+                        >
+                          <Check /> No drift
+                        </span>
+                      )
+                    ) : phase === i ? (
+                      <Spinner />
+                    ) : null}
+                  </div>
+                  {stack.drift && diff && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      transition={{ duration: 0.3 }}
+                      className={cn(
+                        'font-console-mono mt-2 overflow-hidden border px-2.5 py-2 text-[10.5px] leading-relaxed break-all',
+                        radius.inner,
+                        ui.line,
+                        ui.fill
+                      )}
+                    >
+                      <span className={cn('block', ui.xlight)}>
+                        aws_db_instance.payments
+                      </span>
+                      <span className="block text-(--s-danger)">
+                        - instance_class db.r6g.large
+                      </span>
+                      <span className="block text-(--s-success)">
+                        + instance_class db.r6g.xlarge
+                      </span>
+                    </motion.div>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+          <StatusFooter
+            icon={done ? <PrOpenIcon size={13} /> : <Spinner />}
+            status={
+              done
+                ? 'PR #241 opened'
+                : diff
+                  ? 'Opening a PR'
+                  : 'Checking stacks'
+            }
+            strong={done}
+            next={done ? 'Review' : undefined}
+          />
         </Card>
       </SnippetStage>
     </div>
