@@ -288,26 +288,35 @@ function Side({
         />
 
         <div className="grid grid-cols-2 items-start gap-2.5">
-          <Group
-            label="Write"
-            color={colors.write}
-          >
-            {ours ? (
-              tile('writers')
-            ) : (
-              <>
-                {tile('dist')}
-                <InnerGap label={replicas ? `${replicas} copies` : undefined} />
-                {tile('ing')}
-                {generator && (
-                  <>
-                    <InnerGap />
-                    {tile('gw')}
-                  </>
-                )}
-              </>
+          {/* Left column: Write, then (Grafana) the background jobs, which
+              fill the space beside the taller read group. */}
+          <div className="flex min-w-0 flex-col gap-5">
+            <Group
+              label="Write"
+              color={colors.write}
+            >
+              {ours ? (
+                tile('writers')
+              ) : (
+                <>
+                  {tile('dist')}
+                  <InnerGap
+                    label={replicas ? `${replicas} copies` : undefined}
+                  />
+                  {tile('ing')}
+                  {generator && (
+                    <>
+                      <InnerGap />
+                      {tile('gw')}
+                    </>
+                  )}
+                </>
+              )}
+            </Group>
+            {!ours && (
+              <Group label="Background">{stack(['compactor', 'extra'])}</Group>
             )}
-          </Group>
+          </div>
           <Group
             label="Read"
             color={colors.read}
@@ -350,18 +359,6 @@ function Side({
             </span>
           )}
         </Shared>
-
-        {!ours && (
-          <>
-            <Gap />
-            <Group label="Background">
-              <div className="grid grid-cols-2 gap-2.5">
-                {tile('compactor')}
-                {tile('extra')}
-              </div>
-            </Group>
-          </>
-        )}
 
         <Gap
           write={ours ? 'Flush to S3' : 'Flush chunks'}
@@ -524,7 +521,7 @@ function Tile({
         cache && 'border-dashed border-(--s-line-strong)'
       )}
     >
-      <div className="flex min-w-0 items-baseline justify-between gap-2">
+      <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
         <span className="font-console-mono flex min-w-0 items-center gap-1.5 text-[11.5px] [overflow-wrap:anywhere]">
           {stateful && (
             <DiskIcon
@@ -534,35 +531,35 @@ function Tile({
           )}
           {splitLabel(node.label).items.join(' + ')}
         </span>
-      </div>
-      {count > 0 && (
-        <div
-          className="flex flex-wrap items-center gap-[3px]"
-          aria-label={`${count} pods`}
-        >
-          {Array.from({ length: shown }, (_, i) => (
-            <motion.span
-              key={i}
-              initial={{ scale: 0, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: i * 0.012, duration: 0.2 }}
-              className="size-[7px] rounded-[2px]"
-              style={{
-                backgroundColor: ours ? '#747AF6' : 'var(--s-line-strong)',
-              }}
-            />
-          ))}
-          <span
-            className={cn(
-              'font-console-mono ml-1 text-[11px] leading-none tabular-nums',
-              ui.light
-            )}
+        {count > 0 && (
+          <div
+            className="flex flex-wrap items-center gap-[3px]"
+            aria-label={`${count} pods`}
           >
-            {count > shown && '… '}×{count}
-            {pools && `, ${pools} pools`}
-          </span>
-        </div>
-      )}
+            {Array.from({ length: shown }, (_, i) => (
+              <motion.span
+                key={i}
+                initial={{ scale: 0, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ delay: i * 0.012, duration: 0.2 }}
+                className="size-[7px] rounded-[2px]"
+                style={{
+                  backgroundColor: ours ? '#747AF6' : 'var(--s-line-strong)',
+                }}
+              />
+            ))}
+            <span
+              className={cn(
+                'font-console-mono ml-1 text-[11px] leading-none tabular-nums',
+                ui.light
+              )}
+            >
+              {count > shown && '… '}×{count}
+              {pools && `, ${pools} pools`}
+            </span>
+          </div>
+        )}
+      </div>
       {notes.length > 0 && (
         <p className={cn('m-0 text-[11px] leading-snug', ui.light)}>
           {notes.map((n, i) => (
