@@ -19,12 +19,14 @@ export const URLS = {
   bookDemo: '/contact#book-demo',
   workbenchesAnnouncement:
     'https://www.plural.sh/blog/introducing-plural-workbenches-build-your-own-agents-for-devops/',
+  telemetryAnnouncement:
+    'https://www.plural.sh/blog/observability-built-for-the-agentic-era/',
 } as const
 
 export const announcement = {
   label: 'New:',
-  text: 'Workbenches are here. Build your own DevOps agents.',
-  href: '/workbenches',
+  text: 'Plural Telemetry: faster, lower-cost observability built for the agentic era',
+  href: URLS.telemetryAnnouncement,
 }
 
 export type NavItem = {
@@ -34,6 +36,8 @@ export type NavItem = {
   description?: string
   /** SVG path for the menu icon (24x24 grid). */
   icon?: string
+  /** Recently launched: shows a "New" tag beside the title. */
+  isNew?: boolean
 } & (
   | { href: string; comingSoon?: never }
   /** Shown greyed out with a "Coming soon" tag until its page exists. */
@@ -77,6 +81,7 @@ export const navigation: NavMenu[] = [
           },
           {
             title: 'Devboxes',
+            isNew: true,
             description: 'Agents that clear your infra backlogs',
             icon: 'M7 8l-4 4 4 4 M17 8l4 4-4 4 M14 4l-4 16',
             href: '/products/devboxes',
@@ -124,6 +129,7 @@ export const navigation: NavMenu[] = [
           },
           {
             title: 'Plural Telemetry',
+            isNew: true,
             description: 'High-performance and low-cost observability',
             icon: 'M3 12h4l3-8 4 16 3-8h4',
             href: '/products/observability',
