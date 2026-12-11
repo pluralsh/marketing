@@ -78,7 +78,7 @@ radius, chips and fonts as every other shot, plus:
 Build new full-frame shots on `ConsoleWindow` (`shots/ConsoleWindow.tsx`): it
 gives the stage, the console's icon rail and breadcrumb, width tracking and the
 autoplay cursor (`useConsoleDemo`). The page body is yours. `HomeDesktop`,
-`UpgradeDesktop`, `ClustersDesktop`, `AiDesktop`, `SelfServiceDesktop`,
+`UpgradeDesktop`, `ClustersDesktop`, `AgentRunsDesktop`, `SelfServiceDesktop`,
 `StacksDesktop` and `SecurityDesktop` are built on it.
 
 ## Shots on data-driven pages
