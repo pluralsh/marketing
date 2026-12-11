@@ -199,10 +199,9 @@ export function ArchitectureCompare({
   )
 }
 
-/** Groups, shared rows and the signal picker; tiles nest inside at 3px. */
+/** One 6px radius for every box: groups, rows, cards, tiles, buttons. */
 const OUTER = 'rounded-[6px]'
-/** Tiles, client cards and buttons: sharper than the shot kit's 6px. */
-const INNER = 'rounded-[3px]'
+const INNER = OUTER
 
 /** Inner padding of the band and its two sides. */
 const PAD = 'px-[clamp(12px,2vw,24px)]'
