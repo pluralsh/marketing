@@ -4,7 +4,7 @@ import { useEffect, useId, useState } from 'react'
 
 import type { UseCase } from '@/content/home'
 
-import { ContentShot } from '@/components/product/shots/contentShots'
+import { HomeShot } from '@/components/product/shots/homeShots'
 import { ArrowLink } from '@/components/ui/Button'
 import { Kbd } from '@/components/ui/Kbd'
 import { URLS } from '@/content/site'
@@ -100,7 +100,7 @@ export function UseCaseTabs({ items }: { items: UseCase[] }) {
           </ArrowLink>
         </div>
         <div className="min-w-0">
-          <ContentShot
+          <HomeShot
             key={current.shot}
             id={current.shot}
             theme="light"
