@@ -1,197 +1,175 @@
 import type { Metadata } from 'next'
 
 import {
-  DevboxBrowserMock,
-  DevboxFleetMock,
-  DevboxSessionMock,
-  DevboxTerminalMock,
-  HarnessPickerMock,
-  SelfHostedDiagram,
-  WorkbenchContextMock,
-} from '@/components/product/DevboxMock'
+  DevboxDesktop,
+  SteerShot,
+} from '@/components/product/shots/DevboxDesktop'
+import {
+  DevboxAutonomyShot,
+  DevboxSessionShot,
+  DevboxTerminalShot,
+  HarnessPickerShot,
+  WorkbenchContextShot,
+} from '@/components/product/shots/DevboxesShots'
 import { CtaBand } from '@/components/sections/CtaBand'
 import { Faq } from '@/components/sections/Faq'
-import { FeatureCells } from '@/components/sections/FeatureCells'
 import { FeatureRow } from '@/components/sections/FeatureRow'
+import { LinkCards } from '@/components/sections/LinkCards'
 import { PageHero } from '@/components/sections/PageHero'
+import { ProblemList } from '@/components/sections/ProblemList'
 import { Accent, Section } from '@/components/sections/Section'
 import { SectionHeading } from '@/components/sections/SectionHeading'
-import { ArrowLink, ButtonLink } from '@/components/ui/Button'
-import { Icon } from '@/components/ui/Icon'
+import { ButtonLink } from '@/components/ui/Button'
 import {
-  autonomyPoints,
-  devboxAnchors,
   devboxFaq,
-  environmentCells,
+  devboxProblems,
+  devboxResources,
 } from '@/content/products/devboxes'
 import { URLS } from '@/content/site'
 import { pageMetadata } from '@/utils/metadata'
 
 export const metadata: Metadata = pageMetadata('/products/devboxes', {
-  title: 'Devboxes | Plural',
+  title: 'Devboxes: Cloud Coding Environments for AI Agents | Plural',
   description:
-    'Run coding agents in your own cloud. Sandboxed dev environments for Claude Code, Codex, OpenCode, and Pi that work in the background, on your subscription, with your infrastructure context built in.',
+    'Run coding agents like Claude Code, Codex, and OpenCode in sandboxed dev environments in your own cloud, with your infrastructure context built in. Get a demo.',
 })
 
 export default function DevboxesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Devboxes"
+        eyebrow="New"
         title={
           <>
-            Run coding agents in <Accent>your own cloud</Accent>
+            Cloud coding environments for agents that{' '}
+            <Accent>know your infra</Accent>
           </>
         }
-        description="Give every coding agent a full development environment in a sandboxed VM. Hand off work that takes hours, use the harness and subscription you already pay for, and keep it all on infrastructure you control."
+        description="Devboxes give your coding agents a workspace with your infra context built in. Work with them interactively, guiding their work as it happens, or let them run autonomously. Every Devbox runs sandboxed in your own clusters, under the governance and controls you already have in Plural."
         actions={
           <>
             <ButtonLink
               href={URLS.bookDemo}
               shortcut="B"
             >
-              Book a demo
+              Get a live demo
             </ButtonLink>
             <ButtonLink
-              href="/workbenches"
+              href={URLS.app}
               variant="secondary"
-              shortcut="W"
             >
-              Explore Workbenches
+              Try it yourself
             </ButtonLink>
           </>
         }
       />
       <div className="relative px-[clamp(12px,2vw,24px)] pb-16">
-        <div
-          aria-hidden="true"
-          className="bg-accent/15 absolute inset-x-[15%] top-10 bottom-10 -z-10 blur-3xl"
-        />
-        <DevboxSessionMock />
+        <DevboxDesktop theme="dark" />
       </div>
 
-      <section className="rule-top">
-        <FeatureCells
-          items={devboxAnchors}
-          minColumn="240px"
-          emphasis
-        />
-      </section>
-
-      <Section
-        id="environment"
-        className="flex flex-col gap-8"
-      >
+      <Section className="grid items-start gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
         <SectionHeading
-          eyebrow="Full dev environment"
-          title="A complete workstation for every agent"
-          description="Each Devbox is a working VM with Docker ready from the first boot. Agents build, run, and test their changes the way your engineers do, before a pull request ever reaches you."
+          eyebrow="The problem"
+          title="Today’s coding environments aren’t designed for platform work."
         />
-        <div className="grid gap-3 md:grid-cols-2">
-          <DevboxTerminalMock />
-          <DevboxBrowserMock />
-        </div>
-        <FeatureCells
-          items={environmentCells}
-          minColumn="240px"
-        />
+        <ProblemList items={devboxProblems} />
       </Section>
 
-      <Section
-        id="autonomy"
-        className="flex flex-col gap-[clamp(40px,5vw,64px)]"
-      >
+      <Section className="flex flex-col gap-[clamp(48px,6vw,80px)]">
         <SectionHeading
-          eyebrow="Work for hours without issue"
-          title="Safe autonomy"
-          description="Hand off a four-hour fuzz run, close your laptop, and come back to a pull request. You decide how often an agent stops to ask, from every action to never, and the sandbox keeps the work contained either way."
-        />
-        <FeatureRow media={<DevboxFleetMock />}>
-          {autonomyPoints.map((point) => (
-            <div
-              key={point.title}
-              className="flex gap-3.5"
-            >
-              <span className="border-line-strong bg-surface text-accent-ink flex size-9 shrink-0 items-center justify-center rounded-xs border">
-                <Icon
-                  path={point.icon}
-                  size={18}
-                />
-              </span>
-              <p className="m-0">
-                <strong className="text-ink font-medium">{point.title}</strong>{' '}
-                {point.body}
-              </p>
-            </div>
-          ))}
-        </FeatureRow>
-      </Section>
-
-      <Section
-        id="agents"
-        className="flex flex-col gap-[clamp(40px,5vw,64px)]"
-      >
-        <SectionHeading
-          eyebrow="Bring your own agent"
-          title="Your harness, your subscription"
-          description="Plural doesn’t lock you into its own agent or resell you tokens."
+          eyebrow="The Plural approach"
+          title={
+            <>
+              Devboxes give platform teams control over how agents work, where
+              they run, and how much they do <Accent>on their own</Accent>
+            </>
+          }
         />
         <FeatureRow
-          reverse
-          title="Pick a harness for each session"
-          media={<HarnessPickerMock />}
+          title="Get the work done exactly your way"
+          media={<SteerShot theme="light" />}
         >
           <p className="m-0">
-            Run Claude Code, Codex, OpenCode, Pi, or Gemini CLI, and switch when
-            a better one comes along.
+            Guide the agent in real time as it builds, tests, and investigates.
+            Give it new instructions mid-task, watch its progress, or take over
+            the terminal whenever you need.
           </p>
+        </FeatureRow>
+        <FeatureRow
+          reverse
+          title="Hand off long-running work with confidence"
+          media={<DevboxSessionShot theme="light" />}
+        >
           <p className="m-0">
-            Sign in with your Claude or ChatGPT subscription, or use your own
-            API keys. The credits you already pay for go wherever you want them.
+            Kick off work that runs for hours, close your laptop, and come back
+            to a pull request ready for review. Sandboxed environments keep
+            autonomous runs contained, while you stay in control.
+          </p>
+        </FeatureRow>
+        <FeatureRow
+          title="Use the agents you prefer, wherever your infra runs"
+          media={<HarnessPickerShot theme="light" />}
+        >
+          <p className="m-0">
+            Keep using the agents your team already relies on, like Claude Code,
+            Codex, OpenCode, and more. Run Devboxes on your own clusters across
+            any cloud, data center, or edge, or self-host the entire stack.
           </p>
         </FeatureRow>
       </Section>
 
       <Section
-        id="cloud"
+        id="features"
         className="flex flex-col gap-[clamp(48px,6vw,80px)]"
       >
         <SectionHeading
-          eyebrow="Bring your own cloud"
-          title="Your infrastructure, end to end"
-          description="Devboxes run on clusters you own, and they already understand everything running on them."
+          eyebrow="Features"
+          anchor="features"
+          title="A dev environment with the tools, context, and guardrails agents need"
         />
         <FeatureRow
-          title="Open source and fully self-hostable"
-          media={<SelfHostedDiagram />}
+          reverse
+          title="Give every agent a complete workstation"
+          media={<DevboxTerminalShot theme="dark" />}
         >
           <p className="m-0">
-            Devboxes run on Kubernetes and the CNCF project Agent Substrate, so
-            they work in any cloud, in your data center, or on edge hardware.
+            Docker is ready from first boot, alongside a multi-repo workspace,
+            terminal, and built-in browser. Agents build images, run Compose
+            stacks, and test changes before sending you a PR.
           </p>
+        </FeatureRow>
+        <FeatureRow
+          title="Connect agents to your infrastructure"
+          media={<WorkbenchContextShot theme="dark" />}
+        >
           <p className="m-0">
-            Like the rest of Plural, the whole stack can be self-hosted on your
-            own network, from the control plane to every cluster running
-            Devboxes.
+            Each Devbox inherits its Workbench’s observability, infrastructure,
+            and GitOps tools, so agents can query metrics, search logs, and
+            trace deployments back to the PRs behind them.
           </p>
         </FeatureRow>
         <FeatureRow
           reverse
-          title="Infrastructure context, built in"
-          media={<WorkbenchContextMock />}
+          title="Let agents work independently, within your guardrails"
+          media={<DevboxAutonomyShot theme="dark" />}
         >
           <p className="m-0">
-            Each Devbox inherits the observability, infrastructure, and GitOps
-            tools of its Workbench. From the first prompt, agents can query
-            metrics, search logs, and trace a deploy back to the pull request
-            that caused it.
+            Sessions run in isolated microVMs, with outbound access limited to
+            the hosts you allow. Workbench policies apply to every call an agent
+            makes, and you decide what they do alone and what needs your
+            approval.
           </p>
-          <p className="text-muted m-0">
-            There’s no MCP gateway to build, secure, or maintain.
-          </p>
-          <ArrowLink href="/workbenches">Learn about Workbenches</ArrowLink>
         </FeatureRow>
       </Section>
+
+      <section className="rule-top">
+        <SectionHeading
+          title="Go deeper"
+          size="lg"
+          className="px-gutter pt-section pb-10"
+        />
+        <LinkCards items={devboxResources} />
+      </section>
 
       <Faq items={devboxFaq} />
 
