@@ -4,12 +4,13 @@ import { useEffect, useId, useState } from 'react'
 
 import type { UseCase } from '@/content/home'
 
+import { HomeShot } from '@/components/product/shots/homeShots'
 import { ArrowLink } from '@/components/ui/Button'
 import { Kbd } from '@/components/ui/Kbd'
 import { URLS } from '@/content/site'
 import { cn } from '@/utils/cn'
 
-/** Vertical tablist of agent use cases with a run log for the selected one. */
+/** Vertical tablist of agent use cases with a product snippet for the selected one. */
 export function UseCaseTabs({ items }: { items: UseCase[] }) {
   const [active, setActive] = useState(0)
   const id = useId()
@@ -83,11 +84,14 @@ export function UseCaseTabs({ items }: { items: UseCase[] }) {
         id={`${id}-panel`}
         role="tabpanel"
         aria-labelledby={`${id}-tab-${active}`}
-        className="grid min-w-0 flex-[3_1_480px] grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] items-stretch gap-6"
+        className="flex min-w-0 flex-[3_1_480px] flex-col gap-6"
       >
-        <div className="flex flex-col gap-3.5 pt-1.5">
+        <div className="flex max-w-[640px] flex-col gap-3.5 pt-1.5">
           <h3 className="text-heading-md m-0">{current.title}</h3>
           <p className="text-body m-0">{current.body}</p>
+          <p className="text-accent-ink m-0 text-sm font-medium">
+            {current.outcome}
+          </p>
           <ArrowLink
             href={URLS.bookDemo}
             className="mt-2 self-start"
@@ -95,25 +99,12 @@ export function UseCaseTabs({ items }: { items: UseCase[] }) {
             See it in a demo
           </ArrowLink>
         </div>
-        <div className="bg-code text-code-text flex min-h-60 flex-col gap-2 rounded-sm p-5 font-mono text-[13px] leading-relaxed">
-          <div className="text-code-muted text-[11px]">{current.agent}</div>
-          {current.steps.map((step) => (
-            <div
-              key={step}
-              className="flex gap-2.5"
-            >
-              <span
-                aria-hidden="true"
-                className="text-syntax-green"
-              >
-                ✓
-              </span>
-              <span>{step}</span>
-            </div>
-          ))}
-          <div className="border-code-line text-syntax-violet mt-auto border-t pt-3">
-            → {current.outcome}
-          </div>
+        <div className="min-w-0">
+          <HomeShot
+            key={current.shot}
+            id={current.shot}
+            theme="light"
+          />
         </div>
       </div>
     </div>
