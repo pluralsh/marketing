@@ -57,6 +57,7 @@ import { AgentRunsDesktop } from './AgentRunsDesktop'
 import { SelfServiceDesktop } from './SelfServiceDesktop'
 import { StacksDesktop } from './StacksDesktop'
 import { SecurityDesktop } from './SecurityDesktop'
+import { JobTraceShot, PrReviewShot, SubagentsShot } from './WorkbenchesShots'
 
 /**
  * Product shots that data-driven pages (`src/content/pages`) can show in place
@@ -79,6 +80,9 @@ const contentShots = {
   'ai-chat': (theme) => <AiChatShot theme={theme} />,
   'secure-ai': (theme) => <SecureAiShot theme={theme} />,
   notifications: (theme) => <NotificationsShot theme={theme} />,
+  subagents: (theme) => <SubagentsShot theme={theme} />,
+  'job-trace': (theme) => <JobTraceShot theme={theme} />,
+  'pr-review': (theme) => <PrReviewShot theme={theme} />,
   vulnerabilities: (theme) => <VulnerabilitiesShot theme={theme} />,
   'upgrade-plan': (theme) => <UpgradePlanShot theme={theme} />,
   preflight: (theme) => <PreflightShot theme={theme} />,

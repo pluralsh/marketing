@@ -1,4 +1,5 @@
 import type { FeatureCell } from '@/components/sections/FeatureCells'
+import type { ContentShotId } from '@/components/product/shots/contentShots'
 
 export const pillars: FeatureCell[] = [
   {
@@ -17,89 +18,54 @@ export const pillars: FeatureCell[] = [
 
 export type UseCase = {
   label: string
-  agent: string
   title: string
   body: string
-  steps: string[]
   outcome: string
+  /** Product snippet shown beside the copy. */
+  shot: ContentShotId
 }
 
 export const agentUseCases: UseCase[] = [
   {
     label: 'Incident response',
-    agent: 'incident-responder',
+    shot: 'subagents',
     title: 'Root cause in minutes',
     body: 'An Alertmanager webhook fires. Subagents investigate observability and infrastructure in parallel, find the root cause against the live graph, and open a PR with the minimal fix.',
-    steps: [
-      'Receive alert from Alertmanager',
-      'Query metrics and logs',
-      'Read live infrastructure graph',
-      'Open PR with minimal fix',
-    ],
     outcome: 'A multi-hour escalation becomes a 15-minute review',
   },
   {
     label: 'Cluster upgrades',
-    agent: 'upgrade-planner',
+    shot: 'upgrade-plan',
     title: 'Cluster upgrades in an afternoon',
     body: 'Agents inventory the cluster estate, map component dependencies, plan rollout order across dev, staging, and prod, and open the PRs for the whole fleet.',
-    steps: [
-      'Inventory cluster estate',
-      'Map component dependencies',
-      'Plan rollout: dev → staging → prod',
-      'Open PRs across the fleet',
-    ],
     outcome: 'A three-month project becomes an afternoon of review',
   },
   {
     label: 'CVE remediation',
-    agent: 'cve-sweeper',
+    shot: 'vulnerabilities',
     title: 'Patch before you are on the call',
     body: 'A scheduled job scans the estate for known CVEs, prioritizes by exposure, and opens PRs for each affected service or stack.',
-    steps: [
-      'Scan estate on a schedule',
-      'Prioritize by exposure',
-      'Open PR per affected service',
-    ],
     outcome: 'Drain the security backlog without anyone’s calendar',
   },
   {
     label: 'Tickets to PRs',
-    agent: 'ticket-to-pr',
+    shot: 'pr-review',
     title: 'Turn tickets into pull requests',
     body: 'Pick up a ticket from Jira or Linear. The agent finds the right Terraform module, its downstream dependencies, and a safe path, then opens a PR linked to the ticket.',
-    steps: [
-      'Pick up ticket from Jira or Linear',
-      'Find Terraform module and dependencies',
-      'Plan a safe change',
-      'Open PR linked to the ticket',
-    ],
     outcome: 'The backlog stops being a graveyard',
   },
   {
     label: 'FinOps',
-    agent: 'finops',
+    shot: 'stack-plan',
     title: 'FinOps that pays for itself',
     body: 'Agents inventory cloud spend by cluster, run SQL against your billing tables, and open a Terraform PR with right-sizing changes. A generated dashboard shows the breakdown.',
-    steps: [
-      'Inventory spend by cluster',
-      'Query cloud billing tables',
-      'Open right-sizing Terraform PR',
-      'Render cost breakdown',
-    ],
     outcome: 'Savings land as reviewable code',
   },
   {
     label: 'Drift detection',
-    agent: 'drift-check',
+    shot: 'job-trace',
     title: 'Catch drift before it is an incident',
     body: 'Schedule jobs that routinely check for drift, misconfiguration, and silent failures, and fix them before they page anyone.',
-    steps: [
-      'Run on a schedule',
-      'Check drift and misconfiguration',
-      'Flag silent failures',
-      'Open fix PR',
-    ],
     outcome: 'Fewer surprises in production',
   },
 ]
