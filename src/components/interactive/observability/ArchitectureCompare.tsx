@@ -478,7 +478,7 @@ function Shared({
   )
 }
 
-/** One component: its name and a square per pod, ending in the count. */
+/** One component: its name, a square per pod ending in the count, then notes. */
 function Tile({
   node,
   count,
@@ -524,19 +524,6 @@ function Tile({
           {splitLabel(node.label).items.join(' + ')}
         </span>
       </div>
-      {notes.length > 0 && (
-        <div className="flex min-w-0 flex-wrap gap-1">
-          {notes.map((n) => (
-            <Chip
-              key={n}
-              tone={/WAL|PVC|head/.test(n) ? 'warning' : 'neutral'}
-              className="max-w-full shrink font-normal whitespace-normal"
-            >
-              {n}
-            </Chip>
-          ))}
-        </div>
-      )}
       {count > 0 && (
         <div
           className="flex flex-wrap items-center gap-[3px]"
@@ -563,6 +550,18 @@ function Tile({
             {count > shown && '… '}×{count}
           </span>
         </div>
+      )}
+      {notes.length > 0 && (
+        <p className={cn('m-0 text-[11px] leading-snug', ui.light)}>
+          {notes.map((n, i) => (
+            <Fragment key={n}>
+              {i > 0 && <span className={ui.xlight}> · </span>}
+              <span className={cn(/WAL|PVC|head/.test(n) && 'text-[#B07800]')}>
+                {n}
+              </span>
+            </Fragment>
+          ))}
+        </p>
       )}
     </div>
   )
