@@ -8,15 +8,18 @@ the product-shot system in
 
 Code lives in `src/components/product/`:
 
-| File                   | What it holds                                                                            |
-| ---------------------- | ---------------------------------------------------------------------------------------- |
-| `shotKit.tsx`          | Stage, card, chip, spinner, check, cursor, connector, theme tokens. Start here.          |
-| `contourPaths.ts`      | Contour lines for the stage background (copied from console#4566).                       |
-| `ConsoleSnippets.tsx`  | Animated, interactive shots (PR approval, upgrade prep, sentinels, triggers).            |
-| `AgentFlowPanels.tsx`  | Looping shots for "How it works" timelines (300px min, grow to fit).                     |
-| `BenefitShots.tsx`     | Static shots for benefit cards.                                                          |
-| `integrationLogos.tsx` | Logos from the design system: Linear, Slack, PagerDuty, clock, Prometheus, Loki, GitHub. |
-| `useLoopPhase.ts`      | Steps a shot through phases while it's on screen, then holds and loops.                  |
+| File                                 | What it holds                                                                            |
+| ------------------------------------ | ---------------------------------------------------------------------------------------- |
+| `shotKit.tsx`                        | Stage, card, chip, spinner, check, cursor, connector, theme tokens. Start here.          |
+| `contourPaths.ts`                    | Contour lines for the stage background (copied from console#4566).                       |
+| `ConsoleSnippets.tsx`                | Animated, interactive shots (PR approval, upgrade prep, sentinels, triggers).            |
+| `AgentFlowPanels.tsx`                | Looping shots for "How it works" timelines (300px min, grow to fit).                     |
+| `BenefitShots.tsx`                   | Static shots for benefit cards.                                                          |
+| `WindowShots.tsx`                    | Contained console-window shots for slides (stacks recommendation, upgrades).             |
+| `SocialCard.tsx` / `SocialCards.tsx` | Bold social and thumbnail template, and starter cards.                                   |
+| `ProductShotGallery.tsx`             | Every shot in both themes for the internal gallery and image exports.                    |
+| `integrationLogos.tsx`               | Logos from the design system: Linear, Slack, PagerDuty, clock, Prometheus, Loki, GitHub. |
+| `useLoopPhase.ts`                    | Steps a shot through phases while it's on screen, then holds and loops.                  |
 
 Page-level visuals that use the same kit live in `src/components/sections/`:
 
@@ -33,7 +36,8 @@ Page-level visuals that use the same kit live in `src/components/sections/`:
   and `Card`.
 - **No console window behind floating cards.** The cropped console frame
   (nav rail, top bar) competes with the cards and makes text hard to read. Only
-  use a window if the UI sits fully _inside_ it.
+  use a window if the UI sits fully _inside_ it (see
+  [Console window](#console-window)).
 - **Problem sections are text only.** Don't spend shots there; save the
   visuals for what Plural does.
 - **One idea per shot.** Cut everything that doesn't support the sentence next
@@ -52,6 +56,92 @@ Page-level visuals that use the same kit live in `src/components/sections/`:
   spinner while it runs, action-colored with `→` once it's ready). Example:
   "Root cause found · Opening PR" becomes "PR #232 opened · Review →". Use
   `StatusRow` in `AgentFlowPanels.tsx`. Don't use a chip for a next step.
+
+## Console window
+
+`ConsoleWindowStage` (in `shotKit.tsx`) is a cropped, simplified console
+window: a top bar with the Plural mark and breadcrumbs, a slim nav rail (home,
+deployments, stacks, cloud) with one `active` icon, and a dotted canvas. The
+window bleeds off the right and bottom edges.
+
+- **Use it for slides and contained UI only.** Everything sits fully inside
+  the canvas, in one column. Nothing floats over the frame, and it never sits
+  behind floating cards: use `SnippetStage` for those.
+- **Same kit inside.** Cards, chips, `Connector`, `actionButton`, the blue
+  `Cursor`, the radius scale and one theme per image all apply. No gradient
+  borders; `agentFrame` only on a card that is the agent.
+- **Pick the rail icon and breadcrumbs for the feature** (`active="stacks"`,
+  `breadcrumbs={['Stacks', 'checkout-api']}`).
+- **`slide`** fills a 16:10 box with square corners, for exports.
+
+Compositions live in `WindowShots.tsx`:
+
+- `StacksRecommendationShot`: a right-sizing recommendation becomes a values
+  change and a PR (stacks / IaC). The resource names, values and PR link are
+  illustrative, not demo data.
+- `UpgradeWindowShot`: the Upgrade Assistant card in the cluster's upgrades
+  view.
+
+## Gallery and image export
+
+`/internal/product-shots` renders every shot on its own, in both themes, with
+stable ids (`<shot>--<theme>`, plus `<shot>--slide--<theme>` for window
+shots). It's noindexed, not linked and not in the sitemap. Add `?static=1` to
+show each shot's finished state with no animation, so captures are
+deterministic. New shots go in `galleryShots` in `ProductShotGallery.tsx`.
+
+Export PNG and WebP images for slides, docs and decks:
+
+```bash
+npx playwright install chromium   # once
+npm run export:product-shots
+npm run export:product-shots -- --only window   # ids containing "window"
+```
+
+The script uses a dev server that already serves the gallery
+(`PRODUCT_SHOTS_URL`, default `http://localhost:3004`) or starts its own on a
+free port. It writes `product-shots/png/` and `product-shots/webp/` (gitignored)
+at 2x, dark and light, with transparent rounded corners, and 16:10 slide crops
+for window shots (2240×1400). Social cards go to `product-shots/social/` at 1x
+(see [Social and thumbnails](#social-and-thumbnails)).
+
+## Social and thumbnails
+
+Two image sets, for different jobs:
+
+- **Slides and site pages: the calm set.** Product shots and console-window
+  shots, which follow everything else in this doc.
+- **Blog heroes, YouTube, LinkedIn and link previews: the bold set.** `SocialCard` in
+  `SocialCard.tsx`, starter cards in `SocialCards.tsx`. Use it when the image
+  has to win attention in a feed or a video grid.
+
+| Format                     | Size      | `format`  | Export    |
+| -------------------------- | --------- | --------- | --------- |
+| YouTube thumbnail          | 1280×720  | `youtube` | PNG + JPG |
+| Blog hero                  | 1200×655  | `blog`    | PNG       |
+| LinkedIn / Open Graph card | 1200×630  | `og`      | PNG       |
+| LinkedIn square            | 1080×1080 | `square`  | PNG       |
+
+A card has a header strip (Plural logo, uppercase tag pill), a bordered panel
+with a blue mono kicker, a big mono headline and an optional visual (a shot
+inside `ShotVisual`, or `BigStats`), a bottom row of stat pills and a solid
+blue call-to-action pill, and an optional `speaker` slot for a talking head
+(a placeholder until you pass a photo).
+
+- **Bold is allowed here only.** The diagonal purple lines and the solid
+  `#99daff` pill belong to social cards, never to slide or page shots.
+- **YouTube thumbnails must read at small sizes:** 3–6 words of headline, at
+  least ~60px type at 1280 wide (the template uses 68px), and skip the bottom
+  row.
+- **No invented stats or customer names.** Use only numbers already on the
+  site or in a case study (the bank card uses $2M, ~30x, 95% and 88%).
+- **Fonts:** UI inside the shot keeps the console fonts. The kicker,
+  headline, stats and pills use JetBrains Mono (`font-mono`) and the tag pill
+  uses Inter, matching the Telemetry and Devboxes launch artwork the template
+  follows (the marketing design canvas).
+
+Cards appear under "Social and thumbnails" in the gallery and export at their
+exact pixel sizes to `product-shots/social/`.
 
 ## Themes
 
@@ -93,6 +183,7 @@ Shots use the console fonts, scoped to shots only:
   version numbers and cron strings only.
 
 Don't use the site fonts (Articulat, Newsreader, JetBrains Mono) inside a shot.
+Social cards are the one exception (see above).
 
 Sizes: 13px body, 12px secondary text and chips' neighbors, 11px chips and
 mono. Titles are 13px semibold.
