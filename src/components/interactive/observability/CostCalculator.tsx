@@ -144,14 +144,14 @@ export function CostCalculator() {
               <div className="mb-2 flex items-baseline gap-3">
                 <span
                   className={cn(
-                    'font-serif text-[19px]',
+                    'font-sans text-[16px] font-medium',
                     i === 0 ? 'text-accent-ink' : 'text-ink'
                   )}
                 >
                   {r.name}
                 </span>
                 <Leader />
-                <span className="font-serif text-[28px] leading-none tabular-nums">
+                <span className="font-sans text-[24px] leading-none font-medium tabular-nums">
                   {usd(r.total)}
                   <span className="text-muted ml-1 font-sans text-[13px]">
                     /mo
