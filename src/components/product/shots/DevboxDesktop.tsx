@@ -270,6 +270,8 @@ const transcripts: Record<string, Turn[]> = {
 
 const steerAsk = 'Also fuzz parseCurrency while you’re at it'
 
+const devUrl = 'localhost:8080/amounts?value=-0.00'
+
 /* ── State ────────────────────────────────────────────────────────────── */
 
 type Tab = 'terminal' | 'changes' | 'browser'
@@ -287,6 +289,11 @@ type DemoState = {
   main: 'chat' | Tab
   shell: string[]
   showDone: boolean
+  /** The steering reply is on its way (see the effect in DevboxDesktop). */
+  steering: boolean
+  /** Browser address bar and the page it's showing. */
+  url: string
+  page: string
 }
 
 const initial: DemoState = {
@@ -301,6 +308,9 @@ const initial: DemoState = {
   main: 'chat',
   shell: [],
   showDone: true,
+  steering: false,
+  url: devUrl,
+  page: devUrl,
 }
 
 const autonomyLevels = [
@@ -325,12 +335,12 @@ const script: Step[] = [
     ms: 1500,
     target: 'send',
     press: true,
-    apply: (s) => ({ ...s, draft: '', typing: true }),
+    apply: (s) => ({ ...s, draft: '', typing: true, steering: true }),
   },
   {
     ms: 1600,
     target: 'allow-once',
-    apply: (s) => ({ ...s, typing: false, steered: true }),
+    apply: (s) => ({ ...s, typing: false, steered: true, steering: false }),
   },
   { ms: 700, target: 'allow-once', press: true },
   {
@@ -431,6 +441,18 @@ export function DevboxDesktop({
     })
   }, [auto, step, s, width])
 
+  // Once a visitor has taken over, a steering reply in flight still lands,
+  // whether autoplay or the visitor sent the ask.
+  useEffect(() => {
+    if (auto || !s.steering) return
+    const timer = setTimeout(
+      () =>
+        setS((p) => ({ ...p, typing: false, steered: true, steering: false })),
+      1000
+    )
+    return () => clearTimeout(timer)
+  }, [auto, s.steering])
+
   /** Any real input takes over from autoplay. */
   const act = (change: (s: DemoState) => DemoState) => {
     setPinned(true)
@@ -442,11 +464,7 @@ export function DevboxDesktop({
     if (!t) return
     const id = s.session
     if (id === 'fuzz' && !s.steered && t === steerAsk) {
-      act((p) => ({ ...p, draft: '', typing: true }))
-      setTimeout(
-        () => setS((p) => ({ ...p, typing: false, steered: true })),
-        1000
-      )
+      act((p) => ({ ...p, draft: '', typing: true, steering: true }))
       return
     }
     act((p) => ({
@@ -487,6 +505,7 @@ export function DevboxDesktop({
       s={s}
       onTab={(tab) => act((p) => ({ ...p, tab, main: full ? p.main : tab }))}
       onCommand={(cmd) => act((p) => ({ ...p, shell: [...p.shell, cmd] }))}
+      onBrowser={(b) => act((p) => ({ ...p, ...b }))}
       onClose={full ? undefined : () => act((p) => ({ ...p, main: 'chat' }))}
     />
   )
@@ -894,11 +913,16 @@ function Chat({
     ...(s.extra[session.id] ?? []),
   ]
 
+  const reduced = useReducedMotion()
   const listRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const el = listRef.current
-    if (el) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
-  }, [turns.length, s.typing, s.session])
+    if (el)
+      el.scrollTo({
+        top: el.scrollHeight,
+        behavior: reduced ? 'instant' : 'smooth',
+      })
+  }, [turns.length, s.typing, s.session, reduced])
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
@@ -1220,11 +1244,13 @@ function SidePanel({
   s,
   onTab,
   onCommand,
+  onBrowser,
   onClose,
 }: {
   s: DemoState
   onTab: (tab: Tab) => void
   onCommand: (cmd: string) => void
+  onBrowser: (b: { url?: string; page?: string }) => void
   onClose?: () => void
 }) {
   const [cmd, setCmd] = useState('')
@@ -1390,7 +1416,13 @@ function SidePanel({
         </div>
       )}
 
-      {s.tab === 'browser' && <BrowserPane />}
+      {s.tab === 'browser' && (
+        <BrowserPane
+          url={s.url}
+          page={s.page}
+          onBrowser={onBrowser}
+        />
+      )}
     </div>
   )
 }
@@ -1466,8 +1498,6 @@ export function SteerShot({ theme = 'light' }: { theme?: ShotTheme }) {
 
 /* ── Browser: the Devbox's desktop, streamed ─────────────────────────── */
 
-const devUrl = 'localhost:8080/amounts?value=-0.00'
-
 /** The console's "Opening the browser" loader: a 3x3 grid of fading dots. */
 function DotsSpinner() {
   return (
@@ -1505,11 +1535,18 @@ function NavGlyph({ d }: { d: string }) {
   )
 }
 
-function BrowserPane() {
+/** Address and page live in the demo's state, so switching tabs keeps them. */
+function BrowserPane({
+  url,
+  page,
+  onBrowser,
+}: {
+  url: string
+  page: string
+  onBrowser: (b: { url?: string; page?: string }) => void
+}) {
   const reduced = useReducedMotion()
   const [loading, setLoading] = useState(!reduced)
-  const [url, setUrl] = useState(devUrl)
-  const [page, setPage] = useState(devUrl)
   const [reloads, setReloads] = useState(0)
 
   useEffect(() => {
@@ -1594,7 +1631,7 @@ function BrowserPane() {
               <form
                 onSubmit={(e) => {
                   e.preventDefault()
-                  setPage(url.trim())
+                  onBrowser({ page: url.trim() })
                 }}
                 className={cn(
                   'flex h-9 shrink-0 items-center gap-2.5 px-2.5',
@@ -1621,7 +1658,7 @@ function BrowserPane() {
                   <NavGlyph d="M8 7.5v3.5M8 5h.01M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Z" />
                   <input
                     value={url}
-                    onChange={(e) => setUrl(e.target.value)}
+                    onChange={(e) => onBrowser({ url: e.target.value })}
                     onFocus={(e) => e.target.select()}
                     aria-label="Address"
                     className="min-w-0 flex-1 bg-transparent text-[11.5px] text-(--s-text) outline-none"
