@@ -822,9 +822,20 @@ function DiskIcon({
   )
 }
 
-/** Each agent's own mark, where one exists (Simple Icons via react-icons). */
+/**
+ * Each agent's own mark, where one exists: Alloy from grafana/alloy, OTel and
+ * Fluent Bit from Simple Icons (react-icons). Promtail has none of its own.
+ */
 function AgentLogo({ name }: { name: string }) {
   if (/prometheus/i.test(name)) return <PrometheusLogo size={11} />
+  if (/alloy/i.test(name))
+    return (
+      <StackLogo
+        src="/images/logos/stack/alloy.svg"
+        alt=""
+        size={11}
+      />
+    )
   if (/otel|opentelemetry/i.test(name))
     return (
       <SiOpentelemetry
