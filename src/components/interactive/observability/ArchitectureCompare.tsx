@@ -6,7 +6,6 @@ import { motion, useInView, useReducedMotion } from 'motion/react'
 
 import {
   Chip,
-  radius,
   type ShotTheme,
   shotThemes,
   ui,
@@ -145,7 +144,7 @@ export function ArchitectureCompare({
               aria-label="Signal"
               className={cn(
                 'flex gap-0.5 border p-0.5',
-                radius.card,
+                OUTER,
                 ui.line,
                 ui.fill
               )}
@@ -200,6 +199,8 @@ export function ArchitectureCompare({
   )
 }
 
+/** Groups, shared rows and the signal picker; tiles nest inside at 3px. */
+const OUTER = 'rounded-[6px]'
 /** Tiles, client cards and buttons: sharper than the shot kit's 6px. */
 const INNER = 'rounded-[3px]'
 
@@ -441,7 +442,7 @@ function Group({
     <div
       className={cn(
         'relative flex min-w-0 flex-col border p-2 pt-1.5',
-        radius.card,
+        OUTER,
         !color && 'border-dashed border-(--s-line-strong)'
       )}
       style={
@@ -471,7 +472,7 @@ function Shared({
     <div
       className={cn(
         'relative flex min-w-0 flex-col gap-1.5 border px-2.5 py-2',
-        radius.card,
+        OUTER,
         ui.line,
         label === 'Object storage' ? ui.fillTwo : 'bg-(--s-card)'
       )}
