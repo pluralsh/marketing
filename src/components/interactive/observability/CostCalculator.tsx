@@ -111,7 +111,7 @@ export function CostCalculator() {
           third, so their edge lines up with the breakdown's first column. */}
       <div className="@container">
         <div className="grid @2xl:grid-cols-3">
-          <div className="border-line flex flex-col gap-2.5 border-b p-5 @2xl:border-r @2xl:border-b-0">
+          <div className="border-line flex flex-col gap-2.5 border-b p-5 @2xl:border-b-0">
             {FIELDS.map((f) => (
               <label
                 key={f.key}
@@ -141,7 +141,7 @@ export function CostCalculator() {
 
           <div
             aria-live="polite"
-            className="flex min-w-0 flex-col justify-center gap-5 p-5 @2xl:col-span-2"
+            className="border-line flex min-w-0 flex-col justify-center gap-5 p-5 @2xl:col-span-2 @2xl:border-l"
           >
             {results.map((r, i) => (
               <div key={r.name}>
