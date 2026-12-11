@@ -71,98 +71,87 @@ export const navigation: NavMenu[] = [
     kind: 'product',
     columns: [
       {
-        heading: 'Put agents to work',
+        heading: 'Products',
         items: [
           {
             title: 'Workbenches',
-            description: 'Build configurable, always-on agents',
+            description: 'Build-your-own agents for DevOps',
             icon: 'M4 5h16v14H4z M4 9h16 M9 9v10',
             href: '/workbenches',
           },
           {
             title: 'Devboxes',
             isNew: true,
-            description: 'Agents that clear your infra backlogs',
+            description: 'Run coding agents in your own cloud',
             icon: 'M7 8l-4 4 4 4 M17 8l4 4-4 4 M14 4l-4 16',
             href: '/products/devboxes',
           },
           {
-            title: 'Sentinels',
-            description: 'AI-assisted validation for infra changes',
-            icon: 'M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z M9 12l2 2 4-4',
-            href: '/products/sentinels',
-          },
-        ],
-      },
-      {
-        heading: 'Run the fleet',
-        items: [
-          {
-            title: 'Continuous deployment',
-            description: 'Deploy code and infra to any cluster',
-            icon: 'M4 12h14 M13 6l6 6-6 6',
-            href: '/products/continuous-deployment',
-          },
-          {
-            title: 'Stacks',
-            description: 'IaC management with GitOps',
-            icon: 'M4 4h16v16H4z M8 9l3 3-3 3 M13 15h3',
-            href: '/products/iac-management',
-          },
-          {
-            title: 'Upgrade autopilot',
-            description:
-              'Kubernetes upgrades with automated checks and safe rollouts',
-            icon: 'M12 19V5 M5 12l7-7 7 7',
-            href: '/products/upgrade-management',
-          },
-        ],
-      },
-      {
-        heading: 'See everything',
-        items: [
-          {
-            title: 'Kubernetes dashboard',
-            description: 'See every cluster and workload in one place',
-            icon: 'M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z',
-            comingSoon: true,
-          },
-          {
-            title: 'Plural Telemetry',
+            title: 'Agent-Ready Observability',
             isNew: true,
-            description: 'High-performance and low-cost observability',
+            description: 'Low-cost logs, metrics, and traces on S3',
             icon: 'M3 12h4l3-8 4 16 3-8h4',
             href: '/products/observability',
           },
           {
-            title: 'Cost management',
-            description: 'Track cost and efficiency across your fleet',
-            icon: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M15 9h-4.5a1.5 1.5 0 0 0 0 3h3a1.5 1.5 0 0 1 0 3H9 M12 7v2 M12 15v2',
-            comingSoon: true,
+            title: 'Fleet Scale GitOps',
+            description:
+              'Implement GitOps across IaC and K8s, even at thousand-cluster scale',
+            icon: 'M6 3v12 M18 9a3 3 0 1 0 0-6a3 3 0 1 0 0 6z M6 21a3 3 0 1 0 0-6a3 3 0 1 0 0 6z M18 9a9 9 0 0 1-9 9',
+            href: '/products/fleet-scale-gitops',
+          },
+          {
+            title: 'Sentinels',
+            description: 'Automated infrastructure validation',
+            icon: 'M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z M9 12l2 2 4-4',
+            href: '/products/sentinels',
+          },
+          {
+            title: 'Flows',
+            description: 'A command center for your microservices',
+            icon: 'M5 4a2 2 0 1 0 0 4a2 2 0 1 0 0-4z M19 16a2 2 0 1 0 0 4a2 2 0 1 0 0-4z M7 6h6a4 4 0 0 1 4 4v6',
+            href: '/products/flows',
           },
         ],
       },
       {
-        heading: 'Build & govern',
+        heading: 'Capabilities',
         items: [
           {
-            title: 'Flows',
-            description: 'Developer portal for Kubernetes',
-            icon: 'M5 4a2 2 0 1 0 0 4a2 2 0 1 0 0-4z M19 16a2 2 0 1 0 0 4a2 2 0 1 0 0-4z M7 6h6a4 4 0 0 1 4 4v6',
-            href: '/products/flows',
+            title: 'AI troubleshooting',
+            description: 'Root cause from live telemetry',
+            icon: 'M12 3v4 M12 17v4 M3 12h4 M17 12h4 M6 6l2.5 2.5 M15.5 15.5L18 18 M18 6l-2.5 2.5 M8.5 15.5L6 18',
+            href: '/products/ai-powered-platform',
           },
           {
-            title: 'Self-service',
-            description: 'Self-serve infra for developers',
+            title: 'Upgrade autopilot',
+            description: 'Automated Kubernetes upgrades',
+            icon: 'M12 19V5 M5 12l7-7 7 7',
+            href: '/products/upgrade-management',
+          },
+          {
+            title: 'Self-service automation',
+            description: 'PR-driven automations for your fleet',
             icon: 'M4 12a8 8 0 0 1 14-5.3 M20 12a8 8 0 0 1-14 5.3 M18 3v4h-4 M6 21v-4h4',
             href: '/products/self-service-automations',
           },
           {
-            title: 'Security & policy enforcement',
-            description:
-              'Set policies and guardrails for agent and infra changes',
-            icon: 'M6 11h12v10H6z M9 11V8a3 3 0 0 1 6 0v3',
-            comingSoon: true,
+            title: 'IaC management',
+            description: 'GitOps for Terraform, Pulumi, and Ansible',
+            icon: 'M4 4h16v16H4z M8 9l3 3-3 3 M13 15h3',
+            href: '/products/iac-management',
+          },
+          {
+            title: 'Continuous deployment',
+            description: 'Get code to clusters with ease',
+            icon: 'M4 12h14 M13 6l6 6-6 6',
+            href: '/products/continuous-deployment',
+          },
+          {
+            title: 'Platform foundations',
+            description: 'Enterprise-grade security and scale',
+            icon: 'M3 20h18 M5 20V10l7-5 7 5v10 M9 20v-6h6v6',
+            href: '/products/platform-foundations',
           },
         ],
       },
@@ -212,11 +201,6 @@ export const navigation: NavMenu[] = [
             href: '/internal-developer-platform',
           },
           {
-            title: 'Policy and guardrails',
-            icon: 'M6 11h12v10H6z M9 11V8a3 3 0 0 1 6 0v3',
-            comingSoon: true,
-          },
-          {
             title: 'Edge computing',
             icon: 'M12 2v4 M12 18v4 M4.9 4.9l2.8 2.8 M16.3 16.3l2.8 2.8 M2 12h4 M18 12h4 M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z',
             href: '/solutions/edge',
@@ -225,11 +209,6 @@ export const navigation: NavMenu[] = [
             title: 'Cost management',
             icon: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M15 9h-4.5a1.5 1.5 0 0 0 0 3h3a1.5 1.5 0 0 1 0 3H9 M12 7v2 M12 15v2',
             href: '/kubernetes-cost-savings',
-          },
-          {
-            title: 'Software AI factory',
-            icon: 'M3 21h18 M4 21V11l5 3V11l5 3V7h6v14',
-            comingSoon: true,
           },
         ],
       },
@@ -245,11 +224,6 @@ export const navigation: NavMenu[] = [
             title: 'DevOps & SRE',
             icon: 'M3 12h4l3-8 4 16 3-8h4',
             href: '/solutions/devops-sre',
-          },
-          {
-            title: 'Developers',
-            icon: 'M7 8l-4 4 4 4 M17 8l4 4-4 4 M14 4l-4 16',
-            comingSoon: true,
           },
           {
             title: 'Engineering leaders',
@@ -275,11 +249,6 @@ export const navigation: NavMenu[] = [
             title: 'Retail & QSR',
             icon: 'M4 7h16l-1.5 12h-13z M9 7V5a3 3 0 0 1 6 0v2',
             href: '/retail',
-          },
-          {
-            title: 'Telecom',
-            icon: 'M12 10v11 M8 21h8 M8.5 6.5a5 5 0 0 0 0 7 M15.5 6.5a5 5 0 0 1 0 7 M5.6 3.6a9 9 0 0 0 0 12.8 M18.4 3.6a9 9 0 0 1 0 12.8',
-            comingSoon: true,
           },
         ],
       },
