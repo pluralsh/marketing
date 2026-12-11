@@ -49,6 +49,8 @@ function curve(i: number, endX: number) {
 export function FleetFanout() {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once: true, amount: 0.3 })
+  // Entrances play once; the looping packets run only while on screen.
+  const onScreen = useInView(ref, { amount: 0 })
   const reduced = useReducedMotion()
   const show = inView || !!reduced
 
@@ -185,7 +187,7 @@ export function FleetFanout() {
                 }}
               />
               {/* Packets travel up a few lines: each agent pulls its state. */}
-              {show && !reduced && i % 3 === 0 && (
+              {show && onScreen && !reduced && i % 3 === 0 && (
                 <circle
                   r={2}
                   fill={accents[end.group % accents.length]}

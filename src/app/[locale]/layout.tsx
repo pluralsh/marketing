@@ -52,6 +52,8 @@ const inter = Inter({
   variable: '--font-inter',
   subsets: ['latin'],
   weight: ['400', '500', '600'],
+  // Only product shots use these; don't make every page fetch them first.
+  preload: false,
 })
 
 const monumentSemiMono = localFont({
@@ -68,6 +70,7 @@ const monumentSemiMono = localFont({
       style: 'normal',
     },
   ],
+  preload: false,
 })
 
 export default async function RootLayout({
