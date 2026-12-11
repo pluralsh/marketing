@@ -311,7 +311,8 @@ const autonomyLevels = [
 
 type Step = {
   ms: number
-  target?: string
+  /** data-demo ids to point at; the first one on screen wins. */
+  target?: string | string[]
   press?: boolean
   apply?: (s: DemoState) => DemoState
 }
@@ -337,19 +338,20 @@ const script: Step[] = [
     target: 'allow-once',
     apply: (s) => ({ ...s, answer: 'once' }),
   },
-  { ms: 900, target: 'tab-changes' },
+  // Narrow windows have no side panel: the chat's Changes button opens it.
+  { ms: 900, target: ['tab-changes', 'open-changes'] },
   {
     ms: 3200,
-    target: 'tab-changes',
+    target: ['tab-changes', 'open-changes'],
     press: true,
-    apply: (s) => ({ ...s, tab: 'changes' }),
+    apply: (s) => ({ ...s, tab: 'changes', main: 'changes' }),
   },
   { ms: 900, target: 'tab-browser' },
   {
     ms: 4600,
     target: 'tab-browser',
     press: true,
-    apply: (s) => ({ ...s, tab: 'browser' }),
+    apply: (s) => ({ ...s, tab: 'browser', main: 'browser' }),
   },
 ]
 
@@ -413,7 +415,10 @@ export function DevboxDesktop({
     if (!auto) return
     const win = winRef.current
     const target = script[step].target
-    const el = target && win?.querySelector(`[data-demo="${target}"]`)
+    const el = [target ?? []]
+      .flat()
+      .map((id) => win?.querySelector(`[data-demo="${id}"]`))
+      .find(Boolean)
     if (!win || !el) {
       setCursor(null)
       return
@@ -501,6 +506,10 @@ export function DevboxDesktop({
         ref={winRef}
         role="group"
         aria-label="Interactive Devboxes demo"
+        // Any real input inside the demo takes over from autoplay, including
+        // typing into the terminal or browser before anything is submitted.
+        onPointerDownCapture={() => setPinned(true)}
+        onKeyDownCapture={() => setPinned(true)}
         className={cn(
           'relative flex h-[620px] overflow-hidden border text-[13px] shadow-(--s-glow)',
           radius.card,
@@ -926,6 +935,7 @@ function Chat({
           )}
           <button
             type="button"
+            data-demo={full ? undefined : 'open-changes'}
             onClick={() => onPanel('changes')}
             className={cn(
               'flex items-center gap-1.5 border px-2 py-1 text-[12px]',
