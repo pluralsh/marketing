@@ -4,6 +4,7 @@ import type {
   RichText as RichTextContent,
 } from '@/content/types'
 
+import { HeadingAnchor } from '@/components/ui/HeadingAnchor'
 import { SmartLink } from '@/components/ui/SmartLink'
 import { cn } from '@/utils/cn'
 import { slugify } from '@/utils/strings'
@@ -72,13 +73,21 @@ export function RichText({ content, className }: RichTextProps) {
           }
           default: {
             const Tag = block.type
+            const id = headingId(block)
 
             return (
               <Tag
                 key={i}
-                id={headingId(block)}
+                id={id}
+                className={id ? 'group' : undefined}
               >
                 <Inline nodes={block.content} />
+                {id && (
+                  <HeadingAnchor
+                    id={id}
+                    label={plainText(block.content)}
+                  />
+                )}
               </Tag>
             )
           }
