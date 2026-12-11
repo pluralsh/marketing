@@ -124,6 +124,7 @@ export default function DevboxesPage() {
       >
         <SectionHeading
           eyebrow="Features"
+          anchor="features"
           title="A dev environment with the tools, context, and guardrails agents need"
         />
         <FeatureRow
