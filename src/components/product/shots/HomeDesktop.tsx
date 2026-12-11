@@ -279,13 +279,28 @@ export function HomeDesktop({
     act((p) => ({ ...p, upgrade: p.upgrade === f ? 'All' : f, health: 'All' }))
   const openCluster = (name: string, tab: FlyTab = 'overview') =>
     act((p) => ({ ...p, open: name, tab, priority: 'All' }))
-  const attempt = (name: string) => {
+  const attempt = (name: string) =>
     act((p) => ({ ...p, runs: { ...p.runs, [name]: 'running' } }))
-    setTimeout(
-      () => setS((p) => ({ ...p, runs: { ...p.runs, [name]: 'done' } })),
+
+  // Once a visitor has taken over, upgrades in flight still finish, whether
+  // the script or the visitor started them.
+  useEffect(() => {
+    if (demo.auto) return
+    const running = Object.keys(s.runs).filter((n) => s.runs[n] === 'running')
+    if (running.length === 0) return
+    const timer = setTimeout(
+      () =>
+        setS((p) => ({
+          ...p,
+          runs: {
+            ...p.runs,
+            ...Object.fromEntries(running.map((n) => [n, 'done' as const])),
+          },
+        })),
       2400
     )
-  }
+    return () => clearTimeout(timer)
+  }, [demo.auto, s.runs, setS])
 
   const chartH = full ? 150 : 104
   return (
