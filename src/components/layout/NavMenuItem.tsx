@@ -40,6 +40,11 @@ export function NavMenuItem({
               Coming soon
             </span>
           )}
+          {item.isNew && (
+            <span className="border-accent/40 text-accent-ink bg-accent-tint text-label rounded-xs border px-1.5 py-0.5 leading-none">
+              New
+            </span>
+          )}
         </span>
         {item.description && (
           <span className="text-muted text-sm">{item.description}</span>
