@@ -289,13 +289,20 @@ function Side({
           read="Query"
         />
 
-        <div className="grid grid-cols-2 items-start gap-2.5">
+        <div
+          className={cn(
+            'grid grid-cols-2 gap-2.5',
+            // Plural's single-tile groups line up; Grafana's keep their height.
+            ours ? 'items-stretch' : 'items-start'
+          )}
+        >
           {/* Left column: Write, then (Grafana) the background jobs, which
               fill the space beside the taller read group. */}
           <div className="flex min-w-0 flex-col gap-5">
             <Group
               label="Write"
               color={colors.write}
+              fill={ours}
             >
               {ours ? (
                 tile('writers')
@@ -322,6 +329,7 @@ function Side({
           <Group
             label="Read"
             color={colors.read}
+            fill={ours}
           >
             {ours
               ? tile('readers')
@@ -437,12 +445,19 @@ function Client({ node }: { node?: ArchNode }) {
 function Group({
   label,
   color,
+  fill,
   children,
-}: React.PropsWithChildren<{ label: string; color?: string }>) {
+}: React.PropsWithChildren<{
+  label: string
+  color?: string
+  /** Grow to the row's height, and let the tile inside grow with it. */
+  fill?: boolean
+}>) {
   return (
     <div
       className={cn(
         'relative flex min-w-0 flex-col border p-2 pt-1.5',
+        fill && 'flex-1 [&>div]:flex-1',
         OUTER,
         !color && 'border-dashed border-(--s-line-strong)'
       )}
