@@ -84,9 +84,9 @@ export function UseCaseTabs({ items }: { items: UseCase[] }) {
         id={`${id}-panel`}
         role="tabpanel"
         aria-labelledby={`${id}-tab-${active}`}
-        className="grid min-w-0 flex-[3_1_480px] grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] items-stretch gap-6"
+        className="flex min-w-0 flex-[3_1_480px] flex-col gap-6"
       >
-        <div className="flex flex-col gap-3.5 pt-1.5">
+        <div className="flex max-w-[640px] flex-col gap-3.5 pt-1.5">
           <h3 className="text-heading-md m-0">{current.title}</h3>
           <p className="text-body m-0">{current.body}</p>
           <p className="text-accent-ink m-0 text-sm font-medium">
