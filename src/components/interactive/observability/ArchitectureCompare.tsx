@@ -13,6 +13,8 @@ import {
 import { SiFluentbit, SiOpentelemetry } from 'react-icons/si'
 
 import { LokiLogo, PrometheusLogo } from '@/components/product/integrationLogos'
+
+import { PluralMark } from './vendorLogos'
 import { cn } from '@/utils/cn'
 
 import {
@@ -726,22 +728,7 @@ function StackLogo({
 
 /** The product's own mark next to each side's title. */
 function ProductLogo({ title }: { title: string }) {
-  if (title.startsWith('Plural'))
-    return (
-      // The Plural mark from the site logo, in console purple.
-      <svg
-        viewBox="0 7 64 64.5"
-        width={16}
-        height={16}
-        fill="#747AF6"
-        aria-hidden="true"
-        className="shrink-0"
-      >
-        <path d="M31.82 51.34a12.04 12.04 0 1 0 0-24.07 12.04 12.04 0 0 0 0 24.07Z" />
-        <path d="M20.06 71.31v-9.87h31.85c1.12 0 2.03-.92 2.03-2.05V7.31H64v59.92c0 4.08-4.3 4.08-4.3 4.08H20.06Z" />
-        <path d="M43.94 7.31v9.87H12.09c-1.12 0-2.03.92-2.03 2.05v52.08H0V11.39c0-4.08 4.3-4.08 4.3-4.08h39.64Z" />
-      </svg>
-    )
+  if (title.startsWith('Plural')) return <PluralMark />
   if (title.includes('Loki')) return <LokiLogo size={18} />
   if (title.includes('Tempo'))
     return (
