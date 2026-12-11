@@ -111,13 +111,14 @@ Two image sets, for different jobs:
 
 - **Slides and site pages: the calm set.** Product shots and console-window
   shots, which follow everything else in this doc.
-- **YouTube, LinkedIn and link previews: the bold set.** `SocialCard` in
+- **Blog heroes, YouTube, LinkedIn and link previews: the bold set.** `SocialCard` in
   `SocialCard.tsx`, starter cards in `SocialCards.tsx`. Use it when the image
   has to win attention in a feed or a video grid.
 
 | Format                     | Size      | `format`  | Export    |
 | -------------------------- | --------- | --------- | --------- |
 | YouTube thumbnail          | 1280×720  | `youtube` | PNG + JPG |
+| Blog hero                  | 1200×655  | `blog`    | PNG       |
 | LinkedIn / Open Graph card | 1200×630  | `og`      | PNG       |
 | LinkedIn square            | 1080×1080 | `square`  | PNG       |
 

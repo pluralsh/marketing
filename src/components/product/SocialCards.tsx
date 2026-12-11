@@ -1,8 +1,10 @@
 'use client'
 
 import { PrApprovalSnippet, UpgradePrepSnippet } from './ConsoleSnippets'
+import { GitHubLogo, LinearLogo } from './integrationLogos'
 import {
   BigStats,
+  FlowRows,
   ShotVisual,
   SocialCard,
   type SocialFormat,
@@ -94,7 +96,93 @@ function upgradeAssistant(format: SocialFormat) {
   )
 }
 
+/**
+ * Blog hero for "We built a CVE remediation agent with Plural Workbenches"
+ * (24 Nov 2026). Every detail is from the post: GitHub code scanning into
+ * Linear, an engineer's "plural implement this" comment, and plural-cli
+ * PR #792 (two CVEs, merged about 25 minutes after it opened).
+ */
+function cveRemediation(format: SocialFormat) {
+  return (
+    <SocialCard
+      format={format}
+      tag="Product update"
+      kicker="Plural Workbenches"
+      headline="We built a CVE remediation agent"
+      visualFlush
+      visual={
+        <FlowRows
+          rows={[
+            {
+              from: [
+                {
+                  logo: (
+                    <GitHubLogo
+                      size={24}
+                      className="text-[#f1f1fe]"
+                    />
+                  ),
+                  label: 'Code scanning',
+                },
+              ],
+              to: { title: 'Plural Workbench', stat: 'CVEs tracked in Linear' },
+            },
+            {
+              from: [
+                {
+                  logo: (
+                    <LinearLogo
+                      size={22}
+                      className="text-[#f1f1fe]"
+                    />
+                  ),
+                  label: 'Linear ticket',
+                },
+              ],
+              to: {
+                title: 'Plural coding agent',
+                stat: 'Tested fix, PR opened',
+              },
+            },
+            {
+              from: [
+                {
+                  logo: (
+                    <GitHubLogo
+                      size={24}
+                      className="text-[#f1f1fe]"
+                    />
+                  ),
+                  label: 'CI and review',
+                },
+              ],
+              to: { title: 'plural-cli #792', stat: 'Merged ~25 min later' },
+            },
+          ]}
+        />
+      }
+      pills={[
+        { label: '2 CVEs fixed in one PR', tone: 'stat' },
+        { label: 'You keep the merge' },
+      ]}
+      cta="Read the post"
+    />
+  )
+}
+
 export const socialCards: SocialCardEntry[] = [
+  {
+    id: 'social-cve-remediation--blog',
+    name: 'CVE remediation agent: blog hero',
+    format: 'blog',
+    render: () => cveRemediation('blog'),
+  },
+  {
+    id: 'social-cve-remediation--og',
+    name: 'CVE remediation agent: link card',
+    format: 'og',
+    render: () => cveRemediation('og'),
+  },
   {
     id: 'social-pr-approval--og',
     name: 'PR approval: link card',

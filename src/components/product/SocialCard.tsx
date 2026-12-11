@@ -3,6 +3,8 @@
 import { Logo } from '@/components/ui/Logo'
 import { cn } from '@/utils/cn'
 
+import { PluralMark } from './consoleIcons'
+
 /*
  * Social and thumbnail cards (YouTube, LinkedIn, Open Graph): the bold,
  * high-contrast template set, after the marketing team's Telemetry and
@@ -13,6 +15,7 @@ import { cn } from '@/utils/cn'
 
 export const socialFormats = {
   youtube: { width: 1280, height: 720 },
+  blog: { width: 1200, height: 655 },
   og: { width: 1200, height: 630 },
   square: { width: 1080, height: 1080 },
 } as const
@@ -31,6 +34,18 @@ const layouts = {
     headline: 64,
     leading: 72,
     pill: 20,
+    stacked: false,
+  },
+  blog: {
+    x: 48,
+    bandTop: 32,
+    bandBottom: 44,
+    header: 118,
+    textColumn: 520,
+    kicker: 16,
+    headline: 40,
+    leading: 50,
+    pill: 19,
     stacked: false,
   },
   og: {
@@ -85,6 +100,8 @@ export type SocialCardProps = {
   headline: React.ReactNode
   /** Right column (or lower panel when square): a scaled shot or big stats. */
   visual?: React.ReactNode
+  /** Let the visual fill its pane edge to edge (e.g. `FlowRows`). */
+  visualFlush?: boolean
   /** Bottom row: stat pills, then the solid call-to-action pill. */
   pills?: SocialPill[]
   cta?: string
@@ -204,6 +221,93 @@ export function BigStats({
   )
 }
 
+export type FlowRow = {
+  /** Where the work comes from: tool logos in dark tiles, with labels. */
+  from: { logo: React.ReactNode; label: string }[]
+  /** What Plural turns it into, with a blue mono stat. */
+  to: { title: string; stat: string }
+}
+
+function Tile({ children }: React.PropsWithChildren) {
+  return (
+    <span
+      className="flex size-11 shrink-0 items-center justify-center rounded-[10px]"
+      style={{ background: social.bg }}
+    >
+      {children}
+    </span>
+  )
+}
+
+/**
+ * Rows of tool logos → arrow → a Plural result with a blue stat, as in the
+ * Telemetry launch hero. Use with `visualFlush`.
+ */
+export function FlowRows({ rows }: { rows: FlowRow[] }) {
+  return (
+    <div className="flex w-full flex-col">
+      {rows.map((row, i) => (
+        <div
+          key={row.to.title}
+          className="grid flex-1 grid-cols-[200px_52px_minmax(0,1fr)] items-center px-8"
+          style={{
+            borderTop: i > 0 ? `1px solid ${social.line}` : undefined,
+          }}
+        >
+          <span className="flex flex-col gap-2">
+            {row.from.map((item) => (
+              <span
+                key={item.label}
+                className="flex items-center gap-3.5 text-[19px] leading-tight"
+                style={{ color: social.light }}
+              >
+                <Tile>{item.logo}</Tile>
+                {item.label}
+              </span>
+            ))}
+          </span>
+          <svg
+            className="justify-self-center"
+            width="30"
+            height="30"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke={social.blue}
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 12h15M13 6l6 6-6 6" />
+          </svg>
+          <span className="flex items-center gap-3">
+            <Tile>
+              <PluralMark
+                size={24}
+                className="fill-[#f1f1fe]"
+              />
+            </Tile>
+            <span className="flex min-w-0 flex-col gap-1">
+              <span
+                className="text-[21px] leading-tight font-bold"
+                style={{ color: social.text }}
+              >
+                {row.to.title}
+              </span>
+              <span
+                className="font-mono text-[15px] leading-tight"
+                style={{ color: social.blue }}
+              >
+                {row.to.stat}
+              </span>
+            </span>
+          </span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 /**
  * Social card at its exact pixel size: diagonal lines under a translucent
  * band, a header strip (wordmark and tag pill), a bordered panel (mono
@@ -216,6 +320,7 @@ export function SocialCard({
   kicker,
   headline,
   visual,
+  visualFlush,
   pills = [],
   cta,
   speaker,
@@ -264,7 +369,10 @@ export function SocialCard({
         'relative isolate flex min-h-0 min-w-0 flex-1 overflow-hidden',
         l.stacked && 'justify-center'
       )}
-      style={{ background: social.panelAlt, padding: '32px 0 0 36px' }}
+      style={{
+        background: social.panelAlt,
+        padding: visualFlush ? 0 : '32px 0 0 36px',
+      }}
     >
       {visual}
     </div>
