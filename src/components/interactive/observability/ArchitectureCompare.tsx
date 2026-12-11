@@ -63,6 +63,15 @@ const PRODUCT_OPTIONS: { value: TelemetryProduct; label: string }[] = [
   { value: 'traces', label: 'Traces' },
 ]
 
+/** "5 TB/day", "8M active series", "100k spans/s": the load the pods are sized for. */
+function sizing(
+  product: TelemetryProduct,
+  cfg: { levels: string[]; defaultLevel: number; levelLabel: string }
+) {
+  const level = cfg.levels[cfg.defaultLevel]
+  return product === 'logs' ? level : `${level} ${cfg.levelLabel.toLowerCase()}`
+}
+
 /** "Alloy · OTel · Fluent Bit" becomes chips; a lead-in before ":" stays text. */
 function splitLabel(text: string) {
   const [lead, list] = text.includes(': ') ? text.split(': ') : [null, text]
@@ -108,6 +117,18 @@ export function ArchitectureCompare({
                   {mode === 'write' ? 'Write path' : 'Read path'}
                 </span>
               ))}
+              <span className={cn('flex items-center gap-2', ui.light)}>
+                <span className="size-[7px] rounded-[2px] bg-(--s-line-strong)" />
+                One pod
+              </span>
+              <span className={cn('flex items-center gap-1.5', ui.light)}>
+                <DiskIcon className="text-[#C98A00]" />
+                Data on local disk
+              </span>
+              <span className={cn('flex items-center gap-2', ui.light)}>
+                <span className="h-2.5 w-4 rounded-[3px] border border-dashed border-(--s-line-strong)" />
+                Cache
+              </span>
             </div>
             <div
               role="group"
@@ -161,8 +182,8 @@ export function ArchitectureCompare({
         </div>
       </div>
       <figcaption className="text-muted mt-3 text-[13px] leading-relaxed">
-        Illustrative sizing at {cfg.levels[cfg.defaultLevel]}, from vendor
-        capacity guides. Not benchmark results.
+        Illustrative sizing at {sizing(product, cfg)}, from vendor capacity
+        guides. Not benchmark results.
       </figcaption>
     </figure>
   )
@@ -338,8 +359,14 @@ function Side({
           label="Object storage"
           aside={<StorageProviders />}
         >
-          {ours && (
+          {ours ? (
             <div className="grid grid-cols-2 gap-2.5">{tile('slate')}</div>
+          ) : (
+            node('store')?.sub && (
+              <div className="flex flex-wrap gap-1">
+                <Chip className="font-normal">{node('store')?.sub}</Chip>
+              </div>
+            )
           )}
         </Shared>
       </div>
@@ -461,13 +488,16 @@ function Tile({
 }) {
   const shown = Math.min(count, MAX_PODS)
   const stateful = node.tone === 'stateful'
-  // Only the notes that carry the argument: where state lives.
+  const cache = node.tone === 'cache'
+  // Replication is on the line ("3 copies"), so it's not repeated here.
   const notes = [
-    ...(node.sub ? splitLabel(node.sub).items : []).filter((t) =>
-      /stateless|cache|WAL|PVC/i.test(t)
+    ...(node.sub ? splitLabel(node.sub).items : []).filter(
+      (t) => !/^RF=/.test(t)
     ),
+    // Readers combine every writer's shard to answer a query.
+    ...(node.id === 'readers' ? ['merges shards over gRPC'] : []),
     // Recent data is still only in the ingesters' memory.
-    ...(node.id === 'querier' ? ['Also reads ingesters'] : []),
+    ...(node.id === 'querier' ? ['also reads ingesters'] : []),
   ]
 
   return (
@@ -477,11 +507,18 @@ function Tile({
         radius.inner,
         ours
           ? 'border-[#747AF6]/50 bg-(--s-card) bg-[linear-gradient(rgb(116_122_246/0.07),rgb(116_122_246/0.07))]'
-          : cn(ui.fill, ui.line)
+          : cn(ui.fill, ui.line),
+        cache && 'border-dashed border-(--s-line-strong)'
       )}
     >
       <div className="flex min-w-0 items-baseline justify-between gap-2">
-        <span className="font-console-mono min-w-0 text-[11.5px] [overflow-wrap:anywhere]">
+        <span className="font-console-mono flex min-w-0 items-center gap-1.5 text-[11.5px] [overflow-wrap:anywhere]">
+          {stateful && (
+            <DiskIcon
+              className="shrink-0 text-[#C98A00]"
+              title="Keeps data on local disk"
+            />
+          )}
           {splitLabel(node.label).items.join(' + ')}
         </span>
         {count > 0 && (
@@ -500,8 +537,8 @@ function Tile({
           {notes.map((n) => (
             <Chip
               key={n}
-              tone={/WAL|PVC/.test(n) ? 'warning' : 'neutral'}
-              className="font-normal"
+              tone={/WAL|PVC|head/.test(n) ? 'warning' : 'neutral'}
+              className="max-w-full shrink font-normal whitespace-normal"
             >
               {n}
             </Chip>
@@ -543,7 +580,7 @@ function Tile({
 }
 
 const lineLabel =
-  'absolute top-1/2 -translate-y-1/2 text-[11px] whitespace-nowrap'
+  'absolute top-1/2 max-w-[calc(25%-14px)] -translate-y-1/2 text-[11px] leading-tight'
 // Lane centers: the two lanes are grid-cols-2 with a 10px gap.
 const WRITE_X = 'left-[calc((100%-10px)/4+8px)]'
 const READ_X = 'left-[calc(75%+2.5px+8px)]'
@@ -565,7 +602,13 @@ function InnerGap({ label }: { label?: string }) {
   return (
     <div className="relative h-5">
       {label && (
-        <span className={cn(lineLabel, 'left-[calc(50%+8px)]', ui.xlight)}>
+        <span
+          className={cn(
+            lineLabel,
+            'left-[calc(50%+8px)] max-w-[calc(50%-12px)]',
+            ui.xlight
+          )}
+        >
           {label}
         </span>
       )}
@@ -740,5 +783,39 @@ function StorageProviders() {
         />
       ))}
     </span>
+  )
+}
+
+/** A small disk: the component keeps data on a local volume. */
+function DiskIcon({
+  className,
+  title,
+}: {
+  className?: string
+  title?: string
+}) {
+  return (
+    <svg
+      viewBox="0 0 12 12"
+      width={11}
+      height={11}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.3}
+      className={className}
+      role={title ? 'img' : undefined}
+      aria-label={title}
+      aria-hidden={title ? undefined : true}
+    >
+      {title && <title>{title}</title>}
+      <ellipse
+        cx="6"
+        cy="3"
+        rx="4.5"
+        ry="1.8"
+      />
+      <path d="M1.5 3v6c0 1 2 1.8 4.5 1.8s4.5-.8 4.5-1.8V3" />
+      <path d="M1.5 6c0 1 2 1.8 4.5 1.8s4.5-.8 4.5-1.8" />
+    </svg>
   )
 }
