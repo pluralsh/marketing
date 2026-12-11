@@ -12,6 +12,7 @@ import {
   shotThemes,
   ui,
 } from '@/components/product/shotKit'
+import { LokiLogo, PrometheusLogo } from '@/components/product/integrationLogos'
 import { cn } from '@/utils/cn'
 
 import {
@@ -209,6 +210,8 @@ function Side({
       ))
 
   const replicas = node('ing')?.sub?.match(/RF=(\d)/)?.[1]
+  // Tempo's metrics-generator is fed by the distributors: a write component.
+  const generator = node('gw')?.label.startsWith('metrics-gen') ?? false
   const ring = node('ring') ?? node('control')
   const rings = ring ? splitLabel(ring.label) : null
 
@@ -224,10 +227,11 @@ function Side({
       <header className="mb-3 flex min-w-0 flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
         <h3
           className={cn(
-            'm-0 text-[15px] font-semibold',
+            'm-0 flex items-center gap-2 text-[15px] font-semibold',
             ours && 'text-[#747AF6]'
           )}
         >
+          <ProductLogo title={side.title} />
           {side.title}
         </h3>
         <span className={cn('text-[12px]', ui.xlight)}>
@@ -262,6 +266,12 @@ function Side({
                 {tile('dist')}
                 <InnerGap label={replicas ? `${replicas} copies` : undefined} />
                 {tile('ing')}
+                {generator && (
+                  <>
+                    <InnerGap />
+                    {tile('gw')}
+                  </>
+                )}
               </>
             )}
           </Group>
@@ -271,7 +281,11 @@ function Side({
           >
             {ours
               ? tile('readers')
-              : stack(['fe', 'sched', 'querier', 'gw', 'cache'])}
+              : stack(
+                  generator
+                    ? ['fe', 'sched', 'querier', 'cache']
+                    : ['fe', 'sched', 'querier', 'gw', 'cache']
+                )}
           </Group>
         </div>
         <Gap />
@@ -292,7 +306,15 @@ function Side({
               ))}
             </div>
           ) : (
-            <span className="text-[12px] font-semibold">{ring?.label}</span>
+            <span className="flex items-center gap-2 text-[12px] font-semibold">
+              {/kubernetes/i.test(ring?.label ?? '') && (
+                <StackLogo
+                  src="/images/logos/stack/kubernetes.svg"
+                  alt=""
+                />
+              )}
+              {ring?.label}
+            </span>
           )}
         </Shared>
 
@@ -312,7 +334,10 @@ function Side({
           write={ours ? 'Flush to S3' : 'Flush chunks'}
           read={ours ? 'Read from S3' : 'Fetch chunks'}
         />
-        <Shared label="Object storage">
+        <Shared
+          label="Object storage"
+          aside={<StorageProviders />}
+        >
           {ours && (
             <div className="grid grid-cols-2 gap-2.5">{tile('slate')}</div>
           )}
@@ -338,18 +363,33 @@ function Client({ node }: { node?: ArchNode }) {
         radius.inner
       )}
     >
-      <span className="text-[12px] font-semibold">{node.label}</span>
-      {node.sub && (
-        <div className="flex min-w-0 flex-wrap gap-1">
-          {splitLabel(node.sub).items.map((item) => (
-            <Chip
-              key={item}
-              className="font-normal"
-            >
-              {item}
-            </Chip>
-          ))}
-        </div>
+      <span className="flex items-center gap-2 text-[12px] font-semibold">
+        {node.id === 'grafana' && (
+          <StackLogo
+            src="/images/logos/stack/grafana.svg"
+            alt=""
+          />
+        )}
+        {node.label}
+      </span>
+      {node.id === 'grafana' ? (
+        <span className={cn('text-[11px]', ui.xlight)}>
+          Dashboards and Explore
+        </span>
+      ) : (
+        node.sub && (
+          <div className="flex min-w-0 flex-wrap gap-1">
+            {splitLabel(node.sub).items.map((item) => (
+              <Chip
+                key={item}
+                className="font-normal"
+              >
+                {/prometheus/i.test(item) && <PrometheusLogo size={11} />}
+                {item}
+              </Chip>
+            ))}
+          </div>
+        )
       )}
     </div>
   )
@@ -388,8 +428,9 @@ function Group({
 /** A row both paths pass through: coordination, storage. */
 function Shared({
   label,
+  aside,
   children,
-}: React.PropsWithChildren<{ label: string }>) {
+}: React.PropsWithChildren<{ label: string; aside?: React.ReactNode }>) {
   return (
     <div
       className={cn(
@@ -399,7 +440,10 @@ function Shared({
         label === 'Object storage' ? ui.fillTwo : 'bg-(--s-card)'
       )}
     >
-      <span className={cn(groupLabel, ui.xlight)}>{label}</span>
+      <div className="flex items-center justify-between gap-2">
+        <span className={cn(groupLabel, ui.xlight)}>{label}</span>
+        {aside}
+      </div>
       {children}
     </div>
   )
@@ -418,9 +462,13 @@ function Tile({
   const shown = Math.min(count, MAX_PODS)
   const stateful = node.tone === 'stateful'
   // Only the notes that carry the argument: where state lives.
-  const notes = (node.sub ? splitLabel(node.sub).items : []).filter((t) =>
-    /stateless|cache|WAL|PVC/i.test(t)
-  )
+  const notes = [
+    ...(node.sub ? splitLabel(node.sub).items : []).filter((t) =>
+      /stateless|cache|WAL|PVC/i.test(t)
+    ),
+    // Recent data is still only in the ingesters' memory.
+    ...(node.id === 'querier' ? ['Also reads ingesters'] : []),
+  ]
 
   return (
     <div
@@ -434,7 +482,7 @@ function Tile({
     >
       <div className="flex min-w-0 items-baseline justify-between gap-2">
         <span className="font-console-mono min-w-0 text-[11.5px] [overflow-wrap:anywhere]">
-          {node.label}
+          {splitLabel(node.label).items.join(' + ')}
         </span>
         {count > 0 && (
           <span
@@ -594,21 +642,103 @@ function Stats({ items }: { items: { label: string; value: string }[] }) {
       {items.map((s) => (
         <div
           key={s.label}
-          className="flex min-w-0 flex-col-reverse"
+          className="flex min-w-0 flex-col"
         >
           <dt
             className={cn(
-              'text-[11px] leading-tight first-letter:uppercase',
+              'order-2 text-[11px] leading-tight first-letter:uppercase',
               ui.xlight
             )}
           >
             {s.label}
           </dt>
-          <dd className="m-0 text-[15px] font-semibold tabular-nums">
+          <dd className="order-1 m-0 text-[15px] font-semibold tabular-nums">
             {s.value}
           </dd>
         </div>
       ))}
     </dl>
+  )
+}
+
+/* ── Logos ────────────────────────────────────────────────────────────── */
+
+function StackLogo({
+  src,
+  alt,
+  size = 14,
+}: {
+  src: string
+  alt: string
+  size?: number
+}) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- tiny static SVG
+    <img
+      src={src}
+      alt={alt}
+      width={size}
+      height={size}
+      className="shrink-0"
+    />
+  )
+}
+
+/** The product's own mark next to each side's title. */
+function ProductLogo({ title }: { title: string }) {
+  if (title.startsWith('Plural'))
+    return (
+      // The Plural mark from the site logo, in console purple.
+      <svg
+        viewBox="0 7 64 64.5"
+        width={16}
+        height={16}
+        fill="#747AF6"
+        aria-hidden="true"
+        className="shrink-0"
+      >
+        <path d="M31.82 51.34a12.04 12.04 0 1 0 0-24.07 12.04 12.04 0 0 0 0 24.07Z" />
+        <path d="M20.06 71.31v-9.87h31.85c1.12 0 2.03-.92 2.03-2.05V7.31H64v59.92c0 4.08-4.3 4.08-4.3 4.08H20.06Z" />
+        <path d="M43.94 7.31v9.87H12.09c-1.12 0-2.03.92-2.03 2.05v52.08H0V11.39c0-4.08 4.3-4.08 4.3-4.08h39.64Z" />
+      </svg>
+    )
+  if (title.includes('Loki')) return <LokiLogo size={18} />
+  if (title.includes('Tempo'))
+    return (
+      <StackLogo
+        src="/images/logos/stack/tempo.svg"
+        alt=""
+        size={18}
+      />
+    )
+  return (
+    <StackLogo
+      src="/images/logos/stack/grafana.svg"
+      alt=""
+      size={18}
+    />
+  )
+}
+
+/** Any S3-compatible store: AWS, Google Cloud, Azure. */
+function StorageProviders() {
+  return (
+    <span
+      className="flex items-center gap-1.5"
+      title="Amazon S3, Google Cloud Storage or Azure Blob Storage"
+    >
+      {[
+        ['/images/clouds/aws-icon-dark.png', 'Amazon S3'],
+        ['/images/clouds/gcp-icon.png', 'Google Cloud Storage'],
+        ['/images/clouds/azure-icon.png', 'Azure Blob Storage'],
+      ].map(([src, alt]) => (
+        <StackLogo
+          key={src}
+          src={src}
+          alt={alt}
+          size={14}
+        />
+      ))}
+    </span>
   )
 }
