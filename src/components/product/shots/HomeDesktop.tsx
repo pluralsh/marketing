@@ -521,24 +521,70 @@ function FilterCards({
 }
 
 /* ── Health scores heatmap ─────────────────────────────────────────────
-   Follows the console's treemap (one color per score band, worst first,
-   worse clusters getting more room) on one even grid, so rows and columns
-   line up across every band. Each band fills whole columns; its worst
-   clusters take any spare cells, so they show larger. */
+   The console's nivo treemap: one rectangle split into flush tiles with
+   hairline dividers, worse scores getting more room, and a legend row
+   under it. Laid out squarified so tiles stay close to square. */
 
-const CELL_GAP = 2
+/** Added to every tile's weight; higher evens out tile sizes. */
+const HEALTHY_FLOOR = 22
 
-/** Rows that keep cells closest to square for these band sizes. */
-function rowsFor(sizes: number[], w: number, h: number) {
-  let best = { rows: 1, cols: sizes.length, fit: Infinity }
-  for (let rows = 1; rows <= 6; rows++) {
-    const cols = sizes.reduce((sum, n) => sum + Math.ceil(n / rows), 0)
-    const cw = (w - CELL_GAP * (cols - 1)) / cols
-    const ch = (h - CELL_GAP * (rows - 1)) / rows
-    const fit = Math.abs(Math.log(cw / ch))
-    if (cw > 0 && fit < best.fit) best = { rows, cols, fit }
+type Tile = { id: string; x: number; y: number; w: number; h: number }
+
+function squarify(
+  items: { id: string; v: number }[],
+  box: Omit<Tile, 'id'>
+): Tile[] {
+  const out: Tile[] = []
+  const total = items.reduce((sum, i) => sum + i.v, 0)
+  if (!total) return out
+  const scale = (box.w * box.h) / total
+  let rest = items.map((i) => ({ id: i.id, a: i.v * scale }))
+  let { x, y, w, h } = box
+  const worst = (row: { a: number }[], side: number) => {
+    const sum = row.reduce((t, r) => t + r.a, 0)
+    const max = Math.max(...row.map((r) => r.a))
+    const min = Math.min(...row.map((r) => r.a))
+    return Math.max(
+      (side * side * max) / (sum * sum),
+      (sum * sum) / (side * side * min)
+    )
   }
-  return best
+  while (rest.length) {
+    const side = Math.min(w, h)
+    let row = [rest[0]]
+    let k = 1
+    while (
+      k < rest.length &&
+      worst([...row, rest[k]], side) <= worst(row, side)
+    ) {
+      row = [...row, rest[k]]
+      k++
+    }
+    rest = rest.slice(k)
+    const sum = row.reduce((t, r) => t + r.a, 0)
+    if (w >= h) {
+      // A column on the left.
+      const cw = rest.length ? sum / h : w
+      row.reduce((cy, r) => {
+        const rh = (r.a / sum) * h
+        out.push({ id: r.id, x, y: cy, w: cw, h: rh })
+        return cy + rh
+      }, y)
+      x += cw
+      w -= cw
+    } else {
+      // A row along the top.
+      const rh = rest.length ? sum / w : h
+      row.reduce((cx, r) => {
+        const rw = (r.a / sum) * w
+        out.push({ id: r.id, x: cx, y, w: rw, h: rh })
+        return cx + rw
+      }, x)
+      y += rh
+      h -= rh
+    }
+  }
+  return out
 }
 
 function Heatmap({
@@ -562,72 +608,69 @@ function Heatmap({
     return () => ro.disconnect()
   }, [])
 
-  const bands = healthFilters
-    .toReversed()
-    .map((band) =>
-      items
-        .filter((c) => healthBucket(c.score) === band)
-        .toSorted((a, b) => a.score - b.score)
-    )
-    .filter((list) => list.length)
-  const { rows, cols } = rowsFor(
-    bands.map((b) => b.length),
-    width || 1,
-    height
-  )
-  // Spread each band's spare cells over its worst clusters, one row each.
-  const cells = bands.flatMap((list) => {
-    let spare = Math.ceil(list.length / rows) * rows - list.length
-    return list.map((c) => {
-      // Worst first; a cell can only grow down while its column has room.
-      const extra = spare > 0 && rows > 1 ? 1 : 0
-      spare -= extra
-      return { c, span: 1 + extra }
-    })
-  })
-  const cellW = (width - CELL_GAP * (cols - 1)) / cols
+  const sorted = items
+    // Worse scores get more room, as in the console, with a floor so
+    // healthy clusters stay readable tiles rather than slivers.
+    .map((c) => ({ id: c.name, v: 101 - c.score + HEALTHY_FLOOR }))
+    .toSorted((a, b) => b.v - a.v)
+  const tiles = width
+    ? squarify(sorted, { x: 0, y: 0, w: width, h: height })
+    : []
+  const byName = new Map(items.map((c) => [c.name, c]))
 
   return (
     <div
       ref={ref}
-      className="grid w-full min-w-0"
-      style={{
-        height,
-        gap: CELL_GAP,
-        gridAutoFlow: 'column',
-        gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`,
-        gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
-      }}
+      className={cn('relative w-full min-w-0 overflow-hidden', radius.inner)}
+      style={{ height }}
     >
-      {width > 0 &&
-        cells.map(({ c, span }) => {
-          const labeled = cellW >= c.name.length * 5.6 + 8
-          return (
-            <button
-              key={c.name}
-              type="button"
-              title={`${c.name}: ${c.score}`}
-              aria-label={`${c.name}, health score ${c.score}`}
-              onClick={() => onOpen(c.name)}
-              className={cn(
-                'flex min-w-0 items-center justify-center overflow-hidden rounded-[3px] transition-[filter] hover:brightness-110',
-                selected === c.name &&
-                  'outline-2 -outline-offset-2 outline-(--s-text)'
-              )}
-              style={{
-                gridRow: span > 1 ? `span ${span}` : undefined,
-                backgroundColor: healthColor[healthBucket(c.score)],
-                color: 'rgb(14 16 21 / 0.8)',
-              }}
-            >
-              {labeled && (
-                <span className="truncate px-1 text-[10px] leading-none">
-                  {c.name}
-                </span>
-              )}
-            </button>
-          )
-        })}
+      {tiles.map((t) => {
+        const c = byName.get(t.id)!
+        const long = Math.max(t.w, t.h)
+        const short = Math.min(t.w, t.h)
+        const vertical = t.h > t.w
+        const labeled = short >= 16 && long >= c.name.length * 6 + 12
+        return (
+          <button
+            key={t.id}
+            type="button"
+            title={`${c.name}: ${c.score}`}
+            aria-label={`${c.name}, health score ${c.score}`}
+            onClick={() => onOpen(c.name)}
+            className={cn(
+              'absolute flex items-center justify-center overflow-hidden transition-[filter] hover:brightness-110',
+              selected === c.name &&
+                'z-1 outline-2 -outline-offset-2 outline-(--s-text)'
+            )}
+            style={{
+              left: t.x,
+              top: t.y,
+              width: t.w,
+              height: t.h,
+              backgroundColor: healthColor[healthBucket(c.score)],
+              boxShadow: 'inset 0 0 0 0.5px rgb(14 16 21 / 0.55)',
+              color: 'rgb(14 16 21 / 0.8)',
+            }}
+          >
+            {labeled && (
+              <span
+                className="truncate px-1 text-[10px] leading-none whitespace-nowrap"
+                style={
+                  vertical
+                    ? {
+                        writingMode: 'vertical-rl',
+                        transform: 'rotate(180deg)',
+                        maxHeight: t.h,
+                      }
+                    : { maxWidth: t.w }
+                }
+              >
+                {c.name}
+              </span>
+            )}
+          </button>
+        )
+      })}
     </div>
   )
 }
