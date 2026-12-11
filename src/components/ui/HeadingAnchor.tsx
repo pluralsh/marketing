@@ -56,8 +56,9 @@ export function HeadingAnchor({
       onClick={onClick}
       aria-label={`Copy link to ${label}`}
       className={cn(
-        'text-muted hover:text-ink ml-[0.3em] inline-flex align-middle no-underline opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100',
-        copied && 'text-accent-ink opacity-100',
+        // `!` so prose link styles (accent color, underline) don't win.
+        'text-muted! hover:text-ink! ml-[0.3em] inline-flex align-middle no-underline! opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100',
+        copied && 'text-accent-ink! opacity-100',
         className
       )}
     >
