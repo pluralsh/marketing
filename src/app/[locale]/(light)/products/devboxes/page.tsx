@@ -70,7 +70,7 @@ export default function DevboxesPage() {
       <Section className="grid items-start gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
         <SectionHeading
           eyebrow="The problem"
-          title="Today’s cloud coding environments aren’t designed for platform work."
+          title="Today’s coding environments aren’t designed for platform work."
         />
         <ProblemList items={devboxProblems} />
       </Section>
