@@ -24,6 +24,7 @@ export function NavMenuItem({
         <span
           className={cn(
             'text-accent-ink flex size-9 shrink-0 items-center justify-center rounded-xs',
+            !item.description && 'size-6',
             tile && 'bg-accent-tint',
             item.comingSoon && 'text-muted bg-surface-hover'
           )}
@@ -40,7 +41,9 @@ export function NavMenuItem({
             </span>
           )}
         </span>
-        <span className="text-muted text-sm">{item.description}</span>
+        {item.description && (
+          <span className="text-muted text-sm">{item.description}</span>
+        )}
       </span>
     </>
   )
@@ -66,6 +69,8 @@ export function NavMenuItem({
       href={item.href}
       className={cn(
         'text-ink hover:bg-surface-hover flex items-start gap-3.5 rounded-xs p-3 no-underline',
+        // A name on its own: one compact line, icon centered on it.
+        !item.description && 'items-center py-2',
         className
       )}
     >
