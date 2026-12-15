@@ -4,6 +4,7 @@ import type { ContentPage } from '@/content/types'
 const flows = {
   path: '/resources/demos/flows',
   meta: {
+    title: 'Plural Flows Walkthrough | Plural',
     noindex: true,
   },
   sections: [

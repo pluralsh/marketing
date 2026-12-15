@@ -4,6 +4,7 @@ import type { ContentPage } from '@/content/types'
 const upgradeReadiness = {
   path: '/why-plural/upgrade-readiness',
   meta: {
+    title: 'Stay Secure and Compliant — Without Upgrade Pain | Plural',
     noindex: true,
   },
   sections: [

@@ -4,6 +4,7 @@ import type { ContentPage } from '@/content/types'
 const whyPlural = {
   path: '/why-plural',
   meta: {
+    title: 'Why Leading Platform Teams Choose Plural | Plural',
     noindex: true,
   },
   sections: [

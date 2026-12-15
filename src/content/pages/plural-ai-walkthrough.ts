@@ -4,6 +4,7 @@ import type { ContentPage } from '@/content/types'
 const pluralAiWalkthrough = {
   path: '/resources/demos/plural-ai-walkthrough',
   meta: {
+    title: 'Plural AI Walkthrough | Plural',
     noindex: true,
   },
   sections: [
