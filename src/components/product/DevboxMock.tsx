@@ -26,6 +26,7 @@ import {
   StackIcon,
   WarningShieldIcon,
   WorkbenchIcon,
+  PluralMark,
 } from '@/components/product/consoleIcons'
 import { Icon } from '@/components/ui/Icon'
 import { cn } from '@/utils/cn'
@@ -1152,28 +1153,6 @@ const boxStates: DevboxStatus[] = [
   'needsYou',
   'snapshotting',
 ]
-
-function PluralMark({
-  size = 20,
-  className = 'fill-logo-mark',
-}: {
-  size?: number
-  className?: string
-}) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 6 64 66"
-      aria-hidden="true"
-      className={cn('shrink-0', className)}
-    >
-      <path d="M31.82 51.34a12.04 12.04 0 1 0 0-24.07 12.04 12.04 0 0 0 0 24.07z" />
-      <path d="M20.06 71.31v-9.87h31.85a2.04 2.04 0 0 0 2.03-2.05V7.31H64v59.92c0 4.08-4.3 4.08-4.3 4.08z" />
-      <path d="M43.94 7.31v9.87H12.09a2.04 2.04 0 0 0-2.03 2.05v52.08H0V11.39c0-4.08 4.3-4.08 4.3-4.08z" />
-    </svg>
-  )
-}
 
 /** Self-hosted control plane managing Devbox clusters in any environment. */
 export function SelfHostedDiagram() {

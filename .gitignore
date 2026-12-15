@@ -49,3 +49,5 @@ next-env.d.ts
 .windsurfrules
 /.cursor
 /.windsurf
+# product-shot exports (npm run export:product-shots)
+/product-shots/

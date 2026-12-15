@@ -1,11 +1,6 @@
 'use client'
 
-import {
-  AnimatePresence,
-  motion,
-  useInView,
-  useReducedMotion,
-} from 'motion/react'
+import { AnimatePresence, motion, useInView } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 
 import { cn } from '@/utils/cn'
@@ -32,7 +27,7 @@ import {
   PagerDutyLogo,
   SlackLogo,
 } from './integrationLogos'
-import { useLoopPhase } from './useLoopPhase'
+import { useLoopPhase, useShotsFrozen } from './useLoopPhase'
 
 /*
  * Focused, animated snippets of the Plural console for marketing pages.
@@ -200,85 +195,95 @@ const upgradeChecks = [
   { name: 'Cloud provider insights', done: 'No blockers' },
 ]
 
+export const UPGRADE_PHASES = upgradeChecks.length + 1
+
+/**
+ * The Upgrade Assistant card: prep checks resolve one per phase, then Start
+ * upgrade unlocks. Shared by the floating snippet and the console-window shot.
+ */
+export function UpgradePrepCard({ phase }: { phase: number }) {
+  const ready = phase > upgradeChecks.length
+
+  return (
+    <Card>
+      <div
+        className={cn('flex items-center gap-2.5 border-b px-4 py-3', ui.line)}
+      >
+        <span className="font-semibold">prod-us-east</span>
+        <span className={cn('font-console-mono text-[11px]', ui.xlight)}>
+          EKS
+        </span>
+        <span className="ml-auto">
+          <Chip tone="info">1.32 → 1.33</Chip>
+        </span>
+      </div>
+      <ul className="m-0 flex list-none flex-col gap-2.5 px-4 py-3.5">
+        {upgradeChecks.map((check, i) => {
+          const done = phase > i
+          return (
+            <li
+              key={check.name}
+              className="flex items-center justify-between gap-3"
+            >
+              <span className={ui.light}>{check.name}</span>
+              {/* Chips in a column share one width so they line up. */}
+              {done ? (
+                <Chip
+                  tone="success"
+                  className={statusColumn}
+                >
+                  {check.done}
+                </Chip>
+              ) : (
+                <Chip className={statusColumn}>
+                  <Spinner /> Checking
+                </Chip>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+      <div className="px-4">
+        <div className={cn('h-1 overflow-hidden rounded-full', ui.fillTwo)}>
+          <motion.div
+            initial={false}
+            animate={{
+              width: `${(Math.min(phase, upgradeChecks.length) / upgradeChecks.length) * 100}%`,
+            }}
+            transition={{ duration: 0.5 }}
+            className="h-full bg-[#17E8A0]"
+          />
+        </div>
+      </div>
+      <div className="flex items-center justify-between gap-3 px-4 py-3.5">
+        <span className={cn('text-[12px]', ui.xlight)}>
+          {ready ? 'Ready to upgrade' : 'Preparing upgrade'}
+        </span>
+        <span
+          className={cn(
+            'inline-flex min-h-8 items-center rounded-[6px] px-3 text-[12px] font-semibold transition-colors duration-300',
+            ready
+              ? actionButton
+              : 'border border-transparent bg-(--s-fill2) text-(--s-faint)'
+          )}
+        >
+          Start upgrade
+        </span>
+      </div>
+    </Card>
+  )
+}
+
 /** Upgrade Assistant: prep checks resolve, then the upgrade unlocks. */
 export function UpgradePrepSnippet({ theme }: { theme?: ShotTheme } = {}) {
-  const { ref, phase } = useLoopPhase(upgradeChecks.length + 1)
-  const ready = phase > upgradeChecks.length
+  const { ref, phase } = useLoopPhase(UPGRADE_PHASES)
 
   return (
     <SnippetStage
       stageRef={ref}
       theme={theme}
     >
-      <Card>
-        <div
-          className={cn(
-            'flex items-center gap-2.5 border-b px-4 py-3',
-            ui.line
-          )}
-        >
-          <span className="font-semibold">prod-us-east</span>
-          <span className={cn('font-console-mono text-[11px]', ui.xlight)}>
-            EKS
-          </span>
-          <span className="ml-auto">
-            <Chip tone="info">1.32 → 1.33</Chip>
-          </span>
-        </div>
-        <ul className="m-0 flex list-none flex-col gap-2.5 px-4 py-3.5">
-          {upgradeChecks.map((check, i) => {
-            const done = phase > i
-            return (
-              <li
-                key={check.name}
-                className="flex items-center justify-between gap-3"
-              >
-                <span className={ui.light}>{check.name}</span>
-                {/* Chips in a column share one width so they line up. */}
-                {done ? (
-                  <Chip
-                    tone="success"
-                    className={statusColumn}
-                  >
-                    {check.done}
-                  </Chip>
-                ) : (
-                  <Chip className={statusColumn}>
-                    <Spinner /> Checking
-                  </Chip>
-                )}
-              </li>
-            )
-          })}
-        </ul>
-        <div className="px-4">
-          <div className={cn('h-1 overflow-hidden rounded-full', ui.fillTwo)}>
-            <motion.div
-              initial={false}
-              animate={{
-                width: `${(Math.min(phase, upgradeChecks.length) / upgradeChecks.length) * 100}%`,
-              }}
-              transition={{ duration: 0.5 }}
-              className="h-full bg-[#17E8A0]"
-            />
-          </div>
-        </div>
-        <div className="flex items-center justify-between gap-3 px-4 py-3.5">
-          <span className={cn('text-[12px]', ui.xlight)}>
-            {ready ? 'Ready to upgrade' : 'Preparing upgrade'}
-          </span>
-          <span
-            className={cn(
-              'inline-flex min-h-8 items-center rounded-[6px] px-3 text-[12px] font-semibold transition-colors duration-300',
-              ready
-                ? actionButton
-                : 'border border-transparent bg-(--s-fill2) text-(--s-faint)'
-            )}
-          >
-            Start upgrade
-          </span>
-        </div>
-      </Card>
+      <UpgradePrepCard phase={phase} />
     </SnippetStage>
   )
 }
@@ -419,18 +424,18 @@ const triggers = [
 export function TriggerSnippet({ theme }: { theme?: ShotTheme } = {}) {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { amount: 0.4 })
-  const reduced = useReducedMotion()
+  const frozen = useShotsFrozen()
   const [active, setActive] = useState(0)
   const [pinned, setPinned] = useState(false)
 
   useEffect(() => {
-    if (!inView || reduced || pinned) return
+    if (!inView || frozen || pinned) return
     const timer = setTimeout(
       () => setActive((a) => (a + 1) % triggers.length),
       3600
     )
     return () => clearTimeout(timer)
-  }, [active, inView, reduced, pinned])
+  }, [active, inView, frozen, pinned])
 
   const trigger = triggers[active]!
 
