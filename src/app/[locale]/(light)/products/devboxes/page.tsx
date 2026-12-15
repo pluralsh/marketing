@@ -39,6 +39,7 @@ export default function DevboxesPage() {
     <>
       <PageHero
         eyebrow="New"
+        titleClassName="max-w-[26ch]"
         title={
           <>
             Cloud coding environments for agents that{' '}
