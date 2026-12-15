@@ -2,6 +2,7 @@
 
 import { PrApprovalSnippet, UpgradePrepSnippet } from './ConsoleSnippets'
 import { GitHubLogo, LinearLogo } from './integrationLogos'
+import { LinkPreviewCard } from './LinkPreviewCard'
 import {
   BigStats,
   FlowRows,
@@ -171,6 +172,12 @@ function cveRemediation(format: SocialFormat) {
 }
 
 export const socialCards: SocialCardEntry[] = [
+  {
+    id: 'social-plural--og',
+    name: 'Plural: default link preview',
+    format: 'og',
+    render: () => <LinkPreviewCard />,
+  },
   {
     id: 'social-cve-remediation--blog',
     name: 'CVE remediation agent: blog hero',
