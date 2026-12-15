@@ -1,4 +1,5 @@
 import { Eyebrow } from '@/components/ui/Eyebrow'
+import { HeadingAnchor } from '@/components/ui/HeadingAnchor'
 import { cn } from '@/utils/cn'
 
 type SectionHeadingProps = {
@@ -11,6 +12,11 @@ type SectionHeadingProps = {
   align?: 'start' | 'center'
   /** Rendered opposite the heading on wide screens (e.g. "View all →"). */
   action?: React.ReactNode
+  /**
+   * The id of the enclosing section. Adds a link icon beside the title, shown
+   * on hover, that copies the section's URL.
+   */
+  anchor?: string
   className?: string
 }
 
@@ -28,6 +34,7 @@ export function SectionHeading({
   size = 'xl',
   align = 'start',
   action,
+  anchor,
   className,
 }: SectionHeadingProps) {
   return (
@@ -45,8 +52,16 @@ export function SectionHeading({
         )}
       >
         {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-        <Heading className={cn('m-0 text-balance', sizes[size])}>
+        <Heading
+          className={cn('m-0 text-balance', sizes[size], anchor && 'group')}
+        >
           {title}
+          {anchor && (
+            <HeadingAnchor
+              id={anchor}
+              label={typeof title === 'string' ? title : anchor}
+            />
+          )}
         </Heading>
         {description && (
           <p className="text-body m-0 text-[17px] text-pretty">{description}</p>

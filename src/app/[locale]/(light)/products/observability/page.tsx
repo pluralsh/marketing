@@ -2,7 +2,11 @@ import type { Metadata } from 'next'
 
 import { ArchitectureCompare } from '@/components/interactive/observability/ArchitectureCompare'
 import { CostCalculator } from '@/components/interactive/observability/CostCalculator'
-import { CodeWindow, Yaml } from '@/components/sections/CodeWindow'
+import {
+  AgentQueryShot,
+  OperatorDeployShot,
+  TelemetryStoresShot,
+} from '@/components/product/shots/ObservabilityShots'
 import { ComparisonTable } from '@/components/sections/ComparisonTable'
 import { CtaBand } from '@/components/sections/CtaBand'
 import { Faq } from '@/components/sections/Faq'
@@ -14,13 +18,10 @@ import { SectionHeading } from '@/components/sections/SectionHeading'
 import { StatGrid } from '@/components/sections/StatGrid'
 import { ArrowLink, ButtonLink } from '@/components/ui/Button'
 import {
-  agentQuery,
   costReasons,
-  logsResourceYaml,
   observabilityAnchors,
   observabilityFaq,
   observabilityLinks,
-  operatorInstall,
   operatorPoints,
   rewriteCells,
   simplicityStats,
@@ -37,53 +38,6 @@ export const metadata: Metadata = pageMetadata('/products/observability', {
 })
 
 const ms = (n: number) => `${n.toLocaleString('en-US')} ms`
-
-function TelemetryWindow() {
-  return (
-    <CodeWindow
-      dots
-      title="plural-telemetry · prod-use1"
-      status="● 3 stores healthy"
-      footer={['s3://acme-telemetry', 'Grafana compatible', 'Apache 2.0'].map(
-        (item) => (
-          <span key={item}>{item}</span>
-        )
-      )}
-    >
-      <div className="text-code-muted border-code-line hidden grid-cols-[1.2fr_1.6fr_1fr] gap-4 border-b px-4 py-2.5 text-[11px] sm:grid">
-        <span>STORE</span>
-        <span>COMPATIBLE WITH</span>
-        <span className="text-right">P90 QUERY LATENCY · PEER → OURS</span>
-      </div>
-      {telemetryStores.map((store) => (
-        <div
-          key={store.signal}
-          className="border-code-line grid gap-1 border-b px-4 py-3.5 last:border-b-0 sm:grid-cols-[1.2fr_1.6fr_1fr] sm:items-center sm:gap-4"
-        >
-          <span className="flex flex-col">
-            <span className="text-white">{store.name}</span>
-            <span className="text-code-muted text-[11px]">
-              replaces {store.peer}
-            </span>
-          </span>
-          <span className="grid grid-cols-[48px_1fr] gap-x-2 text-[12px]">
-            <span className="text-code-muted">query</span>
-            <span className="text-syntax-violet">{store.query}</span>
-            <span className="text-code-muted">ingest</span>
-            <span className="text-code-dim">{store.ingest}</span>
-          </span>
-          <span className="sm:text-right">
-            <span className="text-code-muted line-through">
-              {ms(store.p90.peer)}
-            </span>{' '}
-            <span className="text-code-muted">→</span>{' '}
-            <span className="text-syntax-green">{ms(store.p90.ours)}</span>
-          </span>
-        </div>
-      ))}
-    </CodeWindow>
-  )
-}
 
 export default function ObservabilityPage() {
   return (
@@ -114,12 +68,8 @@ export default function ObservabilityPage() {
           </>
         }
       />
-      <div className="relative px-[clamp(12px,2vw,24px)] pb-16">
-        <div
-          aria-hidden="true"
-          className="bg-accent/15 absolute inset-x-[15%] top-10 bottom-10 -z-10 blur-3xl"
-        />
-        <TelemetryWindow />
+      <div className="px-[clamp(12px,2vw,24px)] pb-16">
+        <TelemetryStoresShot theme="dark" />
       </div>
 
       <section className="rule-top">
@@ -232,18 +182,7 @@ export default function ObservabilityPage() {
           titleAs="h2"
           eyebrow="Runs anywhere"
           title="Deploy to any Kubernetes cluster with the operator"
-          media={
-            <div className="flex flex-col gap-4">
-              <CodeWindow title="install">
-                <div className="overflow-x-auto px-4 py-3 whitespace-pre">
-                  {operatorInstall}
-                </div>
-              </CodeWindow>
-              <CodeWindow title="telemetry/logs.yaml">
-                <Yaml source={logsResourceYaml} />
-              </CodeWindow>
-            </div>
-          }
+          media={<OperatorDeployShot theme="light" />}
         >
           <p className="m-0">
             Install one Helm chart, then declare each database as a custom
@@ -278,13 +217,7 @@ export default function ObservabilityPage() {
           titleAs="h2"
           eyebrow="Agent-ready"
           title="Agents are the new primary consumer of telemetry"
-          media={
-            <CodeWindow title="workbench · incident-triage">
-              <div className="overflow-x-auto px-4 py-3 whitespace-pre">
-                {agentQuery}
-              </div>
-            </CodeWindow>
-          }
+          media={<AgentQueryShot theme="dark" />}
         >
           <p className="m-0">
             Agents don’t need a dashboard. They need a fast, programmable API

@@ -1,29 +1,29 @@
 import type { Metadata } from 'next'
 
-import { CodeWindow, Yaml } from '@/components/sections/CodeWindow'
+import {
+  IntegrationSuiteShot,
+  JunitResultsShot,
+  LogTailShot,
+  RuleFileShot,
+  SentinelRunShot,
+  SentinelYamlShot,
+} from '@/components/product/shots/SentinelsShots'
 import { CtaBand } from '@/components/sections/CtaBand'
 import { Faq } from '@/components/sections/Faq'
 import { FeatureCells } from '@/components/sections/FeatureCells'
 import { FeatureRow } from '@/components/sections/FeatureRow'
 import { PageHero } from '@/components/sections/PageHero'
-import { Panel, PanelLabel } from '@/components/sections/Panel'
 import { Accent, Section } from '@/components/sections/Section'
 import { SectionHeading } from '@/components/sections/SectionHeading'
 import { ArrowLink, ButtonLink } from '@/components/ui/Button'
 import {
-  integrationTests,
-  logLines,
-  ruleFile,
   sentinelAnchors,
-  sentinelChecks,
   sentinelFaq,
   sentinelLinks,
-  sentinelYaml,
   triggers,
   sentinelUseCases,
 } from '@/content/products/sentinels'
 import { URLS } from '@/content/site'
-import { cn } from '@/utils/cn'
 import { pageMetadata } from '@/utils/metadata'
 
 export const metadata: Metadata = pageMetadata('/products/sentinels', {
@@ -31,70 +31,6 @@ export const metadata: Metadata = pageMetadata('/products/sentinels', {
   description:
     'Automated, auditable infrastructure validation for Kubernetes. Sentinels combine AI-assisted analysis with deep integration tests across any set of clusters.',
 })
-
-function SentinelRunWindow() {
-  return (
-    <CodeWindow
-      dots
-      title="sentinel · k8s-upgrade · run #57"
-      status="● 48 clusters · tier: dev"
-      footer={[
-        'Triggered by pipeline',
-        'Rules from git@main',
-        'JUnit export',
-      ].map((item) => (
-        <span key={item}>{item}</span>
-      ))}
-    >
-      <div className="flex flex-wrap">
-        <div className="border-code-line flex min-w-0 flex-[3_1_420px] flex-col border-r">
-          {sentinelChecks.map((check) => (
-            <div
-              key={check.name}
-              className="border-code-line flex flex-wrap items-center justify-between gap-2 border-b px-4 py-3.5"
-            >
-              <span className="flex flex-col">
-                <span className="text-white">{check.name}</span>
-                <span className="text-code-muted text-[11px]">
-                  {check.type}
-                </span>
-              </span>
-              <span className="text-code-dim">{check.detail}</span>
-              <span
-                className={
-                  check.result === 'pass'
-                    ? 'text-syntax-green'
-                    : 'text-syntax-pink'
-                }
-              >
-                {check.result === 'pass' ? '✓ pass' : '✗ fail'}
-              </span>
-            </div>
-          ))}
-          <div className="text-code-muted px-4 py-3.5">
-            Sentinel failed · promotion to staging blocked
-          </div>
-        </div>
-        <div className="flex min-w-0 flex-[2_1_300px] flex-col gap-3 p-4">
-          <div className="text-code-muted text-[11px]">AI ANALYSIS</div>
-          <div>
-            <span className="text-syntax-pink">dev-euw1</span>{' '}
-            <span className="text-code-muted">›</span> PVCs bind and mount
-          </div>
-          <div className="bg-code-panel rounded-xs px-3.5 py-3 font-sans text-sm leading-normal">
-            <strong className="font-medium text-white">Likely cause:</strong>{' '}
-            the EBS CSI driver add-on is still on a version incompatible with
-            1.31, so volumes never attach. Upgrade aws-ebs-csi-driver to v1.35
-            and re-run.
-          </div>
-          <span className="bg-accent mt-auto inline-flex min-h-8 items-center self-start rounded-[4px] px-3 text-white">
-            Re-run on dev-euw1
-          </span>
-        </div>
-      </div>
-    </CodeWindow>
-  )
-}
 
 export default function SentinelsPage() {
   return (
@@ -125,12 +61,8 @@ export default function SentinelsPage() {
           </>
         }
       />
-      <div className="relative px-[clamp(12px,2vw,24px)] pb-16">
-        <div
-          aria-hidden="true"
-          className="bg-accent/15 absolute inset-x-[15%] top-10 bottom-10 -z-10 blur-3xl"
-        />
-        <SentinelRunWindow />
+      <div className="px-[clamp(12px,2vw,24px)] pb-16">
+        <SentinelRunShot theme="dark" />
       </div>
 
       <section className="rule-top">
@@ -153,22 +85,7 @@ export default function SentinelsPage() {
         <FeatureRow
           eyebrow="AI resource validation"
           title="Deep-dive any resource, graded against your rules"
-          media={
-            <Panel>
-              <PanelLabel className="normal-case">rules/logrule.md</PanelLabel>
-              {ruleFile.map((line, i) => (
-                <div
-                  key={i}
-                  className={cn(
-                    'min-h-[1lh]',
-                    line.startsWith('#') && 'text-muted'
-                  )}
-                >
-                  {line}
-                </div>
-              ))}
-            </Panel>
-          }
+          media={<RuleFileShot theme="light" />}
         >
           <p className="m-0">
             Point a sentinel at a Deployment, StatefulSet, or any other
@@ -185,32 +102,7 @@ export default function SentinelsPage() {
           reverse
           eyebrow="Intelligent log tailing"
           title="Catch the failures that only show up over time"
-          media={
-            <Panel className="p-0">
-              <div className="border-line flex justify-between border-b px-5 py-3">
-                <span>Tailing errors · 5m window</span>
-                <span className="text-accent-ink">● live</span>
-              </div>
-              {logLines.map((line) => (
-                <div
-                  key={line.text}
-                  className="border-line flex flex-wrap items-center justify-between gap-2 border-b px-5 py-3 last:border-b-0"
-                >
-                  <span className="flex min-w-0 flex-col">
-                    <span className="text-muted text-xs">{line.ns}</span>
-                    <span className="text-ink">{line.text}</span>
-                  </span>
-                  <span
-                    className={
-                      line.verdict === 'ignored' ? 'text-muted' : 'text-warning'
-                    }
-                  >
-                    {line.verdict}
-                  </span>
-                </div>
-              ))}
-            </Panel>
-          }
+          media={<LogTailShot theme="light" />}
         >
           <p className="m-0">
             Watch error logs in chosen namespaces for a set window after a
@@ -222,20 +114,7 @@ export default function SentinelsPage() {
         <FeatureRow
           eyebrow="Deep integration testing"
           title="Exercise the cluster, don’t just observe it"
-          media={
-            <Panel>
-              <PanelLabel>Integration suite · JUnit</PanelLabel>
-              {integrationTests.map((test) => (
-                <div
-                  key={test.name}
-                  className="border-line flex justify-between border-b py-2 last:border-b-0"
-                >
-                  <span>{test.name}</span>
-                  <span className="text-success">✓</span>
-                </div>
-              ))}
-            </Panel>
-          }
+          media={<IntegrationSuiteShot theme="light" />}
         >
           <p className="m-0">
             A default suite starts StatefulSets, binds storage volumes, and
@@ -266,13 +145,7 @@ export default function SentinelsPage() {
           title="Infrastructure tests, versioned like code"
           description="A sentinel isn’t a feature that only lives in a UI. Its checks, rules, and tests are a Kubernetes custom resource in Git, and the whole system is API-driven."
         />
-        <FeatureRow
-          media={
-            <CodeWindow title="bootstrap/sentinels/k8s-upgrade.yaml">
-              <Yaml source={sentinelYaml} />
-            </CodeWindow>
-          }
-        >
+        <FeatureRow media={<SentinelYamlShot theme="dark" />}>
           <div className="flex flex-col gap-3">
             {triggers.map((trigger) => (
               <div
@@ -298,23 +171,7 @@ export default function SentinelsPage() {
           titleAs="h2"
           eyebrow="Compliance"
           title="“Where’s the test from four months ago?” Right here."
-          media={
-            <CodeWindow title="GET /v1/sentinels/k8s-upgrade/runs/57">
-              <div className="overflow-x-auto px-4 py-3 whitespace-pre">
-                <div className="text-code-muted">
-                  {'<testsuites name="k8s-upgrade">'}
-                </div>
-                <div>{'  <testsuite name="integration-tests"'}</div>
-                <div>
-                  {'    tests="240" '}
-                  <span className="text-syntax-pink">{'failures="1"'}</span>
-                  {'>'}
-                </div>
-                <div className="text-code-muted">{'  ...'}</div>
-                <div className="text-code-muted">{'</testsuites>'}</div>
-              </div>
-            </CodeWindow>
-          }
+          media={<JunitResultsShot theme="light" />}
         >
           <p className="m-0">
             Change management often requires proof that testing happened after
