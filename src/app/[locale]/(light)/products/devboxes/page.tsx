@@ -78,7 +78,7 @@ export default function DevboxesPage() {
 
       <Section className="flex flex-col gap-[clamp(48px,6vw,80px)]">
         <SectionHeading
-          eyebrow="The Plural approach"
+          eyebrow="Solution"
           title={
             <>
               Devboxes give platform teams control over where they run, how
