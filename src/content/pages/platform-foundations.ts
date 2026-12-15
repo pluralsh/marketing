@@ -35,11 +35,7 @@ const platformFoundations = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/pull-based-architecture-fc0180.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'pull-architecture',
       layout: 'imageRight',
     },
     {

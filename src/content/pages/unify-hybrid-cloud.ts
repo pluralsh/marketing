@@ -19,11 +19,7 @@ const unifyHybridCloud = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      image: {
-        src: '/images/content/financial-services-f1d12f.svg',
-        width: 687,
-        height: 530,
-      },
+      shot: 'clusters-desktop',
     },
     {
       type: 'statement',
@@ -52,11 +48,7 @@ const unifyHybridCloud = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/solutions-accelerate-visual-69c6f9.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'cluster-overview',
       layout: 'imageRight',
     },
     {
@@ -88,11 +80,7 @@ const unifyHybridCloud = {
           href: '/products/iac-management',
         },
       ],
-      image: {
-        src: '/images/content/terraform-stack-4a6394.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'stack-manifest',
       layout: 'imageLeft',
     },
     {
@@ -118,11 +106,7 @@ const unifyHybridCloud = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/api-deprecations-113b01.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'upgrade-plan',
       layout: 'imageRight',
     },
     {

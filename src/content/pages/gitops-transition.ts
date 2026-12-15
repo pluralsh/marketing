@@ -18,11 +18,7 @@ const gitopsTransition = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      image: {
-        src: '/images/content/fix-instance-type-from-aae9b2.svg',
-        width: 687,
-        height: 530,
-      },
+      shot: 'self-service-desktop',
     },
     {
       type: 'statement',
@@ -51,11 +47,7 @@ const gitopsTransition = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/financial-services-f1d12f.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'stack-manifest',
       layout: 'imageRight',
     },
     {
@@ -87,11 +79,7 @@ const gitopsTransition = {
           href: '/products/upgrade-management',
         },
       ],
-      image: {
-        src: '/images/content/solutions-enable-visual-19bfb4.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'pr-automation',
       layout: 'imageLeft',
     },
     {
@@ -117,11 +105,7 @@ const gitopsTransition = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/solutions-unify-visual-3845f6.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'pipeline',
       layout: 'imageRight',
     },
     {
@@ -147,11 +131,7 @@ const gitopsTransition = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/solutions-reduce-visual-5a7486.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'global-service',
       layout: 'imageLeft',
     },
     {

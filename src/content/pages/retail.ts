@@ -20,11 +20,7 @@ const retail = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      image: {
-        src: '/images/content/solutions-visual-e4842f.svg',
-        width: 687,
-        height: 530,
-      },
+      shot: 'home-desktop',
     },
     {
       type: 'statement',
@@ -53,11 +49,7 @@ const retail = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/clusters-with-violation-recommended-action-fe809e.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'clusters-table',
       layout: 'imageRight',
     },
     {
@@ -89,11 +81,7 @@ const retail = {
           href: '/products/upgrade-management',
         },
       ],
-      image: {
-        src: '/images/content/api-deprecations-113b01.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'api-deprecations',
       layout: 'imageLeft',
     },
     {
@@ -119,11 +107,7 @@ const retail = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/solutions-unify-visual-3845f6.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'insight-summary',
       layout: 'imageRight',
     },
     {
@@ -149,11 +133,7 @@ const retail = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/enhanced-security-5d7f94.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'policy-violations',
       layout: 'imageLeft',
     },
     {

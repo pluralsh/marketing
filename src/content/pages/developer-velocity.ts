@@ -20,11 +20,7 @@ const developerVelocity = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      image: {
-        src: '/images/content/terraform-stack-deployment-status-ui-d4a19f.svg',
-        width: 687,
-        height: 530,
-      },
+      shot: 'self-service-desktop',
     },
     {
       type: 'featureGrid',
