@@ -17,6 +17,7 @@ Code lives in `src/components/product/`:
 | `BenefitShots.tsx`                   | Static shots for benefit cards.                                                          |
 | `WindowShots.tsx`                    | Contained console-window shots for slides (stacks recommendation, upgrades).             |
 | `SocialCard.tsx` / `SocialCards.tsx` | Bold social and thumbnail template, and starter cards.                                   |
+| `LinkPreviewCard.tsx`                | Default link preview for every page (1200×630), in the product-shot style.               |
 | `ProductShotGallery.tsx`             | Every shot in both themes for the internal gallery and image exports.                    |
 | `integrationLogos.tsx`               | Logos from the design system: Linear, Slack, PagerDuty, clock, Prometheus, Loki, GitHub. |
 | `useLoopPhase.ts`                    | Steps a shot through phases while it's on screen, then holds and loops.                  |
@@ -139,6 +140,12 @@ blue call-to-action pill, and an optional `speaker` slot for a talking head
   headline, stats and pills use JetBrains Mono (`font-mono`) and the tag pill
   uses Inter, matching the Telemetry and Devboxes launch artwork the template
   follows (the marketing design canvas).
+
+**Default link preview:** `LinkPreviewCard.tsx` (`social-plural--og`) is the
+image every page shares in Slack, LinkedIn and X. It's the exception to the
+bold set: it uses the calm product-shot stage, an all-white logo and a
+Newsreader headline to match the site. After changing it, export it and replace
+`public/images/og/plural.png`.
 
 Cards appear under "Social and thumbnails" in the gallery and export at their
 exact pixel sizes to `product-shots/social/`.
