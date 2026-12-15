@@ -1,9 +1,9 @@
 import { URLS } from '@/content/site'
 
 export const devboxProblems = [
+  'They force new tools and workflows, lack visibility into your infra, and fall short on security.',
   'Complex work calls for a hands-on approach, since no agent gets it right every time.',
   'Long-running tasks keep you tied to your laptop or run without the guardrails you need.',
-  'They force new tools and workflows, lack visibility into your infra, and fall short on security.',
 ]
 
 export const devboxResources = [

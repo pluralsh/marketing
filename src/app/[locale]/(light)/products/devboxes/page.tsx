@@ -80,12 +80,23 @@ export default function DevboxesPage() {
           eyebrow="The Plural approach"
           title={
             <>
-              Devboxes give platform teams control over how agents work, where
-              they run, and how much they do <Accent>on their own</Accent>
+              Devboxes give platform teams control over where they run, how
+              agents work, and how much they do <Accent>on their own</Accent>
             </>
           }
         />
         <FeatureRow
+          title="Use the agents you prefer, wherever your infra runs"
+          media={<HarnessPickerShot theme="light" />}
+        >
+          <p className="m-0">
+            Keep using the agents your team already relies on, like Claude Code,
+            Codex, OpenCode, and more. Run Devboxes on your own clusters across
+            any cloud, data center, or edge, or self-host the entire stack.
+          </p>
+        </FeatureRow>
+        <FeatureRow
+          reverse
           title="Get the work done exactly your way"
           media={<SteerShot theme="light" />}
         >
@@ -96,7 +107,6 @@ export default function DevboxesPage() {
           </p>
         </FeatureRow>
         <FeatureRow
-          reverse
           title="Hand off long-running work with confidence"
           media={<DevboxSessionShot theme="light" />}
         >
@@ -104,16 +114,6 @@ export default function DevboxesPage() {
             Kick off work that runs for hours, close your laptop, and come back
             to a pull request ready for review. Sandboxed environments keep
             autonomous runs contained, while you stay in control.
-          </p>
-        </FeatureRow>
-        <FeatureRow
-          title="Use the agents you prefer, wherever your infra runs"
-          media={<HarnessPickerShot theme="light" />}
-        >
-          <p className="m-0">
-            Keep using the agents your team already relies on, like Claude Code,
-            Codex, OpenCode, and more. Run Devboxes on your own clusters across
-            any cloud, data center, or edge, or self-host the entire stack.
           </p>
         </FeatureRow>
       </Section>
@@ -129,6 +129,17 @@ export default function DevboxesPage() {
         />
         <FeatureRow
           reverse
+          title="Let agents work independently, within your guardrails"
+          media={<DevboxAutonomyShot theme="dark" />}
+        >
+          <p className="m-0">
+            Sessions run in isolated microVMs, with outbound access limited to
+            the hosts you allow. Workbench policies apply to every call an agent
+            makes, and you decide what they do alone and what needs your
+            approval.
+          </p>
+        </FeatureRow>
+        <FeatureRow
           title="Give every agent a complete workstation"
           media={<DevboxTerminalShot theme="dark" />}
         >
@@ -139,6 +150,7 @@ export default function DevboxesPage() {
           </p>
         </FeatureRow>
         <FeatureRow
+          reverse
           title="Connect agents to your infrastructure"
           media={<WorkbenchContextShot theme="dark" />}
         >
@@ -146,18 +158,6 @@ export default function DevboxesPage() {
             Each Devbox inherits its Workbench’s observability, infrastructure,
             and GitOps tools, so agents can query metrics, search logs, and
             trace deployments back to the PRs behind them.
-          </p>
-        </FeatureRow>
-        <FeatureRow
-          reverse
-          title="Let agents work independently, within your guardrails"
-          media={<DevboxAutonomyShot theme="dark" />}
-        >
-          <p className="m-0">
-            Sessions run in isolated microVMs, with outbound access limited to
-            the hosts you allow. Workbench policies apply to every call an agent
-            makes, and you decide what they do alone and what needs your
-            approval.
           </p>
         </FeatureRow>
       </Section>
