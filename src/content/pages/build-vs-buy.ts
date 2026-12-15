@@ -12,7 +12,7 @@ const buildVsBuy = {
   sections: [
     {
       type: 'hero',
-      title: 'The True Cost of DIY Infrastructure',
+      title: 'The true cost of DIY infrastructure',
       description:
         'You could build your own platform — but the time, cost, and capability trade-offs are rarely worth it. Plural gives you battle-tested infrastructure automation, AI-powered operations, and continuous innovation out of the box.',
       cta: {
@@ -27,8 +27,8 @@ const buildVsBuy = {
     },
     {
       type: 'featureGrid',
-      eyebrow: 'The Problem',
-      title: 'Why Teams Build',
+      eyebrow: 'The problem',
+      title: 'Why teams build',
       items: [
         {
           body: [
@@ -72,7 +72,7 @@ const buildVsBuy = {
     },
     {
       type: 'table',
-      title: 'The Real Costs',
+      title: 'The real costs',
       rowLabel: 'Area',
       columns: [
         {
@@ -137,13 +137,13 @@ const buildVsBuy = {
     },
     {
       type: 'featureGrid',
-      eyebrow: 'The Solution',
-      title: "Buy What You Can't Build",
+      eyebrow: 'The solution',
+      title: "Buy what you can't build",
       description:
         'Building internally means years of toil, brittle scripts, and hidden maintenance costs. Plural delivers hardened automation, AI-powered operations, and governance that no internal team can match — all out of the box.',
       items: [
         {
-          title: 'Battle-Tested Upgrade Automation',
+          title: 'Battle-tested upgrade automation',
           body: [
             {
               type: 'p',
@@ -154,7 +154,7 @@ const buildVsBuy = {
           ],
         },
         {
-          title: 'AI-Native Operations',
+          title: 'AI-native operations',
           body: [
             {
               type: 'p',
@@ -165,7 +165,7 @@ const buildVsBuy = {
           ],
         },
         {
-          title: 'Unified Platform, Not Patchwork',
+          title: 'Unified platform, not patchwork',
           body: [
             {
               type: 'p',
@@ -176,7 +176,7 @@ const buildVsBuy = {
           ],
         },
         {
-          title: 'Enterprise-Ready by Default',
+          title: 'Enterprise-ready by default',
           body: [
             {
               type: 'p',
@@ -190,7 +190,7 @@ const buildVsBuy = {
     },
     {
       type: 'cta',
-      title: 'Start Solving Platform Problems \nToday. Not next quarter.',
+      title: 'Start solving platform problems \ntoday. Not next quarter.',
       cta: {
         label: 'Book a demo',
         href: '/contact#book-demo',

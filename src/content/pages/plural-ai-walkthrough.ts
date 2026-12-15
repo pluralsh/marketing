@@ -9,7 +9,7 @@ const pluralAiWalkthrough = {
   sections: [
     {
       type: 'hero',
-      title: 'Plural AI Walkthrough',
+      title: 'Plural AI walkthrough',
       description:
         'Take a deep dive into Plural with this 15-minute walkthrough. Explore how its features simplify Kubernetes management, from automated upgrades to compliance enforcement, and see Plural in action managing multi-cluster environments with ease.',
       cta: {

@@ -27,7 +27,7 @@ const multiCloudK8SManagement = {
     },
     {
       type: 'statement',
-      eyebrow: 'Why You Care',
+      eyebrow: 'Why you care',
       body: 'Organizations increasingly rely on multiple cloud providers to optimize costs, improve resilience, and meet operational needs. However, the unique interfaces and operational quirks of each cloud provider can create complexity, making K8s management across clouds time-consuming and error-prone. Plural simplifies multi-cloud K8s management by providing a single interface that works seamlessly across all major cloud providers.',
     },
     {
@@ -140,7 +140,7 @@ const multiCloudK8SManagement = {
     },
     {
       type: 'stats',
-      eyebrow: 'Our Impact',
+      eyebrow: 'Our impact',
       items: [
         {
           value: '88%',
@@ -186,7 +186,7 @@ const multiCloudK8SManagement = {
     },
     {
       type: 'posts',
-      eyebrow: 'Learn More',
+      eyebrow: 'Learn more',
       title:
         'Deep dives, best practices, and real-world strategies for Kubernetes at scale',
       items: [

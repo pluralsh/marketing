@@ -12,7 +12,7 @@ const accelerateK8SUpgrades = {
   sections: [
     {
       type: 'hero',
-      title: 'Accelerate Kubernetes Upgrades',
+      title: 'Accelerate Kubernetes upgrades',
       description:
         'Upgrade faster, stay secure, and reduce engineering overhead',
       cta: {
@@ -27,7 +27,7 @@ const accelerateK8SUpgrades = {
     },
     {
       type: 'statement',
-      eyebrow: 'The Problem',
+      eyebrow: 'The problem',
       body: 'Even with managed Kubernetes services like EKS, GKE, and AKS, upgrading at scale is a painful, high-stakes process. Plural takes the complexity out of upgrades with automated compatibility checks, dependency validation, and orchestrated rollouts across your fleet — so your team can move faster without putting stability, security, or compliance at risk.',
     },
     {
@@ -108,7 +108,7 @@ const accelerateK8SUpgrades = {
     },
     {
       type: 'statement',
-      eyebrow: 'How Plural Can Help',
+      eyebrow: 'How Plural can help',
       body: "You don't have to do it alone.",
     },
     {
@@ -305,7 +305,7 @@ const accelerateK8SUpgrades = {
     },
     {
       type: 'stats',
-      eyebrow: 'Our Impact',
+      eyebrow: 'Our impact',
       items: [
         {
           value: '88%',
@@ -351,7 +351,7 @@ const accelerateK8SUpgrades = {
     },
     {
       type: 'posts',
-      eyebrow: 'Learn More',
+      eyebrow: 'Learn more',
       title:
         'Deep dives, best practices, and real-world strategies for Kubernetes at scale',
       items: [

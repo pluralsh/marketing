@@ -11,7 +11,7 @@ const product = {
   sections: [
     {
       type: 'hero',
-      title: 'The Kubernetes Management Platform that puts AI to work',
+      title: 'The Kubernetes management platform that puts AI to work',
       description:
         'Monitor, act, and troubleshoot your K8s environment, all from a single pane of glass.',
       cta: {
@@ -25,7 +25,7 @@ const product = {
     },
     {
       type: 'featureRow',
-      eyebrow: 'Our Platform',
+      eyebrow: 'Our platform',
       title: 'A single platform to manage your entire Kubernetes fleet',
       image: {
         src: '/images/content/product-ourplatform-fe02a1.svg',
@@ -36,7 +36,7 @@ const product = {
     },
     {
       type: 'featureRow',
-      title: 'AI-powered Insights & Troubleshooting',
+      title: 'AI-powered insights & troubleshooting',
       body: [
         {
           type: 'p',
@@ -60,7 +60,7 @@ const product = {
     },
     {
       type: 'featureRow',
-      title: 'Upgrade Management',
+      title: 'Upgrade management',
       body: [
         {
           type: 'p',
@@ -108,7 +108,7 @@ const product = {
     },
     {
       type: 'featureRow',
-      title: 'Operations Console',
+      title: 'Operations console',
       body: [
         {
           type: 'p',
@@ -132,7 +132,7 @@ const product = {
     },
     {
       type: 'featureRow',
-      title: 'IaC Management',
+      title: 'IaC management',
       body: [
         {
           type: 'p',
@@ -180,7 +180,7 @@ const product = {
     },
     {
       type: 'featureRow',
-      title: 'Platform Foundations',
+      title: 'Platform foundations',
       body: [
         {
           type: 'p',
@@ -204,7 +204,7 @@ const product = {
     },
     {
       type: 'stats',
-      eyebrow: 'Our Impact',
+      eyebrow: 'Our impact',
       items: [
         {
           value: '88%',
@@ -250,7 +250,7 @@ const product = {
     },
     {
       type: 'posts',
-      eyebrow: 'Learn More',
+      eyebrow: 'Learn more',
       title:
         'Deep dives, best practices, and real-world strategies for Kubernetes at scale',
       items: [

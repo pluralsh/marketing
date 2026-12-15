@@ -13,7 +13,7 @@ const retail = {
   sections: [
     {
       type: 'hero',
-      title: 'Plural for Retail',
+      title: 'Plural for retail',
       description:
         'Power applications with a platform that simplifies Kubernetes management, ensuring uptime, scalability, and secure customer experiences.',
       cta: {
@@ -158,7 +158,7 @@ const retail = {
     },
     {
       type: 'stats',
-      eyebrow: 'Our Impact',
+      eyebrow: 'Our impact',
       items: [
         {
           value: '88%',
@@ -204,7 +204,7 @@ const retail = {
     },
     {
       type: 'posts',
-      eyebrow: 'Learn More',
+      eyebrow: 'Learn more',
       title:
         'Deep dives, best practices, and real-world strategies for Kubernetes at scale',
       items: [

@@ -12,7 +12,7 @@ const teamEfficiency = {
   sections: [
     {
       type: 'hero',
-      title: 'Multiply Your Platform Team’s Impact',
+      title: 'Multiply your platform team’s impact',
       description:
         'Plural eliminates repetitive work, automates critical workflows, and turns your existing team into a force multiplier.',
       cta: {
@@ -27,8 +27,8 @@ const teamEfficiency = {
     },
     {
       type: 'featureGrid',
-      eyebrow: 'The Problem',
-      title: 'Platform Teams are Stretched Thin',
+      eyebrow: 'The problem',
+      title: 'Platform teams are stretched thin',
       items: [
         {
           body: [
@@ -76,8 +76,8 @@ const teamEfficiency = {
     },
     {
       type: 'table',
-      eyebrow: 'The Solution',
-      title: 'Plural Automates the Grind',
+      eyebrow: 'The solution',
+      title: 'Plural automates the grind',
       description:
         'The Plural Effect – Impact on your team in Hours and Dollars',
       rowLabel: 'Task',
@@ -129,11 +129,11 @@ const teamEfficiency = {
     },
     {
       type: 'featureGrid',
-      title: 'Results That Matter',
+      title: 'Results that matter',
       description: 'Proven results that reduce toil and boost velocity.',
       items: [
         {
-          title: 'Fewer Escalations',
+          title: 'Fewer escalations',
           body: [
             {
               type: 'p',
@@ -155,7 +155,7 @@ const teamEfficiency = {
           ],
         },
         {
-          title: 'Happier Developers',
+          title: 'Happier developers',
           body: [
             {
               type: 'p',
@@ -166,7 +166,7 @@ const teamEfficiency = {
           ],
         },
         {
-          title: 'Enablement, Not Gatekeeping',
+          title: 'Enablement, not gatekeeping',
           body: [
             {
               type: 'p',
@@ -177,7 +177,7 @@ const teamEfficiency = {
           ],
         },
         {
-          title: 'More Time for Strategic Work',
+          title: 'More time for strategic work',
           body: [
             {
               type: 'p',
@@ -188,7 +188,7 @@ const teamEfficiency = {
           ],
         },
         {
-          title: 'Less Firefighting, More Engineering',
+          title: 'Less firefighting, more engineering',
           body: [
             {
               type: 'p',
@@ -202,7 +202,7 @@ const teamEfficiency = {
     },
     {
       type: 'cta',
-      title: 'Free Your Team From the Platform Treadmill. Ready to learn more?',
+      title: 'Free your team from the platform treadmill. Ready to learn more?',
       cta: {
         label: 'Book a demo',
         href: '/contact#book-demo',

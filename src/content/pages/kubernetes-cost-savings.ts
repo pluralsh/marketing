@@ -12,7 +12,7 @@ const kubernetesCostSavings = {
   sections: [
     {
       type: 'hero',
-      title: 'Kubernetes Cost Savings',
+      title: 'Kubernetes cost savings',
       description:
         'Reduce Kubernetes overhead with smarter, more efficient management',
       cta: {
@@ -27,7 +27,7 @@ const kubernetesCostSavings = {
     },
     {
       type: 'statement',
-      eyebrow: 'Why You Care',
+      eyebrow: 'Why you care',
       body: 'Managing Kubernetes at scale can quickly become expensive. High operational overhead, inefficient resource utilization, and the need for specialized expertise often inflate costs. Organizations require a solution that streamlines operations while minimizing unnecessary expenses. Plural helps you achieve significant operational cost savings by automating repetitive tasks, optimizing resource allocation, and simplifying complex workflows.',
     },
     {
@@ -170,7 +170,7 @@ const kubernetesCostSavings = {
     },
     {
       type: 'stats',
-      eyebrow: 'Our Impact',
+      eyebrow: 'Our impact',
       items: [
         {
           value: '88%',
@@ -216,7 +216,7 @@ const kubernetesCostSavings = {
     },
     {
       type: 'posts',
-      eyebrow: 'Learn More',
+      eyebrow: 'Learn more',
       title:
         'Deep dives, best practices, and real-world strategies for Kubernetes at scale',
       items: [

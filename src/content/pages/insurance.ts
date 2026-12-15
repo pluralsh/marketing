@@ -13,7 +13,7 @@ const insurance = {
   sections: [
     {
       type: 'hero',
-      title: 'Plural for Insurance',
+      title: 'Plural for insurance',
       description:
         'Streamline multi-cluster Kubernetes operations with a platform built to support insurance workloads, ensure compliance, and maintain high availability.',
       cta: {
@@ -170,7 +170,7 @@ const insurance = {
     },
     {
       type: 'stats',
-      eyebrow: 'Our Impact',
+      eyebrow: 'Our impact',
       items: [
         {
           value: '88%',
@@ -216,7 +216,7 @@ const insurance = {
     },
     {
       type: 'posts',
-      eyebrow: 'Learn More',
+      eyebrow: 'Learn more',
       title:
         'Deep dives, best practices, and real-world strategies for Kubernetes at scale',
       items: [

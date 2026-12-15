@@ -9,7 +9,7 @@ const flows = {
   sections: [
     {
       type: 'hero',
-      title: 'Plural Flows Walkthrough',
+      title: 'Plural Flows walkthrough',
       description:
         'Explore Flows, a holistic application developer experience, integrating GitOps, log aggregation, timeseries metrics, and the full Plural AI suite for automated troubleshooting and remediation.',
       cta: {

@@ -12,7 +12,7 @@ const securityAndCompliance = {
   sections: [
     {
       type: 'hero',
-      title: 'Enhance Security & Compliance',
+      title: 'Enhance security & compliance',
       description: 'Protect sensitive data while meeting regulatory demands',
       cta: {
         label: 'Book a demo',
@@ -126,7 +126,7 @@ const securityAndCompliance = {
     },
     {
       type: 'stats',
-      eyebrow: 'Our Impact',
+      eyebrow: 'Our impact',
       items: [
         {
           value: '88%',
@@ -172,7 +172,7 @@ const securityAndCompliance = {
     },
     {
       type: 'posts',
-      eyebrow: 'Learn More',
+      eyebrow: 'Learn more',
       title:
         'Deep dives, best practices, and real-world strategies for Kubernetes at scale',
       items: [

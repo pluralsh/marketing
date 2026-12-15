@@ -9,7 +9,7 @@ const termsAndConditions = {
   sections: [
     {
       type: 'hero',
-      title: 'Terms and Conditions',
+      title: 'Terms and conditions',
     },
     {
       type: 'richText',

@@ -28,7 +28,7 @@ const lpDemo = {
     },
     {
       type: 'featureRow',
-      title: 'From Insight to Action — with AI at the Core',
+      title: 'From insight to action — with AI at the core',
       body: [
         {
           type: 'p',
@@ -76,7 +76,7 @@ const lpDemo = {
     },
     {
       type: 'featureRow',
-      title: 'Intelligent, Multi-Cloud Fleet-Wide Visibility',
+      title: 'Intelligent, multi-cloud fleet-wide visibility',
       body: [
         {
           type: 'p',
@@ -100,7 +100,7 @@ const lpDemo = {
     },
     {
       type: 'featureRow',
-      title: 'Smarter, Safer Kubernetes Upgrades',
+      title: 'Smarter, safer Kubernetes upgrades',
       body: [
         {
           type: 'p',

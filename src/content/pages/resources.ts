@@ -27,7 +27,7 @@ const resources = {
     },
     {
       type: 'featureGrid',
-      eyebrow: 'Case Studies',
+      eyebrow: 'Case studies',
       items: [
         {
           title:
@@ -72,10 +72,10 @@ const resources = {
     },
     {
       type: 'featureGrid',
-      eyebrow: 'Demo Videos',
+      eyebrow: 'Demo videos',
       items: [
         {
-          title: 'Plural 15 Minute Demo',
+          title: 'Plural 15 minute demo',
           body: [
             {
               type: 'p',

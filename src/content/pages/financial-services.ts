@@ -12,7 +12,7 @@ const financialServices = {
   sections: [
     {
       type: 'hero',
-      title: 'Plural for Financial Services',
+      title: 'Plural for financial services',
       description:
         'Achieve reliable, compliant, and efficient Kubernetes operations with Plural’s purpose-built solutions for complex financial environments.',
       cta: {
@@ -159,7 +159,7 @@ const financialServices = {
     },
     {
       type: 'stats',
-      eyebrow: 'Our Impact',
+      eyebrow: 'Our impact',
       items: [
         {
           value: '88%',
@@ -205,7 +205,7 @@ const financialServices = {
     },
     {
       type: 'posts',
-      eyebrow: 'Learn More',
+      eyebrow: 'Learn more',
       title:
         'Deep dives, best practices, and real-world strategies for Kubernetes at scale',
       items: [

@@ -12,7 +12,7 @@ const simplifyKubernetesComplexity = {
   sections: [
     {
       type: 'hero',
-      title: 'Simplify Kubernetes Complexity',
+      title: 'Simplify Kubernetes complexity',
       description:
         'Effortlessly simplify the complexities of Kubernetes management with a platform designed to enhance efficiency, reduce operational challenges, and empower your teams to focus on innovation.',
       cta: {
@@ -27,7 +27,7 @@ const simplifyKubernetesComplexity = {
     },
     {
       type: 'statement',
-      eyebrow: 'Why You Care',
+      eyebrow: 'Why you care',
       body: 'Managing K8s environments at scale is a significant challenge. From navigating heterogeneous environments to addressing a global skills gap in Kubernetes expertise, organizations face complexity that can slow innovation and disrupt operations. Plural simplifies Kubernetes management with pull request (PR) automation, AI-driven insights, and a single unified interface.',
     },
     {
@@ -164,7 +164,7 @@ const simplifyKubernetesComplexity = {
     },
     {
       type: 'stats',
-      eyebrow: 'Our Impact',
+      eyebrow: 'Our impact',
       items: [
         {
           value: '88%',
@@ -210,7 +210,7 @@ const simplifyKubernetesComplexity = {
     },
     {
       type: 'posts',
-      eyebrow: 'Learn More',
+      eyebrow: 'Learn more',
       title:
         'Deep dives, best practices, and real-world strategies for Kubernetes at scale',
       items: [

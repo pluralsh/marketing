@@ -12,7 +12,7 @@ const internalDeveloperPlatform = {
   sections: [
     {
       type: 'hero',
-      title: 'Build an Internal Developer Platform (IDP)',
+      title: 'Build an internal developer platform (IDP)',
       description:
         'Empower developers to build consistent, secure, and scalable apps with Kubernetes',
       cta: {
@@ -157,7 +157,7 @@ const internalDeveloperPlatform = {
     },
     {
       type: 'stats',
-      eyebrow: 'Our Impact',
+      eyebrow: 'Our impact',
       items: [
         {
           value: '88%',
@@ -203,7 +203,7 @@ const internalDeveloperPlatform = {
     },
     {
       type: 'posts',
-      eyebrow: 'Learn More',
+      eyebrow: 'Learn more',
       title:
         'Deep dives, best practices, and real-world strategies for Kubernetes at scale',
       items: [

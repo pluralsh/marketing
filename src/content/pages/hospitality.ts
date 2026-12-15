@@ -13,7 +13,7 @@ const hospitality = {
   sections: [
     {
       type: 'hero',
-      title: 'Plural for Hospitality',
+      title: 'Plural for hospitality',
       description:
         'Deliver exceptional guest experiences with a platform that simplifies Kubernetes operations, ensuring reliable, scalable, and secure systems across all your services.',
       cta: {
@@ -164,7 +164,7 @@ const hospitality = {
     },
     {
       type: 'stats',
-      eyebrow: 'Our Impact',
+      eyebrow: 'Our impact',
       items: [
         {
           value: '88%',
@@ -210,7 +210,7 @@ const hospitality = {
     },
     {
       type: 'posts',
-      eyebrow: 'Learn More',
+      eyebrow: 'Learn more',
       title:
         'Deep dives, best practices, and real-world strategies for Kubernetes at scale',
       items: [

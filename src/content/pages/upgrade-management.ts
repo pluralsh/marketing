@@ -26,13 +26,13 @@ const upgradeManagement = {
     },
     {
       type: 'featureGrid',
-      eyebrow: 'Why You Care',
-      title: 'Why Upgrades Break Teams',
+      eyebrow: 'Why you care',
+      title: 'Why upgrades break teams',
       description:
         'Kubernetes upgrades are slow, error-prone, and full of deprecation landmines. Even the best teams burn weeks keeping clusters current.',
       items: [
         {
-          title: 'Upgrades Without Guardrails Are Risky',
+          title: 'Upgrades without guardrails are risky',
           body: [
             {
               type: 'p',
@@ -43,7 +43,7 @@ const upgradeManagement = {
           ],
         },
         {
-          title: 'Weeks of Toil, Zero Velocity',
+          title: 'Weeks of toil, zero velocity',
           body: [
             {
               type: 'p',
@@ -57,13 +57,13 @@ const upgradeManagement = {
     },
     {
       type: 'featureGrid',
-      eyebrow: 'Our Solution',
-      title: 'Smarter, Safer Kubernetes Upgrades',
+      eyebrow: 'Our solution',
+      title: 'Smarter, safer Kubernetes upgrades',
       description:
         'Plural automates the entire upgrade path with preflight checks, add-on compatibility analysis, and AI-driven insights — turning weeks of toil into a predictable, one-click rollout.',
       items: [
         {
-          title: 'Automated Pre-flight Checks',
+          title: 'Automated pre-flight checks',
           body: [
             {
               type: 'p',
@@ -84,7 +84,7 @@ const upgradeManagement = {
           ],
         },
         {
-          title: 'API Deprecation Detection',
+          title: 'API deprecation detection',
           body: [
             {
               type: 'p',
@@ -107,7 +107,7 @@ const upgradeManagement = {
           ],
         },
         {
-          title: 'Universal Addon Compatibility Checks',
+          title: 'Universal addon compatibility checks',
           body: [
             {
               type: 'p',
@@ -124,7 +124,7 @@ const upgradeManagement = {
           ],
         },
         {
-          title: 'Upgrade Blockers Analysis',
+          title: 'Upgrade blockers analysis',
           body: [
             {
               type: 'p',
@@ -141,7 +141,7 @@ const upgradeManagement = {
           ],
         },
         {
-          title: 'Smart Version Selection',
+          title: 'Smart version selection',
           body: [
             {
               type: 'p',
@@ -170,7 +170,7 @@ const upgradeManagement = {
           ],
         },
         {
-          title: 'Automated Rollout Pipelines',
+          title: 'Automated rollout pipelines',
           body: [
             {
               type: 'p',
@@ -190,7 +190,7 @@ const upgradeManagement = {
     },
     {
       type: 'stats',
-      eyebrow: 'Our Impact',
+      eyebrow: 'Our impact',
       items: [
         {
           value: '88%',
@@ -236,7 +236,7 @@ const upgradeManagement = {
     },
     {
       type: 'posts',
-      eyebrow: 'Learn More',
+      eyebrow: 'Learn more',
       title:
         'Deep dives, best practices, and real-world strategies for Kubernetes at scale',
       items: [

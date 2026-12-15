@@ -13,7 +13,7 @@ const healthcare = {
   sections: [
     {
       type: 'hero',
-      title: 'Plural for Healthcare',
+      title: 'Plural for healthcare',
       description:
         'Simplify Kubernetes operations to ensure secure, compliant, and reliable systems for healthcare workloads like EHR, telehealth, and medical data applications.',
       cta: {
@@ -168,7 +168,7 @@ const healthcare = {
     },
     {
       type: 'stats',
-      eyebrow: 'Our Impact',
+      eyebrow: 'Our impact',
       items: [
         {
           value: '88%',
@@ -214,7 +214,7 @@ const healthcare = {
     },
     {
       type: 'posts',
-      eyebrow: 'Learn More',
+      eyebrow: 'Learn more',
       title:
         'Deep dives, best practices, and real-world strategies for Kubernetes at scale',
       items: [
