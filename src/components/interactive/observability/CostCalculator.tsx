@@ -9,6 +9,7 @@ import { cn } from '@/utils/cn'
 
 import { type CostInputs, DEFAULT_INPUTS, estimate, usd } from './costModel'
 import { DiagramFrame, Leader } from './DiagramFrame'
+import { VendorLogo } from './vendorLogos'
 
 const COLORS = ['var(--accent)', 'var(--subtle)', 'var(--ink)']
 
@@ -105,117 +106,120 @@ export function CostCalculator() {
       }
       caption="Estimates for comparison only, using AWS us-east-1 on-demand prices and Datadog list prices with an annual commitment. They exclude engineering time, Datadog Flex Logs, and committed-use discounts."
     >
-      <div className="grid lg:grid-cols-[280px_1fr]">
-        <div className="border-line flex flex-col gap-4 border-b p-5 lg:border-r lg:border-b-0">
-          {FIELDS.map((f) => (
-            <label
-              key={f.key}
-              className="block"
-            >
-              <div className="mb-1 flex items-baseline gap-2 text-[13.5px]">
-                <span className="text-body">{f.label}</span>
-                <Leader />
-                <span className="text-ink font-mono text-[12.5px]">
-                  {f.fmt(inputs[f.key])}
-                </span>
-              </div>
-              <input
-                type="range"
-                min={f.min}
-                max={f.max}
-                step={f.step}
-                value={inputs[f.key]}
-                onChange={(e) =>
-                  setInputs({ ...inputs, [f.key]: Number(e.target.value) })
-                }
-                className="range-hairline w-full"
-              />
-            </label>
-          ))}
-        </div>
-
-        <div
-          aria-live="polite"
-          className="flex min-w-0 flex-col justify-center gap-6 p-5"
-        >
-          {results.map((r, i) => (
-            <div key={r.name}>
-              <div className="mb-2 flex items-baseline gap-3">
-                <span
-                  className={cn(
-                    'font-serif text-[19px]',
-                    i === 0 ? 'text-accent-ink' : 'text-ink'
-                  )}
-                >
-                  {r.name}
-                </span>
-                <Leader />
-                <span className="font-serif text-[28px] leading-none tabular-nums">
-                  {usd(r.total)}
-                  <span className="text-muted ml-1 font-sans text-[13px]">
-                    /mo
+      {/* Inputs left, costs right whenever the frame has room for both, so
+          dragging a slider shows its effect beside it. The inputs take one
+          third, so their edge lines up with the breakdown's first column. */}
+      <div className="@container">
+        <div className="grid @2xl:grid-cols-3">
+          <div className="border-line flex flex-col gap-2.5 border-b p-5 @2xl:border-b-0">
+            {FIELDS.map((f) => (
+              <label
+                key={f.key}
+                className="block"
+              >
+                <div className="flex items-baseline gap-2 text-[13.5px]">
+                  <span className="text-body">{f.label}</span>
+                  <Leader />
+                  <span className="text-ink font-mono text-[12.5px]">
+                    {f.fmt(inputs[f.key])}
                   </span>
-                </span>
-              </div>
-              <div className="border-line h-3.5 overflow-hidden border bg-[repeating-linear-gradient(-45deg,var(--line)_0_1px,transparent_1px_6px)]">
-                <motion.div
-                  className="h-full"
-                  style={{ background: COLORS[i] }}
-                  animate={{
-                    width: `${Math.max(1.5, scale(r.total) * 100)}%`,
-                  }}
-                  transition={{ type: 'spring', stiffness: 140, damping: 22 }}
+                </div>
+                <input
+                  type="range"
+                  min={f.min}
+                  max={f.max}
+                  step={f.step}
+                  value={inputs[f.key]}
+                  onChange={(e) =>
+                    setInputs({ ...inputs, [f.key]: Number(e.target.value) })
+                  }
+                  className="range-hairline w-full"
                 />
-              </div>
-              <div className="text-muted mt-1.5 flex flex-wrap justify-between gap-2 text-[12.5px]">
-                <span>{r.footprint}</span>
-                {i > 0 && (
-                  <span className="text-ink font-mono">
-                    {(r.total / ours).toFixed(1)}× Plural Telemetry
+              </label>
+            ))}
+          </div>
+
+          <div
+            aria-live="polite"
+            className="border-line flex min-w-0 flex-col justify-center gap-5 p-5 @2xl:col-span-2 @2xl:border-l"
+          >
+            {results.map((r, i) => (
+              <div key={r.name}>
+                <div className="mb-2 flex items-baseline gap-3">
+                  <span
+                    className={cn(
+                      'font-sans text-[16px] font-medium',
+                      i === 0 ? 'text-accent-ink' : 'text-ink'
+                    )}
+                  >
+                    {r.name}
                   </span>
-                )}
+                  <Leader />
+                  <span className="font-sans text-[24px] leading-none font-medium tabular-nums">
+                    {usd(r.total)}
+                    <span className="text-muted ml-1 font-sans text-[13px]">
+                      /mo
+                    </span>
+                  </span>
+                </div>
+                <div className="border-line h-3.5 overflow-hidden border bg-[repeating-linear-gradient(-45deg,var(--line)_0_1px,transparent_1px_6px)]">
+                  <motion.div
+                    className="h-full"
+                    style={{ background: COLORS[i] }}
+                    animate={{
+                      width: `${Math.max(1.5, scale(r.total) * 100)}%`,
+                    }}
+                    transition={{ type: 'spring', stiffness: 140, damping: 22 }}
+                  />
+                </div>
+                <div className="text-muted mt-1.5 flex flex-wrap justify-between gap-2 text-[12.5px]">
+                  <span>{r.footprint}</span>
+                  {i > 0 && (
+                    <span className="text-ink font-mono">
+                      {(r.total / ours).toFixed(1)}× Plural Telemetry
+                    </span>
+                  )}
+                </div>
               </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="border-line grid border-t @2xl:grid-cols-3">
+          {results.map((r, i) => (
+            <div
+              key={r.name}
+              className={cn(
+                i > 0 && 'border-line border-t @2xl:border-t-0 @2xl:border-l'
+              )}
+            >
+              <div className="border-line flex items-center gap-2 border-b px-4 py-2.5 text-[14px] font-medium">
+                <VendorLogo name={r.name} />
+                {r.name}
+              </div>
+              <table className="w-full border-collapse text-[12.5px]">
+                <tbody>
+                  {r.lines.map((l) => (
+                    <tr
+                      key={l.label}
+                      className="border-line border-b last:border-b-0"
+                    >
+                      <td className="px-4 py-2">
+                        <div className="text-ink">{l.label}</div>
+                        <div className="text-muted text-[11.5px]">
+                          {l.detail}
+                        </div>
+                      </td>
+                      <td className="text-ink px-4 py-2 text-right align-top font-mono tabular-nums">
+                        {usd(l.usd)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           ))}
         </div>
-      </div>
-
-      <div className="border-line grid border-t md:grid-cols-3">
-        {results.map((r, i) => (
-          <div
-            key={r.name}
-            className={cn(
-              i > 0 && 'border-line border-t md:border-t-0 md:border-l'
-            )}
-          >
-            <div className="border-line flex items-center gap-2 border-b px-4 py-2.5 text-[14px] font-medium">
-              <span
-                aria-hidden="true"
-                className="size-2"
-                style={{ background: COLORS[i] }}
-              />
-              {r.name}
-            </div>
-            <table className="w-full border-collapse text-[12.5px]">
-              <tbody>
-                {r.lines.map((l) => (
-                  <tr
-                    key={l.label}
-                    className="border-line border-b last:border-b-0"
-                  >
-                    <td className="px-4 py-2">
-                      <div className="text-ink">{l.label}</div>
-                      <div className="text-muted text-[11.5px]">{l.detail}</div>
-                    </td>
-                    <td className="text-ink px-4 py-2 text-right align-top font-mono tabular-nums">
-                      {usd(l.usd)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ))}
       </div>
     </DiagramFrame>
   )
