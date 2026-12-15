@@ -31,6 +31,10 @@
   --font-sans: var(--font-articulat), 'Inter', system-ui, sans-serif;
   --font-serif: var(--font-newsreader), Georgia, serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, Menlo, monospace;
+  /* Console fonts for product shots only. */
+  --font-console: var(--font-inter), 'Inter', Helvetica, Arial, sans-serif;
+  --font-console-mono:
+    var(--font-monument-semi-mono), ui-monospace, Menlo, monospace;
 }
 
 @theme {
