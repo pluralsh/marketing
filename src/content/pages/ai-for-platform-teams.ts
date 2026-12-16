@@ -12,7 +12,7 @@ const aiForPlatformTeams = {
   sections: [
     {
       type: 'hero',
-      title: 'AI for platform teams',
+      title: 'AI for Platform Teams',
       description:
         'Faster troubleshooting. Smarter decisions. Less manual toil.',
       cta: {
@@ -27,7 +27,7 @@ const aiForPlatformTeams = {
     },
     {
       type: 'statement',
-      eyebrow: 'Why you care',
+      eyebrow: 'Why You Care',
       body: 'Kubernetes operations are noisy, complex, and often reactive. Plural’s integrated AI removes the guesswork by analyzing real-time telemetry across your fleet — surfacing root causes, recommending precise fixes, and generating pull requests to implement them. It’s like adding your most experienced SRE to every incident, on every cluster, instantly.',
     },
     {
@@ -226,7 +226,7 @@ const aiForPlatformTeams = {
     },
     {
       type: 'stats',
-      eyebrow: 'Our impact',
+      eyebrow: 'Our Impact',
       items: [
         {
           value: '88%',
@@ -272,7 +272,7 @@ const aiForPlatformTeams = {
     },
     {
       type: 'posts',
-      eyebrow: 'Learn more',
+      eyebrow: 'Learn More',
       title:
         'Deep dives, best practices, and real-world strategies for Kubernetes at scale',
       items: [
