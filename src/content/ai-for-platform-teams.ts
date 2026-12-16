@@ -124,28 +124,6 @@ export const platformTeamFeatures: ContentSection[] = [
 
 export const platformTeamProof: ContentSection[] = [
   {
-    type: 'stats',
-    eyebrow: 'Our impact',
-    items: [
-      {
-        value: '88%',
-        label: 'Reduction in operational costs',
-      },
-      {
-        value: '95%',
-        label: 'Reduction in day-2 operations',
-      },
-      {
-        value: '50%',
-        label: 'Increased bandwidth for your engineers',
-      },
-      {
-        value: '50%',
-        label: 'ROI over 3 years',
-      },
-    ],
-  },
-  {
     type: 'testimonials',
     eyebrow: 'Client voices',
     items: [
