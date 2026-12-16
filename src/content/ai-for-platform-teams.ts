@@ -125,7 +125,7 @@ export const platformTeamFeatures: ContentSection[] = [
 export const platformTeamProof: ContentSection[] = [
   {
     type: 'stats',
-    eyebrow: 'Our Impact',
+    eyebrow: 'Our impact',
     items: [
       {
         value: '88%',
@@ -147,7 +147,7 @@ export const platformTeamProof: ContentSection[] = [
   },
   {
     type: 'testimonials',
-    eyebrow: 'Client Voices',
+    eyebrow: 'Client voices',
     items: [
       {
         quote:
