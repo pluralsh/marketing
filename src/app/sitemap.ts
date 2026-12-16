@@ -7,6 +7,7 @@ import { contentPages } from '@/content/pages'
 // Hand-built routes under src/app/[locale]/(light|dark). Noindexed pages are omitted.
 const STATIC_PATHS = [
   '/about',
+  '/ai-for-platform-teams',
   '/careers',
   '/contact',
   '/customers',
