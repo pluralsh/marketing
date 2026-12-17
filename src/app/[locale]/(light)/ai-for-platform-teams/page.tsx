@@ -267,7 +267,7 @@ export default function AiForPlatformTeamsPage() {
       >
         <SectionHeading
           eyebrow="How it works"
-          title="From trigger to approved PR"
+          title="You stay in control from trigger to approval"
           className="px-gutter pt-section pb-10"
         />
         <StepTimeline steps={steps} />
