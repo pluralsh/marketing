@@ -42,6 +42,8 @@ export type SolutionPageContent = {
       visual: React.ReactNode
     }[]
   }
+  /** Optional heading above the feature rows. */
+  featuresTitle?: React.ReactNode
   features?: {
     eyebrow: string
     title: string
@@ -62,6 +64,7 @@ export function SolutionPage({ content }: { content: SolutionPageContent }) {
     proof,
     problem,
     approach,
+    featuresTitle,
     features,
     afterFeatures,
     howItWorks,
@@ -148,6 +151,7 @@ export function SolutionPage({ content }: { content: SolutionPageContent }) {
 
       {features && (
         <Section className="flex flex-col gap-[clamp(64px,8vw,112px)]">
+          {featuresTitle && <SectionHeading title={featuresTitle} />}
           {features.map((feature, i) => (
             <FeatureRow
               key={feature.title}

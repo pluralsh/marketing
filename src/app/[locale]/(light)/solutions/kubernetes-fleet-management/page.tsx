@@ -9,6 +9,7 @@ import {
 import { FleetFanout } from '@/components/product/FleetFanout'
 import { ShotPlaceholder } from '@/components/product/ShotPlaceholder'
 import { FleetOverviewSnippet } from '@/components/product/SolutionSnippets'
+import { WorkbenchMock } from '@/components/product/WorkbenchMock'
 import { ResultsInfographic } from '@/components/sections/ResultsInfographic'
 import { Accent } from '@/components/sections/Section'
 import {
@@ -34,11 +35,11 @@ const content: SolutionPageContent = {
     eyebrow: 'Kubernetes fleet management',
     title: (
       <>
-        Run every cluster from <Accent>one place</Accent>
+        Automate cluster operations across your fleet <Accent>with AI</Accent>
       </>
     ),
     description:
-      'Plural gives your platform team one control plane for every cluster across cloud, on-prem and edge. Deploy with GitOps, keep configuration consistent, and let agents handle routine upgrades and fixes. Every change arrives as a pull request you approve.',
+      'One control plane to manage every Kubernetes cluster across cloud, on-prem and edge, from provisioning to upgrades. Governed agents take on the toil so your team gets more done. Built for security, with zero inbound access.',
     media: <FleetOverviewSnippet />,
   },
   proof: <ResultsInfographic />,
@@ -53,7 +54,7 @@ const content: SolutionPageContent = {
   approach: {
     title: (
       <>
-        Consistent, visible and <Accent>automated</Accent>
+        One control plane built for <Accent>consistency and security</Accent>
       </>
     ),
     benefits: [
@@ -85,6 +86,12 @@ const content: SolutionPageContent = {
       },
     ],
   },
+  featuresTitle: (
+    <>
+      Simplify multi-cluster management with GitOps and{' '}
+      <Accent>AI automation</Accent>
+    </>
+  ),
   features: [
     {
       eyebrow: 'Fleet-scale GitOps',
@@ -112,6 +119,13 @@ const content: SolutionPageContent = {
       body: 'Sentinels run integration tests across your fleet after an upgrade or network change, and use AI to review logs and resource health against rules your team keeps in Git.',
       media: <SentinelSweepSnippet />,
       link: { label: 'Explore Sentinels', href: '/products/sentinels' },
+    },
+    {
+      eyebrow: 'Agentic workflows',
+      title: 'Automate cluster operations with agents',
+      body: 'Kick off an agent in Workbenches and let it handle routine work like cluster upgrades. Request the next Kubernetes version, and within minutes the agent flags blockers, opens the PRs, ready for you to review and approve before anything changes.',
+      media: <WorkbenchMock />,
+      link: { label: 'Explore Workbenches', href: '/workbenches' },
     },
   ],
   howItWorks: {
