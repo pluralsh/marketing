@@ -43,7 +43,7 @@ export default function ObservabilityPage() {
   return (
     <>
       <PageHero
-        eyebrow="Agent-Ready Observability"
+        eyebrow="Agent-ready observability"
         title={
           <>
             Logs, metrics, and traces, <Accent>built on S3</Accent>

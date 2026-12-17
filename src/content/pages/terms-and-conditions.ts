@@ -4,12 +4,13 @@ import type { ContentPage } from '@/content/types'
 const termsAndConditions = {
   path: '/legal/terms-and-conditions',
   meta: {
+    title: 'Terms and Conditions | Plural',
     noindex: false,
   },
   sections: [
     {
       type: 'hero',
-      title: 'Terms and Conditions',
+      title: 'Terms and conditions',
     },
     {
       type: 'richText',

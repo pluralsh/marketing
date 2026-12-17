@@ -4,12 +4,13 @@ import type { ContentPage } from '@/content/types'
 const upgradeReadiness = {
   path: '/why-plural/upgrade-readiness',
   meta: {
+    title: 'Stay Secure and Compliant — Without Upgrade Pain | Plural',
     noindex: true,
   },
   sections: [
     {
       type: 'hero',
-      title: 'Stay Secure and Compliant — Without Upgrade Pain',
+      title: 'Stay secure and compliant — without upgrade pain',
       description:
         'Plural automates Kubernetes upgrades with validation, compatibility checks, and safe rollouts — reducing risk and saving engineering time.',
       cta: {
@@ -20,8 +21,8 @@ const upgradeReadiness = {
     },
     {
       type: 'featureGrid',
-      eyebrow: 'The Problem',
-      title: 'The Cost of a Delay',
+      eyebrow: 'The problem',
+      title: 'The cost of a delay',
       items: [
         {
           body: [
@@ -59,8 +60,8 @@ const upgradeReadiness = {
     },
     {
       type: 'featureRow',
-      eyebrow: 'The Solution',
-      title: "Plural's Upgrade Autopilot",
+      eyebrow: 'The solution',
+      title: "Plural's Upgrade Assistant",
       body: [
         {
           type: 'p',
@@ -90,7 +91,7 @@ const upgradeReadiness = {
     },
     {
       type: 'featureGrid',
-      title: 'Why Plural Delivers for your Whole Team',
+      title: 'Why Plural delivers for your whole team',
       description: 'Proven results that reduce toil and boost velocity.',
       items: [
         {
@@ -130,7 +131,7 @@ const upgradeReadiness = {
     },
     {
       type: 'cta',
-      title: 'Your Upgrade Playbook — \nAutomated. Ready to learn more?',
+      title: 'Your upgrade playbook — \nautomated. Ready to learn more?',
       cta: {
         label: 'Book a demo',
         href: '/contact#book-demo',

@@ -12,7 +12,7 @@ const democratizeKubernetesExpertise = {
   sections: [
     {
       type: 'hero',
-      title: 'Democratize Kubernetes Expertise',
+      title: 'Democratize Kubernetes expertise',
       description:
         'Empower teams of all skill levels to confidently manage Kubernetes',
       cta: {
@@ -117,7 +117,7 @@ const democratizeKubernetesExpertise = {
     },
     {
       type: 'stats',
-      eyebrow: 'Our Impact',
+      eyebrow: 'Our impact',
       items: [
         {
           value: '88%',
@@ -163,7 +163,7 @@ const democratizeKubernetesExpertise = {
     },
     {
       type: 'posts',
-      eyebrow: 'Learn More',
+      eyebrow: 'Learn more',
       title:
         'Deep dives, best practices, and real-world strategies for Kubernetes at scale',
       items: [

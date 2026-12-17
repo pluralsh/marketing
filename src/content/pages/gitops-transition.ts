@@ -136,7 +136,7 @@ const gitopsTransition = {
     },
     {
       type: 'stats',
-      eyebrow: 'Our Impact',
+      eyebrow: 'Our impact',
       items: [
         {
           value: '88%',
@@ -182,7 +182,7 @@ const gitopsTransition = {
     },
     {
       type: 'posts',
-      eyebrow: 'Learn More',
+      eyebrow: 'Learn more',
       title:
         'Deep dives, best practices, and real-world strategies for Kubernetes at scale',
       items: [

@@ -2,11 +2,12 @@ import type { Metadata } from 'next'
 
 import { SITE_URL } from '@/constants'
 
+/** Default link preview for every page, exported from the product-shot kit. */
 export const OG_IMAGE = {
-  url: '/api/og',
+  url: '/images/og/plural.png',
   width: 1200,
   height: 630,
-  alt: 'Plural | AI for infrastructure',
+  alt: 'Plural: infra agents grounded in production',
 }
 
 /** Site-wide defaults; set on the root layout so every route inherits them. */

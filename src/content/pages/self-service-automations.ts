@@ -12,7 +12,7 @@ const selfServiceAutomations = {
   sections: [
     {
       type: 'hero',
-      title: 'Self-service for Developers, Without the Bottlenecks',
+      title: 'Self-service for developers, without the bottlenecks',
       description:
         'Empower engineers with repeatable, auditable workflows while platform teams focus on higher-value enablement instead of ad-hoc requests.',
       cta: {
@@ -23,13 +23,13 @@ const selfServiceAutomations = {
     },
     {
       type: 'featureGrid',
-      eyebrow: 'Your Challenge',
-      title: 'From Tickets to Autonomy',
+      eyebrow: 'Your challenge',
+      title: 'From tickets to autonomy',
       description:
         'Building true self-service isn’t just about exposing APIs — it’s about creating workflows that are repeatable, governed, and resilient at scale. Without that foundation, platform teams drown in one-off requests while developers lose trust in the paths provided.',
       items: [
         {
-          title: 'Golden Paths, Not One-Offs',
+          title: 'Golden paths, not one-offs',
           body: [
             {
               type: 'p',
@@ -40,7 +40,7 @@ const selfServiceAutomations = {
           ],
         },
         {
-          title: 'Platform Teams Overloaded',
+          title: 'Platform teams overloaded',
           body: [
             {
               type: 'p',
@@ -54,8 +54,8 @@ const selfServiceAutomations = {
     },
     {
       type: 'featureRow',
-      eyebrow: 'Our Solution',
-      title: 'GitOps-Driven Self-Service',
+      eyebrow: 'Our solution',
+      title: 'GitOps-driven self-service',
       body: [
         {
           type: 'p',
@@ -81,7 +81,7 @@ const selfServiceAutomations = {
     },
     {
       type: 'featureRow',
-      title: 'Service Catalogs Built for Scale',
+      title: 'Service catalogs built for scale',
       body: [
         {
           type: 'p',
@@ -107,7 +107,7 @@ const selfServiceAutomations = {
     },
     {
       type: 'featureRow',
-      title: 'Free Platform Engineers from Tedious Support',
+      title: 'Free platform engineers from tedious support',
       body: [
         {
           type: 'p',
@@ -127,7 +127,7 @@ const selfServiceAutomations = {
     },
     {
       type: 'stats',
-      eyebrow: 'Our Impact',
+      eyebrow: 'Our impact',
       items: [
         {
           value: '88%',
@@ -173,7 +173,7 @@ const selfServiceAutomations = {
     },
     {
       type: 'posts',
-      eyebrow: 'Learn More',
+      eyebrow: 'Learn more',
       title:
         'Deep dives, best practices, and real-world strategies for Kubernetes at scale',
       items: [

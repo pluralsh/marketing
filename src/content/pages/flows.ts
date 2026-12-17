@@ -4,12 +4,13 @@ import type { ContentPage } from '@/content/types'
 const flows = {
   path: '/resources/demos/flows',
   meta: {
+    title: 'Plural Flows Walkthrough | Plural',
     noindex: true,
   },
   sections: [
     {
       type: 'hero',
-      title: 'Plural Flows Walkthrough',
+      title: 'Plural Flows walkthrough',
       description:
         'Explore Flows, a holistic application developer experience, integrating GitOps, log aggregation, timeseries metrics, and the full Plural AI suite for automated troubleshooting and remediation.',
       cta: {

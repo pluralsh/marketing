@@ -20,8 +20,8 @@ const aiAdvantage = {
     },
     {
       type: 'featureGrid',
-      eyebrow: 'The Problem',
-      title: 'Why DIY or Bolt-on AI Fails',
+      eyebrow: 'The problem',
+      title: 'Why DIY or bolt-on AI fails',
       items: [
         {
           body: [
@@ -65,8 +65,8 @@ const aiAdvantage = {
     },
     {
       type: 'featureRow',
-      eyebrow: 'Our Solution',
-      title: 'AI With Live Infrastructure Context',
+      eyebrow: 'Our solution',
+      title: 'AI with live infrastructure context',
       body: [
         {
           type: 'p',
@@ -92,7 +92,7 @@ const aiAdvantage = {
     },
     {
       type: 'featureRow',
-      title: 'Governance Built In',
+      title: 'Governance built in',
       body: [
         {
           type: 'p',
@@ -116,7 +116,7 @@ const aiAdvantage = {
     },
     {
       type: 'featureRow',
-      title: 'Human-in-the-Loop Safety',
+      title: 'Human-in-the-loop safety',
       body: [
         {
           type: 'p',
@@ -140,7 +140,7 @@ const aiAdvantage = {
     },
     {
       type: 'featureRow',
-      title: 'AI That Acts, Not Just Chats',
+      title: 'AI that acts, not just chats',
       body: [
         {
           type: 'p',
@@ -162,7 +162,7 @@ const aiAdvantage = {
     },
     {
       type: 'table',
-      title: "Why It's Different",
+      title: "Why it's different",
       description:
         'Plural’s AI Copilot isn’t a bolt-on — it’s embedded in how the platform works.',
       rowLabel: 'Capability',
@@ -225,11 +225,11 @@ const aiAdvantage = {
     },
     {
       type: 'featureGrid',
-      title: 'Why Plural Delivers for your Whole Team',
+      title: 'Why Plural delivers for your whole team',
       description: 'Proven results that reduce toil and boost velocity.',
       items: [
         {
-          title: '10x Faster Incident Response',
+          title: '10x faster incident response',
           body: [
             {
               type: 'p',
@@ -251,7 +251,7 @@ const aiAdvantage = {
           ],
         },
         {
-          title: 'Flattened Technical Curve',
+          title: 'Flattened technical curve',
           body: [
             {
               type: 'p',
@@ -262,7 +262,7 @@ const aiAdvantage = {
           ],
         },
         {
-          title: 'Make Everyone a 10x Engineer',
+          title: 'Make everyone a 10x engineer',
           body: [
             {
               type: 'p',
@@ -297,7 +297,7 @@ const aiAdvantage = {
     {
       type: 'cta',
       title:
-        'This Is What AI Infrastructure Should \nLook Like. See how we can help.',
+        'This is what AI infrastructure should \nlook like. See how we can help.',
       cta: {
         label: 'Book a demo',
         href: '/contact#book-demo',

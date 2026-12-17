@@ -12,7 +12,7 @@ const aiPoweredPlatform = {
   sections: [
     {
       type: 'hero',
-      title: 'AI That Understands Your Infrastructure',
+      title: 'AI that understands your infrastructure',
       description:
         'Plural’s AI agents query, diagnose, and remediate across Kubernetes and Terraform — generating manifests, PRs, and workflows that keep your platform running smoothly.',
       cta: {
@@ -26,13 +26,13 @@ const aiPoweredPlatform = {
     },
     {
       type: 'featureGrid',
-      eyebrow: 'Your Challenge',
-      title: 'Making AI-Ops Safe for Infrastructure',
+      eyebrow: 'Your challenge',
+      title: 'Making AI-Ops safe for infrastructure',
       description:
         'AI has the potential to transform infrastructure operations — but applying it directly to Kubernetes fleets and cloud resources isn’t trivial. The risks are high, the data is fragmented, and the guardrails most enterprises need just aren’t there. Without the right foundations, AI can create more problems than it solves.',
       items: [
         {
-          title: 'Governance That Scales',
+          title: 'Governance that scales',
           body: [
             {
               type: 'p',
@@ -43,7 +43,7 @@ const aiPoweredPlatform = {
           ],
         },
         {
-          title: 'Human-in-the-loop by Design',
+          title: 'Human-in-the-loop by design',
           body: [
             {
               type: 'p',
@@ -54,7 +54,7 @@ const aiPoweredPlatform = {
           ],
         },
         {
-          title: 'RAG for Real Infrastructure',
+          title: 'RAG for real infrastructure',
           body: [
             {
               type: 'p',
@@ -65,7 +65,7 @@ const aiPoweredPlatform = {
           ],
         },
         {
-          title: 'Explainability Built In',
+          title: 'Explainability built in',
           body: [
             {
               type: 'p',
@@ -79,13 +79,13 @@ const aiPoweredPlatform = {
     },
     {
       type: 'featureGrid',
-      eyebrow: 'Our Solution',
-      title: 'AI-Native Control for Infrastructure',
+      eyebrow: 'Our solution',
+      title: 'AI-native control for infrastructure',
       description:
         'Plural is the AI-native control plane built for enterprise platform teams. We combine governance, human-in-the-loop workflows, and real-time infrastructure context into one system — so you can safely apply AI to the hardest problems in Kubernetes and cloud management.',
       items: [
         {
-          title: 'Powerful Agentic Platform Workflows',
+          title: 'Powerful agentic platform workflows',
           body: [
             {
               type: 'p',
@@ -114,7 +114,7 @@ const aiPoweredPlatform = {
           ],
         },
         {
-          title: 'AI Insights & Auto Troubleshooting',
+          title: 'AI insights & auto troubleshooting',
           body: [
             {
               type: 'p',
@@ -149,7 +149,7 @@ const aiPoweredPlatform = {
           ],
         },
         {
-          title: 'Query & Understand Your Infrastructure with Natural Language',
+          title: 'Query & understand your infrastructure with natural language',
           body: [
             {
               type: 'p',
@@ -176,7 +176,7 @@ const aiPoweredPlatform = {
           ],
         },
         {
-          title: 'Cost Analysis & Intelligent Right-Sizing',
+          title: 'Cost analysis & intelligent right-sizing',
           body: [
             {
               type: 'p',
@@ -205,7 +205,7 @@ const aiPoweredPlatform = {
           ],
         },
         {
-          title: 'Enterprise-Grade Security',
+          title: 'Enterprise-grade security',
           body: [
             {
               type: 'p',
@@ -237,7 +237,7 @@ const aiPoweredPlatform = {
     },
     {
       type: 'stats',
-      eyebrow: 'Our Impact',
+      eyebrow: 'Our impact',
       items: [
         {
           value: '88%',
@@ -283,7 +283,7 @@ const aiPoweredPlatform = {
     },
     {
       type: 'posts',
-      eyebrow: 'Learn More',
+      eyebrow: 'Learn more',
       title:
         'Deep dives, best practices, and real-world strategies for Kubernetes at scale',
       items: [

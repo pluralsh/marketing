@@ -11,7 +11,7 @@ const platformFoundations = {
   sections: [
     {
       type: 'hero',
-      title: 'Platform Foundations',
+      title: 'Platform foundations',
       description:
         'Plural offers unmatched flexibility and adaptability, allowing organizations to deploy Kubernetes solutions seamlessly across any infrastructure setup. Whether you prefer a SaaS model or a self-hosted environment, Plural’s architecture empowers you to maintain full control over your deployments while optimizing for your specific cloud needs.',
       cta: {
@@ -26,7 +26,7 @@ const platformFoundations = {
     },
     {
       type: 'featureRow',
-      title: 'Pull-based Architecture',
+      title: 'Pull-based architecture',
       body: [
         {
           type: 'p',
@@ -40,7 +40,7 @@ const platformFoundations = {
     },
     {
       type: 'featureRow',
-      title: 'Multi-cloud and Hybrid Compatibility',
+      title: 'Multi-cloud and hybrid compatibility',
       body: [
         {
           type: 'p',
@@ -58,7 +58,7 @@ const platformFoundations = {
     },
     {
       type: 'featureRow',
-      title: 'Flexible Deployment Options',
+      title: 'Flexible deployment options',
       body: [
         {
           type: 'p',
@@ -76,7 +76,7 @@ const platformFoundations = {
     },
     {
       type: 'stats',
-      eyebrow: 'Our Impact',
+      eyebrow: 'Our impact',
       items: [
         {
           value: '88%',
@@ -122,7 +122,7 @@ const platformFoundations = {
     },
     {
       type: 'posts',
-      eyebrow: 'Learn More',
+      eyebrow: 'Learn more',
       title:
         'Deep dives, best practices, and real-world strategies for Kubernetes at scale',
       items: [

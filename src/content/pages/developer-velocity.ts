@@ -13,7 +13,7 @@ const developerVelocity = {
   sections: [
     {
       type: 'hero',
-      title: 'How Plural Unblocks Your Developers',
+      title: 'How Plural unblocks your developers',
       description:
         'When your DevOps team stops being the bottleneck, your developers start shipping faster.',
       cta: {
@@ -24,8 +24,8 @@ const developerVelocity = {
     },
     {
       type: 'featureGrid',
-      eyebrow: 'The Problem',
-      title: 'Sound Familiar?',
+      eyebrow: 'The problem',
+      title: 'Sound familiar?',
       items: [
         {
           body: [
@@ -55,13 +55,13 @@ const developerVelocity = {
     },
     {
       type: 'featureGrid',
-      eyebrow: 'The Solution',
-      title: 'Plural Enables Developer Velocity',
+      eyebrow: 'The solution',
+      title: 'Plural enables developer velocity',
       description:
         'Plural gives developers direct access to the tools and insights they need — without waiting on platform teams. AI-driven troubleshooting, self-service workflows, and a clean portal into infrastructure help reduce ticket load and speed up delivery.',
       items: [
         {
-          title: 'Flows That Empower Developers',
+          title: 'Flows that empower developers',
           body: [
             {
               type: 'p',
@@ -72,7 +72,7 @@ const developerVelocity = {
           ],
         },
         {
-          title: 'AI-Powered Troubleshooting',
+          title: 'AI-powered troubleshooting',
           body: [
             {
               type: 'p',
@@ -83,7 +83,7 @@ const developerVelocity = {
           ],
         },
         {
-          title: 'Service Catalog for Self-Service',
+          title: 'Service catalog for self-service',
           body: [
             {
               type: 'p',
@@ -94,7 +94,7 @@ const developerVelocity = {
           ],
         },
         {
-          title: 'Pull Requests, Not Bottlenecks',
+          title: 'Pull requests, not bottlenecks',
           body: [
             {
               type: 'p',
@@ -108,11 +108,11 @@ const developerVelocity = {
     },
     {
       type: 'featureGrid',
-      title: 'Results That Matter',
+      title: 'Results that matter',
       description: 'Proven results that reduce toil and boost velocity.',
       items: [
         {
-          title: 'Fewer Tickets',
+          title: 'Fewer tickets',
           body: [
             {
               type: 'p',
@@ -123,7 +123,7 @@ const developerVelocity = {
           ],
         },
         {
-          title: 'More Confident Devs',
+          title: 'More confident devs',
           body: [
             {
               type: 'p',
@@ -134,7 +134,7 @@ const developerVelocity = {
           ],
         },
         {
-          title: 'Shorter Feedback Loops',
+          title: 'Shorter feedback loops',
           body: [
             {
               type: 'p',
@@ -145,7 +145,7 @@ const developerVelocity = {
           ],
         },
         {
-          title: 'Accelerators, Not Blockers',
+          title: 'Accelerators, not blockers',
           body: [
             {
               type: 'p',
@@ -156,7 +156,7 @@ const developerVelocity = {
           ],
         },
         {
-          title: 'Higher Deployment Frequency',
+          title: 'Higher deployment frequency',
           body: [
             {
               type: 'p',
@@ -167,7 +167,7 @@ const developerVelocity = {
           ],
         },
         {
-          title: 'Less Context Switching',
+          title: 'Less context switching',
           body: [
             {
               type: 'p',
@@ -181,7 +181,7 @@ const developerVelocity = {
     },
     {
       type: 'cta',
-      title: 'Start Solving Platform Problems \nToday. Not next quarter.',
+      title: 'Start solving platform problems \ntoday. Not next quarter.',
       cta: {
         label: 'Book a demo',
         href: '/contact#book-demo',

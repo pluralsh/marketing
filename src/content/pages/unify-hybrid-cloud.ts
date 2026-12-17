@@ -12,7 +12,7 @@ const unifyHybridCloud = {
   sections: [
     {
       type: 'hero',
-      title: 'Unify Hybrid Cloud',
+      title: 'Unify hybrid cloud',
       description:
         'Streamline Kubernetes management across on-prem, multi-cloud, and hybrid environments',
       cta: {
@@ -111,7 +111,7 @@ const unifyHybridCloud = {
     },
     {
       type: 'stats',
-      eyebrow: 'Our Impact',
+      eyebrow: 'Our impact',
       items: [
         {
           value: '88%',
@@ -157,7 +157,7 @@ const unifyHybridCloud = {
     },
     {
       type: 'posts',
-      eyebrow: 'Learn More',
+      eyebrow: 'Learn more',
       title:
         'Deep dives, best practices, and real-world strategies for Kubernetes at scale',
       items: [

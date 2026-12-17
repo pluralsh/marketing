@@ -4,12 +4,13 @@ import type { ContentPage } from '@/content/types'
 const whyPlural = {
   path: '/why-plural',
   meta: {
+    title: 'Why Leading Platform Teams Choose Plural | Plural',
     noindex: true,
   },
   sections: [
     {
       type: 'hero',
-      title: 'Why Leading Platform Teams Choose Plural',
+      title: 'Why leading platform teams choose Plural',
       description:
         'Skip the endless tooling decisions, half-built internal platforms, and long DevOps backlogs. Plural is the AI-native control plane that helps you move faster, stay secure, and operate infrastructure with confidence. Plural gives you the speed of automation, the leverage of AI, and the peace of mind of years of battle-tested infrastructure intelligence – all in one platform.',
       cta: {
@@ -24,7 +25,7 @@ const whyPlural = {
     },
     {
       type: 'featureGrid',
-      eyebrow: 'The Problem',
+      eyebrow: 'The problem',
       title: 'You could...',
       items: [
         {
@@ -59,7 +60,7 @@ const whyPlural = {
     },
     {
       type: 'table',
-      title: 'Plural Gives You Leverage — Not Just Tools',
+      title: 'Plural gives you leverage — not just tools',
       description:
         'See how building your own platform stacks up against what Plural has to offer.',
       columns: [
@@ -107,7 +108,7 @@ const whyPlural = {
     },
     {
       type: 'featureGrid',
-      title: 'Why Plural Delivers for your Whole Team',
+      title: 'Why Plural delivers for your whole team',
       items: [
         {
           eyebrow: 'For VPS',
@@ -142,7 +143,7 @@ const whyPlural = {
           ],
         },
         {
-          eyebrow: 'For Engineers',
+          eyebrow: 'For engineers',
           title: 'Streamlined operations',
           body: [
             {
@@ -152,7 +153,7 @@ const whyPlural = {
           ],
         },
         {
-          eyebrow: 'For Engineers',
+          eyebrow: 'For engineers',
           title: 'Smart automation',
           body: [
             {
@@ -164,7 +165,7 @@ const whyPlural = {
           ],
         },
         {
-          eyebrow: 'For Engineers',
+          eyebrow: 'For engineers',
           title: 'Built-in AI helper',
           body: [
             {
@@ -177,8 +178,8 @@ const whyPlural = {
     },
     {
       type: 'table',
-      eyebrow: 'The Solution',
-      title: 'Plural Automates the Grind',
+      eyebrow: 'The solution',
+      title: 'Plural automates the grind',
       description:
         'The Plural Effect – Impact on your team in Hours and Dollars',
       rowLabel: 'Task',

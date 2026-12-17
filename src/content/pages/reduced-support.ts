@@ -12,7 +12,7 @@ const reducedSupport = {
   sections: [
     {
       type: 'hero',
-      title: 'Reduce Platform Support Burden',
+      title: 'Reduce platform support burden',
       description:
         'Empower platform teams and developers with AI-powered insights and self-service capabilities for faster issue resolution',
       cta: {
@@ -23,12 +23,12 @@ const reducedSupport = {
     },
     {
       type: 'statement',
-      eyebrow: 'Why You Care',
+      eyebrow: 'Why you care',
       body: "Supporting and troubleshooting Kubernetes applications is a complex challenge that often creates bottlenecks for both platform teams and developers. SRE, DevOps, and platform engineers spend significant time diagnosing issues and supporting application teams, while developers are blocked waiting for expert assistance. Plural's AI-powered platform transforms this experience by providing intelligent insights and self-service capabilities that accelerate issue resolution and reduce the support burden on platform teams.",
     },
     {
       type: 'featureRow',
-      title: 'Accelerate issue resolution with Plural’s AI Copilot',
+      title: 'Accelerate issue resolution with Plural’s AI copilot',
       body: [
         {
           type: 'p',
@@ -188,7 +188,7 @@ const reducedSupport = {
     },
     {
       type: 'stats',
-      eyebrow: 'Our Impact',
+      eyebrow: 'Our impact',
       items: [
         {
           value: '88%',
@@ -234,7 +234,7 @@ const reducedSupport = {
     },
     {
       type: 'posts',
-      eyebrow: 'Learn More',
+      eyebrow: 'Learn more',
       title:
         'Deep dives, best practices, and real-world strategies for Kubernetes at scale',
       items: [

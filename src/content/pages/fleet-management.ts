@@ -12,7 +12,7 @@ const fleetManagement = {
   sections: [
     {
       type: 'hero',
-      title: 'Kubernetes Fleet Management',
+      title: 'Kubernetes fleet management',
       description:
         'Centralized control for simplified and scalable Kubernetes operations',
       cta: {
@@ -23,7 +23,7 @@ const fleetManagement = {
     },
     {
       type: 'statement',
-      eyebrow: 'Why You Care',
+      eyebrow: 'Why you care',
       body: 'Kubernetes is powerful but complex. Managing clusters at scale, ensuring security, and maintaining consistency across environments can overwhelm even experienced teams. Fragmented tools and manual processes add to the burden, making efficient K8s management a significant challenge. Plural centralizes K8s management, streamlining operations across on-premises, multi-cloud, and hybrid environments.',
     },
     {
@@ -150,7 +150,7 @@ const fleetManagement = {
     },
     {
       type: 'stats',
-      eyebrow: 'Our Impact',
+      eyebrow: 'Our impact',
       items: [
         {
           value: '88%',
@@ -196,7 +196,7 @@ const fleetManagement = {
     },
     {
       type: 'posts',
-      eyebrow: 'Learn More',
+      eyebrow: 'Learn more',
       title:
         'Deep dives, best practices, and real-world strategies for Kubernetes at scale',
       items: [

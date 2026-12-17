@@ -4,12 +4,13 @@ import type { ContentPage } from '@/content/types'
 const pluralAiWalkthrough = {
   path: '/resources/demos/plural-ai-walkthrough',
   meta: {
+    title: 'Plural AI Walkthrough | Plural',
     noindex: true,
   },
   sections: [
     {
       type: 'hero',
-      title: 'Plural AI Walkthrough',
+      title: 'Plural AI walkthrough',
       description:
         'Take a deep dive into Plural with this 15-minute walkthrough. Explore how its features simplify Kubernetes management, from automated upgrades to compliance enforcement, and see Plural in action managing multi-cluster environments with ease.',
       cta: {

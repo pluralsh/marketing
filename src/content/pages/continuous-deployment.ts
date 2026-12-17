@@ -11,7 +11,7 @@ const continuousDeployment = {
   sections: [
     {
       type: 'hero',
-      title: 'Enterprise Scale Continuous Deployment',
+      title: 'Enterprise scale continuous deployment',
       description:
         'Get code to cluster with ease. Stop stitching together Argo, Flux, and custom scripts. Plural gives you a single deployment system that scales to any number of clusters, unifies infra and app delivery, and bakes in governance from day one.',
       cta: {
@@ -22,7 +22,7 @@ const continuousDeployment = {
     },
     {
       type: 'featureRow',
-      title: 'Deploy to Kubernetes Anywhere',
+      title: 'Deploy to Kubernetes anywhere',
       body: [
         {
           type: 'p',
@@ -48,7 +48,7 @@ const continuousDeployment = {
     },
     {
       type: 'featureRow',
-      title: 'Robust, Scalable, Multi-Cluster Workflows',
+      title: 'Robust, scalable, multi-cluster workflows',
       body: [
         {
           type: 'p',
@@ -98,7 +98,7 @@ const continuousDeployment = {
     },
     {
       type: 'stats',
-      eyebrow: 'Our Impact',
+      eyebrow: 'Our impact',
       items: [
         {
           value: '88%',
@@ -144,7 +144,7 @@ const continuousDeployment = {
     },
     {
       type: 'posts',
-      eyebrow: 'Learn More',
+      eyebrow: 'Learn more',
       title:
         'Deep dives, best practices, and real-world strategies for Kubernetes at scale',
       items: [

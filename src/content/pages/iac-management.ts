@@ -11,7 +11,7 @@ const iacManagement = {
   sections: [
     {
       type: 'hero',
-      title: 'IaC Management, Unified',
+      title: 'IaC management, unified',
       description:
         'Implement a GitOps strategy around your Terraform workflow. Use our API’s to create a reusable Terraform, Pulumi or Ansible stack from any git repository in which the code might live, and we’ll handle the rest to ensure it’s deployed on any commit.',
       cta: {
@@ -22,7 +22,7 @@ const iacManagement = {
     },
     {
       type: 'featureRow',
-      title: 'A Single Source of Truth',
+      title: 'A single source of truth',
       body: [
         {
           type: 'p',
@@ -42,7 +42,7 @@ const iacManagement = {
     },
     {
       type: 'featureRow',
-      title: 'Kubernetes ↔ Terraform Interoperability',
+      title: 'Kubernetes ↔ Terraform interoperability',
       body: [
         {
           type: 'p',
@@ -68,7 +68,7 @@ const iacManagement = {
     },
     {
       type: 'featureRow',
-      title: 'AI-Powered Semantic Search',
+      title: 'AI-powered semantic search',
       body: [
         {
           type: 'p',
@@ -98,7 +98,7 @@ const iacManagement = {
     },
     {
       type: 'featureRow',
-      title: 'GitOps for Every IaC Toolchain',
+      title: 'GitOps for every IaC toolchain',
       body: [
         {
           type: 'p',
@@ -124,7 +124,7 @@ const iacManagement = {
     },
     {
       type: 'featureRow',
-      title: 'Cloud-Native Security & IAM',
+      title: 'Cloud-native security & IAM',
       body: [
         {
           type: 'p',
@@ -156,7 +156,7 @@ const iacManagement = {
     },
     {
       type: 'stats',
-      eyebrow: 'Our Impact',
+      eyebrow: 'Our impact',
       items: [
         {
           value: '88%',
@@ -202,7 +202,7 @@ const iacManagement = {
     },
     {
       type: 'posts',
-      eyebrow: 'Learn More',
+      eyebrow: 'Learn more',
       title:
         'Deep dives, best practices, and real-world strategies for Kubernetes at scale',
       items: [
