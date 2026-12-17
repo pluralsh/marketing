@@ -48,7 +48,7 @@ const benefits = [
     eyebrow: 'Secure',
     icon: 'M6 11h12v10H6z M9 11V8a3 3 0 0 1 6 0v3',
     title: 'Run inside your environment',
-    body: 'Agents run in a secure sandbox inside your clusters. They use only your approved models and follow your security and permission policies.',
+    body: 'Agents run sandboxed in your clusters. They use only approved models and follow your security and permission policies.',
   },
   {
     eyebrow: 'Grounded',
