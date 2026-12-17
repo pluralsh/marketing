@@ -21,12 +21,14 @@ export const URLS = {
     'https://www.plural.sh/blog/introducing-plural-workbenches-build-your-own-agents-for-devops/',
   telemetryAnnouncement:
     'https://www.plural.sh/blog/observability-built-for-the-agentic-era/',
+  devboxesAnnouncement:
+    'https://www.plural.sh/blog/meet-devboxes-cloud-coding-environments/',
 } as const
 
 export const announcement = {
-  label: 'New:',
-  text: 'Plural Telemetry: faster, lower-cost observability built for the agentic era',
-  href: URLS.telemetryAnnouncement,
+  label: 'Meet Devboxes:',
+  text: 'Cloud Coding Environments for Agents that Know Your Infrastructure',
+  href: URLS.devboxesAnnouncement,
 }
 
 export type NavItem = {
