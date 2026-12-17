@@ -34,7 +34,6 @@ import {
 import { ArrowLink, ButtonLink } from '@/components/ui/Button'
 import { Icon } from '@/components/ui/Icon'
 import {
-  platformTeamFeatures,
   platformTeamProof,
   platformTeamResources,
 } from '@/content/ai-for-platform-teams'
@@ -267,8 +266,6 @@ export default function AiForPlatformTeamsPage() {
           <ArrowLink href="/products/sentinels">Explore Sentinels</ArrowLink>
         </FeatureRow>
       </Section>
-
-      <ContentSections sections={platformTeamFeatures} />
 
       <Section ruled={false}>
         <PlatformStack />
