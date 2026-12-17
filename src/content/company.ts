@@ -180,11 +180,12 @@ export type TeamPhoto = {
 // subjects at the bottom of the frame both stay visible.
 export const teamPhotos: TeamPhoto[] = [
   {
-    src: '/images/team/kubecon-booth.jpg',
-    alt: 'Presenting at the Plural KubeCon booth',
-    width: 1200,
-    height: 1754,
+    src: '/images/team/conference-booth-team.jpg',
+    alt: 'The team in front of the Plural conference booth',
+    width: 1500,
+    height: 2000,
     span: 'tall',
+    position: '75% center',
   },
   {
     src: '/images/team/billiards-night.jpg',
@@ -217,12 +218,12 @@ export const teamPhotos: TeamPhoto[] = [
     position: '40% center',
   },
   {
-    src: '/images/team/kcd-conference.jpg',
-    alt: 'The team at KCD',
-    width: 1200,
-    height: 900,
+    src: '/images/team/team-restaurant.jpg',
+    alt: 'The team sharing a meal around a long restaurant table',
+    width: 2000,
+    height: 1500,
     span: 'wide',
-    position: 'center 20%',
+    position: 'center 75%',
   },
   {
     src: '/images/team/pizza-party.jpg',
