@@ -100,21 +100,6 @@ const resources = [
     title: 'We Built a CVE Remediation Agent with Plural Workbenches',
     href: 'https://www.plural.sh/blog/we-built-a-cve-remediation-agent-with-plural-workbenches/',
   },
-  {
-    label: 'Blog',
-    title: 'Running Kubernetes at the Edge with Plural: A Practical Guide',
-    href: 'https://www.plural.sh/blog/running-kubernetes-at-the-edge-with-plural-a-practical-guide-2/',
-  },
-  {
-    label: 'Blog',
-    title: 'Product Update | April Edition',
-    href: 'https://www.plural.sh/blog/product-updates-2/',
-  },
-  {
-    label: 'Blog',
-    title: "Introducing Flows: Your Team's Microservice Command Center",
-    href: 'https://www.plural.sh/blog/introducing-flows-your-teams-microservice-command-center/',
-  },
 ]
 
 export default function AiForPlatformTeamsPage() {
