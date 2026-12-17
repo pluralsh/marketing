@@ -27,7 +27,7 @@ import { type DemoStep, ConsoleWindow, useConsoleDemo } from './ConsoleWindow'
 import { ClaudeMark, OpenAIMark } from './DevboxesShots'
 
 /*
- * The Upgrade Autopilot hero: a cluster's upgrade plan as it looks in the
+ * The Upgrade Assistant hero: a cluster's upgrade plan as it looks in the
  * console (pluralsh/console, cd/cluster/upgrade-plan/ClusterUpgradePlan.tsx),
  * simplified. Cluster selector, the cluster row with the Kubernetes
  * changelog and "Attempt upgrade", recommended add-on upgrades, the upgrade

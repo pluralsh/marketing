@@ -59,8 +59,8 @@ const upgradeReadiness = {
     },
     {
       type: 'featureRow',
-      eyebrow: 'The Solution',
-      title: "Plural's Upgrade Autopilot",
+      eyebrow: 'The solution',
+      title: "Plural's Upgrade Assistant",
       body: [
         {
           type: 'p',

@@ -7,7 +7,6 @@ export const contentPages: Record<
   () => Promise<{ default: ContentPage }>
 > = {
   '/accelerate-k8s-upgrades': () => import('./accelerate-k8s-upgrades'),
-  '/ai-for-platform-teams': () => import('./ai-for-platform-teams'),
   '/democratize-kubernetes-expertise': () =>
     import('./democratize-kubernetes-expertise'),
   '/financial-services': () => import('./financial-services'),

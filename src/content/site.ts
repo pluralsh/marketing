@@ -126,7 +126,7 @@ export const navigation: NavMenu[] = [
             href: '/products/ai-powered-platform',
           },
           {
-            title: 'Upgrade autopilot',
+            title: 'Upgrade Assistant',
             description: 'Automated Kubernetes upgrades',
             icon: 'M12 19V5 M5 12l7-7 7 7',
             href: '/products/upgrade-management',

@@ -14,6 +14,7 @@ import {
   StackIcon,
   WarningShieldIcon,
 } from '../consoleIcons'
+import { BedrockLogo, VertexLogo } from '../integrationLogos'
 import {
   AgentAvatar,
   actionButton,
@@ -27,6 +28,7 @@ import {
   ui,
 } from '../shotKit'
 import { useLoopPhase } from '../useLoopPhase'
+import { ClaudeMark, OpenAIMark } from './DevboxesShots'
 
 /*
  * Fleet and cluster health shots for the content pages: the console home's
@@ -962,7 +964,13 @@ function Mono({ children }: React.PropsWithChildren) {
 /* ------------------------------------------------------------------------ */
 
 // Provider labels as in the console (settings/ai aiProviderToLabel).
-const aiProviders = ['Anthropic', 'OpenAI', 'AWS Bedrock', 'Vertex AI']
+// The console shows the Claude mark for Anthropic.
+const aiProviders = [
+  { label: 'Anthropic', logo: <ClaudeMark size={14} /> },
+  { label: 'OpenAI', logo: <OpenAIMark size={14} /> },
+  { label: 'AWS Bedrock', logo: <BedrockLogo size={14} /> },
+  { label: 'Vertex AI', logo: <VertexLogo size={16} /> },
+]
 
 const guardrails = [
   'Cluster data stays in your environment',
@@ -996,20 +1004,29 @@ export function SecureAiShot({ theme = 'light' }: ShotProps) {
           title="AI providers"
           aside={<Chip tone="success">Enabled</Chip>}
         />
-        <div className="grid grid-cols-2 gap-1.5 px-4 pt-3.5 text-[12px]">
-          {aiProviders.map((provider, i) => (
-            <span
-              key={provider}
-              className={cn(
-                'flex min-h-8 min-w-0 items-center justify-between gap-2 border px-2.5 font-semibold whitespace-nowrap transition-colors duration-300',
-                radius.inner,
-                i === selected ? actionButton : cn(ui.fill, ui.line, ui.xlight)
-              )}
-            >
-              <span className="truncate">{provider}</span>
-              {i === selected && <Check className="text-(--s-action)" />}
-            </span>
-          ))}
+        <div className="@container px-4 pt-3.5 text-[12px]">
+          <div className="grid gap-1.5 @min-[300px]:grid-cols-2">
+            {aiProviders.map((provider, i) => (
+              <span
+                key={provider.label}
+                className={cn(
+                  'flex min-h-8 min-w-0 items-center justify-between gap-2 border px-2.5 font-semibold whitespace-nowrap transition-colors duration-300',
+                  radius.inner,
+                  i === selected
+                    ? actionButton
+                    : cn(ui.fill, ui.line, ui.xlight)
+                )}
+              >
+                <span className="flex min-w-0 items-center gap-1.5">
+                  <span className="flex w-4 shrink-0 justify-center">
+                    {provider.logo}
+                  </span>
+                  <span className="truncate">{provider.label}</span>
+                </span>
+                {i === selected && <Check className="text-(--s-action)" />}
+              </span>
+            ))}
+          </div>
         </div>
         <ul className="m-0 flex list-none flex-col gap-2 px-4 py-3.5 text-[12px]">
           {guardrails.map((rule) => (

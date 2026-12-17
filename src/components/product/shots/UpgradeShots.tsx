@@ -27,7 +27,7 @@ import {
 import { useLoopPhase } from '../useLoopPhase'
 
 /*
- * Product shots for Kubernetes upgrades (Upgrade Autopilot and the pages
+ * Product shots for Kubernetes upgrades (Upgrade Assistant and the pages
  * that link to it): the cluster upgrade plan, pre-flight checks across
  * environments, API deprecations, add-on compatibility, recommended add-on
  * versions, the add-on compatibility table, and the platform overview.
