@@ -92,7 +92,7 @@ const resources = {
             {
               type: 'p',
               content: [
-                "Explore a demo of Plural's upgrade assistant, including key features such as API Deprecation Detection, Add-On Compatibility Checking, Automated Add-On Upgrades (via PRs and Plural global services), and Automated Terraform Upgrade PR Generation.",
+                "Explore a demo of Plural's Upgrade Assistant, including key features such as API Deprecation Detection, Add-On Compatibility Checking, Automated Add-On Upgrades (via PRs and Plural global services), and Automated Terraform Upgrade PR Generation.",
               ],
             },
           ],

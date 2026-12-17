@@ -141,7 +141,7 @@ const kubernetesCostSavings = {
       ],
       links: [
         {
-          label: 'Upgrade Management',
+          label: 'Upgrade Assistant',
           href: '/products/upgrade-management',
         },
       ],

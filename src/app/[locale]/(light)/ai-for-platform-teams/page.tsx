@@ -241,7 +241,7 @@ export default function AiForPlatformTeamsPage() {
             the upgrade in hours instead of days.
           </p>
           <ArrowLink href="/products/upgrade-management">
-            Explore Upgrade autopilot
+            Explore Upgrade Assistant
           </ArrowLink>
         </FeatureRow>
 

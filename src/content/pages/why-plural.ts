@@ -88,7 +88,7 @@ const whyPlural = {
         {
           values: [
             'Delay upgrades due to risk',
-            'Run safe, validated rollouts with Upgrade Autopilot',
+            'Run safe, validated rollouts with Upgrade Assistant',
           ],
         },
         {
