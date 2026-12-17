@@ -17,7 +17,6 @@ import {
   UpgradePrepSnippet,
 } from '@/components/product/ConsoleSnippets'
 import { DevboxSessionShot } from '@/components/product/shots/DevboxesShots'
-import { ContentSections } from '@/components/sections/ContentSections'
 import { CtaBand } from '@/components/sections/CtaBand'
 import { FeatureRow } from '@/components/sections/FeatureRow'
 import { LinkCards } from '@/components/sections/LinkCards'
@@ -33,10 +32,6 @@ import {
 } from '@/components/sections/StepTimeline'
 import { ArrowLink, ButtonLink } from '@/components/ui/Button'
 import { Icon } from '@/components/ui/Icon'
-import {
-  platformTeamProof,
-  platformTeamResources,
-} from '@/content/ai-for-platform-teams'
 import { URLS } from '@/content/site'
 import { pageMetadata } from '@/utils/metadata'
 
@@ -105,7 +100,21 @@ const resources = [
     title: 'We Built a CVE Remediation Agent with Plural Workbenches',
     href: 'https://www.plural.sh/blog/we-built-a-cve-remediation-agent-with-plural-workbenches/',
   },
-  ...platformTeamResources,
+  {
+    label: 'Blog',
+    title: 'Running Kubernetes at the Edge with Plural: A Practical Guide',
+    href: 'https://www.plural.sh/blog/running-kubernetes-at-the-edge-with-plural-a-practical-guide-2/',
+  },
+  {
+    label: 'Blog',
+    title: 'Product Update | April Edition',
+    href: 'https://www.plural.sh/blog/product-updates-2/',
+  },
+  {
+    label: 'Blog',
+    title: "Introducing Flows: Your Team's Microservice Command Center",
+    href: 'https://www.plural.sh/blog/introducing-flows-your-teams-microservice-command-center/',
+  },
 ]
 
 export default function AiForPlatformTeamsPage() {
@@ -267,10 +276,6 @@ export default function AiForPlatformTeamsPage() {
         </FeatureRow>
       </Section>
 
-      <Section ruled={false}>
-        <PlatformStack />
-      </Section>
-
       <section
         id="how-it-works"
         className="rule-top scroll-mt-20"
@@ -283,7 +288,9 @@ export default function AiForPlatformTeamsPage() {
         <StepTimeline steps={steps} />
       </section>
 
-      <ContentSections sections={platformTeamProof} />
+      <Section>
+        <PlatformStack />
+      </Section>
 
       <section className="rule-top">
         <SectionHeading
