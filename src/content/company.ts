@@ -176,7 +176,8 @@ export type TeamPhoto = {
 }
 
 // Order matters: with dense packing this fills a 4×3 desktop grid and a
-// 2-column mobile grid without gaps. Portrait shots are tall so faces and
+// 2-column mobile grid without gaps. Big group shots are wide so nobody is
+// cropped out at the sides; other portrait shots are tall so faces and
 // subjects at the bottom of the frame both stay visible.
 export const teamPhotos: TeamPhoto[] = [
   {
@@ -184,8 +185,8 @@ export const teamPhotos: TeamPhoto[] = [
     alt: 'The team in front of the Plural conference booth',
     width: 1500,
     height: 2000,
-    span: 'tall',
-    position: '75% center',
+    span: 'wide',
+    position: 'center 58%',
   },
   {
     src: '/images/team/billiards-night.jpg',
@@ -204,12 +205,6 @@ export const teamPhotos: TeamPhoto[] = [
     position: '60% center',
   },
   {
-    src: '/images/team/team-dinner.jpg',
-    alt: 'The team out to dinner',
-    width: 1200,
-    height: 900,
-  },
-  {
     src: '/images/team/robot-dog.jpg',
     alt: 'Two teammates looking at a robot dog',
     width: 1200,
@@ -224,6 +219,12 @@ export const teamPhotos: TeamPhoto[] = [
     height: 1500,
     span: 'wide',
     position: 'center 75%',
+  },
+  {
+    src: '/images/team/team-dinner.jpg',
+    alt: 'The team out to dinner',
+    width: 1200,
+    height: 900,
   },
   {
     src: '/images/team/pizza-party.jpg',
