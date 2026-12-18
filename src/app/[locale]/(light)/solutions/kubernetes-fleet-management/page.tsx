@@ -8,12 +8,12 @@ import { FleetFanout } from '@/components/product/FleetFanout'
 import {
   ControlPlaneShot,
   DashboardShot,
+  FleetConsoleHero,
   GlobalServiceShot,
   PermissionsShot,
   StackRunShot,
   WorkbenchUpgradeShot,
 } from '@/components/product/FleetShots'
-import { FleetOverviewSnippet } from '@/components/product/SolutionSnippets'
 import { Accent } from '@/components/sections/Section'
 import {
   SolutionPage,
@@ -62,7 +62,7 @@ const content: SolutionPageContent = {
       label: 'Learn more',
       href: 'https://docs.plural.sh/overview/architecture',
     },
-    media: <FleetOverviewSnippet />,
+    media: <FleetConsoleHero />,
   },
   proof: (
     <Quote

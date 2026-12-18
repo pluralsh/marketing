@@ -7,6 +7,7 @@ import { cn } from '@/utils/cn'
 import { BenefitStage } from './BenefitShots'
 import {
   KubernetesAltIcon,
+  MonitorIcon,
   PrOpenIcon,
   StackIcon,
   WarningShieldIcon,
@@ -20,9 +21,11 @@ import {
   Check,
   Chip,
   Connector,
+  Contours,
   Cursor,
   radius,
   type ShotTheme,
+  shotThemes,
   SnippetStage,
   Spinner,
   ui,
@@ -562,5 +565,166 @@ export function WorkbenchUpgradeShot({ theme }: { theme?: ShotTheme } = {}) {
         pressed={phase === SENT}
       />
     </SnippetStage>
+  )
+}
+
+/*
+ * Hero: the console's cd › clusters screen, cropped. Tabs, column names and
+ * chip wording follow pluralsh/console (cd/clusters/ClustersColumns.tsx and
+ * ClusterUpgradeButton.tsx). Distros cover cloud (EKS, GKE, AKS), on-prem
+ * (RKE) and edge (K3s). Cluster names are illustrative. When the console
+ * window from the product-shot export work lands, this can move onto
+ * ConsoleWindowStage.
+ */
+
+const cdTabs = ['Clusters', 'Services', 'Global Services', 'Pipelines']
+
+const railIcons = [KubernetesAltIcon, StackIcon, WorkbenchIcon, MonitorIcon]
+
+const consoleClusters = [
+  { name: 'prod-us-east', distro: 'EKS', version: 'v1.33', upgrades: 3 },
+  { name: 'prod-eu-west', distro: 'GKE', version: 'v1.33', upgrades: 3 },
+  { name: 'prod-ap-south', distro: 'AKS', version: 'v1.32', upgrades: 2 },
+  { name: 'dc-frankfurt', distro: 'RKE', version: 'v1.32', upgrades: 3 },
+  { name: 'edge-store-142', distro: 'K3s', version: 'v1.31', upgrades: 3 },
+] as const
+
+const upgradeTone = (n: number) =>
+  n === 3 ? 'success' : n === 2 ? 'warning' : 'danger'
+
+const clusterGrid =
+  'grid grid-cols-[minmax(0,1.5fr)_72px_56px_52px_96px] items-center gap-3'
+
+export function FleetConsoleHero({ theme = 'dark' }: { theme?: ShotTheme }) {
+  return (
+    <div
+      aria-hidden="true"
+      data-theme={theme}
+      style={shotThemes[theme] as React.CSSProperties}
+      className="font-console relative flex overflow-hidden rounded-[16px] border border-(--s-stage-line) bg-(--s-stage) pt-[clamp(20px,5%,40px)] pl-[clamp(20px,5%,40px)] text-[12px] text-(--s-text)"
+    >
+      <Contours />
+      <div className="relative flex min-w-0 flex-1 flex-col overflow-hidden rounded-tl-[10px] border-t border-l border-(--s-line-strong) bg-(--s-card) shadow-(--s-glow)">
+        <div
+          className={cn('flex h-10 shrink-0 items-center border-b', ui.line)}
+        >
+          <span className="flex w-11 shrink-0 items-center justify-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/brand/plural-app-logo.svg"
+              alt=""
+              width={16}
+              height={16}
+              className={theme === 'light' ? 'invert' : undefined}
+            />
+          </span>
+          <span className="flex items-center gap-2 pl-1">
+            <span className={ui.xlight}>cd</span>
+            <span className="text-(--s-faint)">/</span>
+            <span>clusters</span>
+          </span>
+        </div>
+        <div className="flex min-h-0 flex-1">
+          <nav
+            className={cn(
+              'flex w-11 shrink-0 flex-col items-center gap-1 border-r py-2',
+              ui.line
+            )}
+          >
+            {railIcons.map((RailIcon, i) => (
+              <span
+                key={i}
+                className={cn(
+                  'flex size-8 items-center justify-center',
+                  radius.inner,
+                  i === 0
+                    ? 'bg-(--s-fill2) text-(--s-text)'
+                    : 'text-(--s-faint)'
+                )}
+              >
+                <RailIcon size={14} />
+              </span>
+            ))}
+          </nav>
+          <div className="min-w-0 flex-1 overflow-hidden bg-(--s-well) px-4 pt-3 pb-4">
+            <div className="mb-3 flex gap-1 overflow-hidden whitespace-nowrap">
+              {cdTabs.map((tab, i) => (
+                <span
+                  key={tab}
+                  className={cn(
+                    'px-2.5 py-1.5',
+                    radius.inner,
+                    i === 0
+                      ? 'bg-(--s-fill2) font-semibold text-(--s-text)'
+                      : ui.xlight
+                  )}
+                >
+                  {tab}
+                </span>
+              ))}
+            </div>
+            <div
+              className={cn(
+                'min-w-[460px] overflow-hidden border',
+                radius.card,
+                ui.line,
+                ui.card
+              )}
+            >
+              <div
+                className={cn(
+                  clusterGrid,
+                  'border-b px-3.5 py-2 text-[11px] font-semibold',
+                  ui.line,
+                  ui.xlight,
+                  ui.fill
+                )}
+              >
+                <span>Cluster</span>
+                <span>Agent</span>
+                <span>Provider</span>
+                <span>Version</span>
+                <span>Upgradeable</span>
+              </div>
+              {consoleClusters.map((cluster, i) => (
+                <div
+                  key={cluster.name}
+                  className={cn(
+                    clusterGrid,
+                    'px-3.5 py-2.5',
+                    i > 0 && 'border-t',
+                    ui.line
+                  )}
+                >
+                  <span className="min-w-0">
+                    <span className="block truncate font-semibold">
+                      {cluster.name}
+                    </span>
+                    <span
+                      className={cn('block truncate text-[11px]', ui.xlight)}
+                    >
+                      handle: {cluster.name}
+                    </span>
+                  </span>
+                  <span>
+                    <Chip tone="success">Healthy</Chip>
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <KubernetesAltIcon size={11} />
+                    {cluster.distro}
+                  </span>
+                  <span className={cn(mono, ui.light)}>{cluster.version}</span>
+                  <span>
+                    <Chip tone={upgradeTone(cluster.upgrades)}>
+                      Upgrades {cluster.upgrades}/3
+                    </Chip>
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   )
 }
