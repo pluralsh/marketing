@@ -10,6 +10,7 @@ import {
   PrOpenIcon,
   StackIcon,
   WarningShieldIcon,
+  WorkbenchIcon,
 } from './consoleIcons'
 import {
   actionButton,
@@ -19,6 +20,7 @@ import {
   Check,
   Chip,
   Connector,
+  doneButton,
   radius,
   type ShotTheme,
   SnippetStage,
@@ -412,7 +414,7 @@ const upgradeFindings = [
 ] as const
 
 /**
- * Agentic workflows: you ask a workbench for the next Kubernetes version;
+ * Agentic workflows: you prompt a workbench for the next Kubernetes version;
  * the agent flags blockers and opens the PRs, which wait for your review.
  */
 export function WorkbenchUpgradeShot({ theme }: { theme?: ShotTheme } = {}) {
@@ -427,11 +429,45 @@ export function WorkbenchUpgradeShot({ theme }: { theme?: ShotTheme } = {}) {
       theme={theme}
     >
       <Card>
-        <div className="flex items-center gap-2.5 px-4 py-3">
-          <span className="truncate font-semibold">
+        <div
+          className={cn(
+            'flex items-center gap-1.5 px-4 pt-3 text-[12px]',
+            ui.xlight
+          )}
+        >
+          <WorkbenchIcon size={12} /> New job in upgrade-planner
+        </div>
+        <div className="flex items-center gap-3 px-4 pt-2 pb-3">
+          <span className="min-w-0 flex-1 truncate">
             Upgrade prod-us-east to 1.33
+            {phase === 0 && (
+              <span className="ml-0.5 inline-block h-[1.1em] w-px animate-pulse bg-(--s-text) align-middle" />
+            )}
           </span>
-          <span className={cn('truncate', ui.xlight)}>from you</span>
+          <span
+            aria-hidden="true"
+            className={cn(
+              'flex size-7 shrink-0 items-center justify-center',
+              radius.inner,
+              phase === 0 ? actionButton : doneButton
+            )}
+          >
+            {phase === 0 ? (
+              <svg
+                viewBox="0 0 24 24"
+                className="size-3.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M12 19V5 M5 12l7-7 7 7" />
+              </svg>
+            ) : (
+              <Check className="text-current" />
+            )}
+          </span>
         </div>
       </Card>
       <Connector />
