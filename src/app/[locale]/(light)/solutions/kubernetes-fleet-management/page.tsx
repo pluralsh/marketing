@@ -8,7 +8,6 @@ import { FleetFanout } from '@/components/product/FleetFanout'
 import {
   ControlPlaneShot,
   DashboardShot,
-  FleetConsoleHero,
   GlobalServiceShot,
   PermissionsShot,
   StackRunShot,
@@ -21,6 +20,7 @@ import {
 } from '@/components/sections/SolutionPage'
 import { ResultsInfographic } from '@/components/sections/ResultsInfographic'
 import { solutionIcons } from '@/content/solutionDraftShared'
+import { HomeDesktop } from '@/components/product/shots/HomeDesktop'
 import { SmartLink } from '@/components/ui/SmartLink'
 import { pageMetadata } from '@/utils/metadata'
 
@@ -64,7 +64,8 @@ const content: SolutionPageContent = {
       label: 'Learn more',
       href: 'https://docs.plural.sh/overview/architecture',
     },
-    media: <FleetConsoleHero />,
+    media: <HomeDesktop theme="dark" />,
+    layout: 'stacked',
   },
   proof: <ResultsInfographic />,
   problem: {

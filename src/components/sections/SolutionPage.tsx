@@ -30,6 +30,11 @@ export type SolutionPageContent = {
     /** Second button to any page; replaces the "See how it works" button. */
     secondary?: { label: string; href: string }
     media: React.ReactNode
+    /**
+     * 'split' (default) puts a cropped shot beside the text. 'stacked' puts a
+     * full console screen under it at full width, as on content pages.
+     */
+    layout?: 'split' | 'stacked'
   }
   /** Social proof, e.g. <ResultsInfographic />. */
   proof?: React.ReactNode
@@ -83,44 +88,82 @@ export function SolutionPage({ content }: { content: SolutionPageContent }) {
 
   return (
     <>
-      <div className="grid grid-cols-1 items-center lg:grid-cols-2">
-        <PageHero
-          eyebrow={hero.eyebrow}
-          title={hero.title}
-          description={hero.description}
-          className="lg:pb-[clamp(56px,8vw,96px)]"
-          actions={
-            <>
-              <ButtonLink
-                href={URLS.bookDemo}
-                shortcut="B"
-              >
-                Book a demo
-              </ButtonLink>
-              {hero.secondary ? (
+      {hero.layout === 'stacked' ? (
+        <>
+          <PageHero
+            eyebrow={hero.eyebrow}
+            title={hero.title}
+            description={hero.description}
+            actions={
+              <>
                 <ButtonLink
-                  href={hero.secondary.href}
-                  variant="secondary"
+                  href={URLS.bookDemo}
+                  shortcut="B"
                 >
-                  {hero.secondary.label}
+                  Book a demo
                 </ButtonLink>
-              ) : (
-                howItWorks && (
+                {hero.secondary ? (
                   <ButtonLink
-                    href="#how-it-works"
+                    href={hero.secondary.href}
                     variant="secondary"
                   >
-                    {hero.secondaryLabel ?? 'See how it works'}
+                    {hero.secondary.label}
                   </ButtonLink>
-                )
-              )}
-            </>
-          }
-        />
-        <div className="px-gutter pb-12 lg:pt-[clamp(56px,8vw,96px)] lg:pl-0">
-          {hero.media}
+                ) : (
+                  howItWorks && (
+                    <ButtonLink
+                      href="#how-it-works"
+                      variant="secondary"
+                    >
+                      {hero.secondaryLabel ?? 'See how it works'}
+                    </ButtonLink>
+                  )
+                )}
+              </>
+            }
+          />
+          <div className="px-[clamp(12px,2vw,24px)] pb-16">{hero.media}</div>
+        </>
+      ) : (
+        <div className="grid grid-cols-1 items-center lg:grid-cols-2">
+          <PageHero
+            eyebrow={hero.eyebrow}
+            title={hero.title}
+            description={hero.description}
+            className="lg:pb-[clamp(56px,8vw,96px)]"
+            actions={
+              <>
+                <ButtonLink
+                  href={URLS.bookDemo}
+                  shortcut="B"
+                >
+                  Book a demo
+                </ButtonLink>
+                {hero.secondary ? (
+                  <ButtonLink
+                    href={hero.secondary.href}
+                    variant="secondary"
+                  >
+                    {hero.secondary.label}
+                  </ButtonLink>
+                ) : (
+                  howItWorks && (
+                    <ButtonLink
+                      href="#how-it-works"
+                      variant="secondary"
+                    >
+                      {hero.secondaryLabel ?? 'See how it works'}
+                    </ButtonLink>
+                  )
+                )}
+              </>
+            }
+          />
+          <div className="px-gutter pb-12 lg:pt-[clamp(56px,8vw,96px)] lg:pl-0">
+            {hero.media}
+          </div>
         </div>
-      </div>
+      )}
 
       {proof && <Section>{proof}</Section>}
 
