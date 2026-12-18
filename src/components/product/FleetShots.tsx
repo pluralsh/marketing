@@ -20,6 +20,7 @@ import {
   Check,
   Chip,
   Connector,
+  Cursor,
   doneButton,
   radius,
   type ShotTheme,
@@ -418,10 +419,12 @@ const upgradeFindings = [
  * the agent flags blockers and opens the PRs, which wait for your review.
  */
 export function WorkbenchUpgradeShot({ theme }: { theme?: ShotTheme } = {}) {
-  // 0 started, 1-3 findings, 4 PRs opened
-  const DONE = upgradeFindings.length + 1
+  // 0 typed, 1 you click send, 2-4 findings, 5 PRs opened
+  const SENT = 1
+  const DONE = upgradeFindings.length + 2
   const { ref, phase } = useLoopPhase(DONE, { stepMs: 900, holdMs: 3200 })
   const done = phase >= DONE
+  const sent = phase >= SENT
 
   return (
     <SnippetStage
@@ -440,7 +443,7 @@ export function WorkbenchUpgradeShot({ theme }: { theme?: ShotTheme } = {}) {
         <div className="flex items-center gap-3 px-4 pt-2 pb-3">
           <span className="min-w-0 flex-1 truncate">
             Upgrade prod-us-east to 1.33
-            {phase === 0 && (
+            {!sent && (
               <span className="ml-0.5 inline-block h-[1.1em] w-px animate-pulse bg-(--s-text) align-middle" />
             )}
           </span>
@@ -449,10 +452,10 @@ export function WorkbenchUpgradeShot({ theme }: { theme?: ShotTheme } = {}) {
             className={cn(
               'flex size-7 shrink-0 items-center justify-center',
               radius.inner,
-              phase === 0 ? actionButton : doneButton
+              sent ? doneButton : actionButton
             )}
           >
-            {phase === 0 ? (
+            {!sent ? (
               <svg
                 viewBox="0 0 24 24"
                 className="size-3.5"
@@ -481,7 +484,9 @@ export function WorkbenchUpgradeShot({ theme }: { theme?: ShotTheme } = {}) {
           <AgentAvatar size={20} />
           <span className="truncate font-semibold">upgrade-planner</span>
           <span className="ml-auto">
-            {done ? (
+            {!sent ? (
+              <Chip>Idle</Chip>
+            ) : done ? (
               <Chip tone="success">Done in 6m</Chip>
             ) : (
               <Chip tone="info">
@@ -495,7 +500,7 @@ export function WorkbenchUpgradeShot({ theme }: { theme?: ShotTheme } = {}) {
             <motion.li
               key={finding.text}
               initial={false}
-              animate={{ opacity: phase > i ? 1 : 0.15 }}
+              animate={{ opacity: phase > i + SENT ? 1 : 0.15 }}
               transition={{ duration: 0.3 }}
               className="flex items-center justify-between gap-3"
             >
@@ -522,7 +527,9 @@ export function WorkbenchUpgradeShot({ theme }: { theme?: ShotTheme } = {}) {
               <>
                 <Spinner />
                 <span className={cn('truncate', ui.xlight)}>
-                  Checking the fleet for 1.33
+                  {sent
+                    ? 'Checking the fleet for 1.33'
+                    : 'Waiting for a prompt'}
                 </span>
               </>
             )
@@ -536,6 +543,14 @@ export function WorkbenchUpgradeShot({ theme }: { theme?: ShotTheme } = {}) {
           }
         />
       </Card>
+      <Cursor
+        at={
+          sent
+            ? { left: 'calc(100% - 26px)', top: '56px' }
+            : { left: '62%', top: '120px' }
+        }
+        pressed={phase === SENT}
+      />
     </SnippetStage>
   )
 }
