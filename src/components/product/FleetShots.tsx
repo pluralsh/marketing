@@ -1,5 +1,7 @@
 'use client'
 
+import { motion } from 'motion/react'
+
 import { cn } from '@/utils/cn'
 
 import { BenefitStage } from './BenefitShots'
@@ -11,6 +13,8 @@ import {
 } from './consoleIcons'
 import {
   actionButton,
+  AgentAvatar,
+  agentFrame,
   Card,
   Check,
   Chip,
@@ -21,6 +25,7 @@ import {
   Spinner,
   ui,
 } from './shotKit'
+import { useLoopPhase } from './useLoopPhase'
 
 /*
  * Shots for the fleet management solution page: the Kubernetes dashboard,
@@ -389,5 +394,112 @@ export function ControlPlaneShot({ theme = 'light' }: { theme?: ShotTheme }) {
         </Card>
       </div>
     </BenefitStage>
+  )
+}
+
+const upgradeFindings = [
+  {
+    text: 'ingress-nginx 1.9 not supported on 1.33',
+    tone: 'warning',
+    chip: 'Blocker',
+  },
+  {
+    text: 'PodSecurityPolicy in 2 charts',
+    tone: 'warning',
+    chip: 'Deprecated',
+  },
+  { text: '11 add-ons ready for 1.33', tone: 'success', chip: 'Ready' },
+] as const
+
+/**
+ * Agentic workflows: you ask a workbench for the next Kubernetes version;
+ * the agent flags blockers and opens the PRs, which wait for your review.
+ */
+export function WorkbenchUpgradeShot({ theme }: { theme?: ShotTheme } = {}) {
+  // 0 started, 1-3 findings, 4 PRs opened
+  const DONE = upgradeFindings.length + 1
+  const { ref, phase } = useLoopPhase(DONE, { stepMs: 900, holdMs: 3200 })
+  const done = phase >= DONE
+
+  return (
+    <SnippetStage
+      stageRef={ref}
+      theme={theme}
+    >
+      <Card>
+        <div className="flex items-center gap-2.5 px-4 py-3">
+          <span className="truncate font-semibold">
+            Upgrade prod-us-east to 1.33
+          </span>
+          <span className={cn('truncate', ui.xlight)}>from you</span>
+        </div>
+      </Card>
+      <Connector />
+      <Card className={agentFrame}>
+        <div
+          className={cn(
+            'flex items-center gap-2.5 border-b px-4 py-3',
+            ui.line
+          )}
+        >
+          <AgentAvatar size={20} />
+          <span className="truncate font-semibold">upgrade-planner</span>
+          <span className="ml-auto">
+            {done ? (
+              <Chip tone="success">Done in 6m</Chip>
+            ) : (
+              <Chip tone="info">
+                <Spinner /> Running
+              </Chip>
+            )}
+          </span>
+        </div>
+        <ul className="m-0 flex list-none flex-col gap-2.5 px-4 py-3.5">
+          {upgradeFindings.map((finding, i) => (
+            <motion.li
+              key={finding.text}
+              initial={false}
+              animate={{ opacity: phase > i ? 1 : 0.15 }}
+              transition={{ duration: 0.3 }}
+              className="flex items-center justify-between gap-3"
+            >
+              <span className={cn('min-w-0 truncate', ui.light)}>
+                {finding.text}
+              </span>
+              <Chip
+                tone={finding.tone}
+                className="w-[84px] justify-center"
+              >
+                {finding.chip}
+              </Chip>
+            </motion.li>
+          ))}
+        </ul>
+        <Footer
+          status={
+            done ? (
+              <>
+                <Check />
+                <span className="truncate font-semibold">3 PRs opened</span>
+              </>
+            ) : (
+              <>
+                <Spinner />
+                <span className={cn('truncate', ui.xlight)}>
+                  Checking the fleet for 1.33
+                </span>
+              </>
+            )
+          }
+          next={
+            done ? (
+              <>
+                <PrOpenIcon size={12} /> Review →
+              </>
+            ) : undefined
+          }
+        />
+      </Card>
+    </SnippetStage>
   )
 }

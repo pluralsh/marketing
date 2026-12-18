@@ -11,9 +11,9 @@ import {
   GlobalServiceShot,
   PermissionsShot,
   StackRunShot,
+  WorkbenchUpgradeShot,
 } from '@/components/product/FleetShots'
 import { FleetOverviewSnippet } from '@/components/product/SolutionSnippets'
-import { WorkbenchMock } from '@/components/product/WorkbenchMock'
 import { Accent } from '@/components/sections/Section'
 import {
   SolutionPage,
@@ -210,7 +210,7 @@ const content: SolutionPageContent = {
           ready for you to review and approve before anything changes.
         </>
       ),
-      media: <WorkbenchMock />,
+      media: <WorkbenchUpgradeShot />,
     },
   ],
   resources: [
