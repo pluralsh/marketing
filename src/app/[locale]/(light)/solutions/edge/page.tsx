@@ -2,17 +2,20 @@ import type { Metadata } from 'next'
 
 import { EdgeFleetDemo } from '@/components/interactive/EdgeFleetDemo'
 import { Certificates } from '@/components/layout/Certificates'
+import {
+  EdgeConnectivityShot,
+  EdgeProvisionShot,
+  EdgeRegistrationShot,
+} from '@/components/product/shots/EdgeShots'
 import { CtaBand } from '@/components/sections/CtaBand'
 import { FeatureCells } from '@/components/sections/FeatureCells'
 import { FeatureRow } from '@/components/sections/FeatureRow'
 import { LinkCards } from '@/components/sections/LinkCards'
 import { PageHero } from '@/components/sections/PageHero'
-import { Panel, PanelLabel } from '@/components/sections/Panel'
 import { Accent, Section } from '@/components/sections/Section'
 import { SectionHeading } from '@/components/sections/SectionHeading'
 import { ButtonLink } from '@/components/ui/Button'
 import { URLS } from '@/content/site'
-import { cn } from '@/utils/cn'
 import { pageMetadata } from '@/utils/metadata'
 
 export const metadata: Metadata = pageMetadata('/solutions/edge', {
@@ -71,149 +74,24 @@ const resources = [
   },
 ]
 
-const provisioningStages = [
-  {
-    label: '1 · ISO IMAGE',
-    lines: [
-      'plural-edge.iso',
-      'k8s binaries',
-      'Plural agent',
-      'vendored images',
-    ],
-  },
-  {
-    label: '2 · FLASH',
-    lines: ['USB drive or SD card', 'handed to a field tech'],
-  },
-  {
-    label: '3 · BOOT',
-    lines: [
-      'booting edge device…',
-      'installing kubernetes',
-      'starting plural agent',
-      '✓ registration sent',
-    ],
-  },
-]
-
-// Connectivity over 72h as [online?, share of the window].
-const connectivity: [boolean, number][] = [
-  [true, 22],
-  [false, 30],
-  [true, 14],
-  [false, 12],
-  [true, 22],
-]
-
-function ProvisioningVisual() {
-  return (
-    <div className="grid gap-2 sm:grid-cols-3">
-      {provisioningStages.map((stage, i) => (
-        <Panel
-          key={stage.label}
-          className="flex flex-col gap-1 p-4 text-xs"
-        >
-          <PanelLabel className="mb-1">{stage.label}</PanelLabel>
-          {stage.lines.map((line) => (
-            <span
-              key={line}
-              className={cn(
-                line.startsWith('✓')
-                  ? 'text-success'
-                  : i === 0 && line !== stage.lines[0] && 'text-muted'
-              )}
-            >
-              {line}
-            </span>
-          ))}
-        </Panel>
-      ))}
-    </div>
-  )
-}
-
-function RegistrationVisual() {
-  return (
-    <Panel>
-      <PanelLabel>Clusters · pending approval</PanelLabel>
-      <div className="border-line flex flex-wrap items-center justify-between gap-4 rounded-sm border p-4">
-        <span className="flex flex-col">
-          <span className="text-ink">raspberry-pi · 10.0.4.17</span>
-          <span className="text-muted text-xs">
-            registered 12 min after boot
-          </span>
-        </span>
-        <span className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="border-line-strong rounded border px-2 py-1">
-            name: field-07
-          </span>
-          <span className="border-line-strong rounded border px-2 py-1">
-            tag: site=north
-          </span>
-          <span className="bg-accent rounded px-2.5 py-1 text-white">
-            Approve
-          </span>
-        </span>
-      </div>
-    </Panel>
-  )
-}
-
-function ConnectivityVisual() {
-  return (
-    <Panel className="flex flex-col gap-3">
-      <div className="flex justify-between">
-        <span>vehicle-12 · connectivity</span>
-        <span className="text-muted">last 72h</span>
-      </div>
-      <div
-        aria-hidden="true"
-        className="flex h-6 gap-0.5 overflow-hidden rounded"
-      >
-        {connectivity.map(([online, share], i) => (
-          <span
-            key={i}
-            className={online ? 'bg-success' : 'bg-surface-muted'}
-            style={{ flexGrow: share }}
-          />
-        ))}
-      </div>
-      <div className="text-muted flex gap-4 text-xs">
-        <span>
-          <span className="text-success">■</span> online
-        </span>
-        <span>
-          <span className="text-subtle">■</span> offline
-        </span>
-      </div>
-      <div className="flex flex-col gap-1 text-xs">
-        <span className="text-muted">offline · 3 updates queued</span>
-        <span className="text-success">
-          ✓ back online · k8s 1.32 and 2 app updates applied
-        </span>
-      </div>
-    </Panel>
-  )
-}
-
 const stories = [
   {
     title: 'Provision a cluster with a USB drive',
     lead: 'One image, everything included.',
     body: 'A single ISO holds the Kubernetes binaries, Plural’s management agent, and even vendored container images for air-gapped sites. Field technicians load it onto a USB drive or SD card and plug it in.',
-    visual: <ProvisioningVisual />,
+    visual: <EdgeProvisionShot theme="dark" />,
   },
   {
     title: 'Zero-touch registration',
     lead: 'No command line at the edge.',
     body: 'Once a device boots, it registers itself in Plural’s console, usually within 10 to 15 minutes. An admin approves it, gives it a name and tags, and Plural handles the rest.',
-    visual: <RegistrationVisual />,
+    visual: <EdgeRegistrationShot theme="dark" />,
   },
   {
     title: 'Over-the-air updates through spotty networks',
     lead: 'Offline for days? It catches up.',
     body: 'The Plural operator on each cluster connects to the console whenever it can. When a device comes back into coverage, it syncs and applies every pending update to Kubernetes and your apps.',
-    visual: <ConnectivityVisual />,
+    visual: <EdgeConnectivityShot theme="dark" />,
   },
 ]
 

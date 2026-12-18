@@ -18,11 +18,7 @@ const kubernetesMigration = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      image: {
-        src: '/images/content/financial-services-f1d12f.svg',
-        width: 687,
-        height: 530,
-      },
+      shot: 'upgrade-desktop',
     },
     {
       type: 'statement',
@@ -51,11 +47,7 @@ const kubernetesMigration = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/check-add-on-compatibilities-726a05.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'deploy-service',
       layout: 'imageRight',
     },
     {
@@ -81,11 +73,7 @@ const kubernetesMigration = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/clusters-with-violation-4a2878.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'pipeline-rollout',
       layout: 'imageLeft',
     },
     {
@@ -111,11 +99,7 @@ const kubernetesMigration = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/solutions-unify-visual-3845f6.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'chat-to-pr',
       layout: 'imageRight',
     },
     {
@@ -139,11 +123,7 @@ const kubernetesMigration = {
           content: ['Customized training for your entire team'],
         },
       ],
-      image: {
-        src: '/images/content/api-deprecations-113b01.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'api-deprecations',
       layout: 'imageLeft',
     },
     {

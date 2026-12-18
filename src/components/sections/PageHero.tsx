@@ -10,6 +10,8 @@ type PageHeroProps = React.PropsWithChildren<{
   size?: 'display' | 'display-sm' | 'xl'
   align?: 'start' | 'center'
   className?: string
+  /** Overrides on the h1, e.g. a wider max width for a longer title. */
+  titleClassName?: string
 }>
 
 const sizes = {
@@ -27,6 +29,7 @@ export function PageHero({
   size = 'display-sm',
   align = 'start',
   className,
+  titleClassName,
   children,
 }: PageHeroProps) {
   return (
@@ -38,7 +41,13 @@ export function PageHero({
       )}
     >
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-      <h1 className={cn('m-0 max-w-[16ch] text-balance', sizes[size])}>
+      <h1
+        className={cn(
+          'm-0 max-w-[16ch] text-balance',
+          sizes[size],
+          titleClassName
+        )}
+      >
         {title}
       </h1>
       {description && (

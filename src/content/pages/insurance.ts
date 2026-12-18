@@ -20,11 +20,7 @@ const insurance = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      image: {
-        src: '/images/content/insurance-8911f1.svg',
-        width: 687,
-        height: 530,
-      },
+      shot: 'home-desktop',
     },
     {
       type: 'statement',
@@ -59,11 +55,7 @@ const insurance = {
           href: '/contact#book-demo',
         },
       ],
-      image: {
-        src: '/images/content/cluster-overview-f41ab8.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'clusters-table',
       layout: 'imageRight',
     },
     {
@@ -95,11 +87,7 @@ const insurance = {
           href: '/products/continuous-deployment',
         },
       ],
-      image: {
-        src: '/images/content/solutions-enable-visual-19bfb4.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'pipeline',
       layout: 'imageLeft',
     },
     {
@@ -125,11 +113,7 @@ const insurance = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/pull-based-architecture-fc0180.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'insight-summary',
       layout: 'imageRight',
     },
     {
@@ -161,11 +145,7 @@ const insurance = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/solutions-reduce-visual-5a7486.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'policy-violations',
       layout: 'imageLeft',
     },
     {

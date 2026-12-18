@@ -152,7 +152,7 @@ export function Chip({
 
 export function Spinner() {
   return (
-    <span className="inline-block size-2.5 animate-spin rounded-full border-[1.5px] border-(--s-line-strong) border-t-[#747AF6]" />
+    <span className="inline-block size-2.5 animate-spin rounded-full border-[1.5px] border-(--s-line-strong) border-t-[#747AF6] motion-reduce:animate-none" />
   )
 }
 

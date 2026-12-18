@@ -343,6 +343,8 @@ function useHasRoom(ref: React.RefObject<HTMLDivElement | null>) {
 export function PlatformStack() {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once: true, amount: 0.35 })
+  // Entrances play once; the flowing connectors run only while on screen.
+  const onScreen = useInView(ref, { amount: 0 })
   const reduced = useReducedMotion()
   const spread = inView || !!reduced
   const wide = useHasRoom(ref)
@@ -393,11 +395,11 @@ export function PlatformStack() {
           {/* Triggers feed the agents layer; tools feed the guardrails layer. */}
           <Flow
             d={`M650 112 C 610 112, 640 150, ${CX + W - 6} 150`}
-            run={spread && !reduced}
+            run={spread && onScreen && !reduced}
           />
           <Flow
             d={`M${CX} 562 L${CX} ${410 + H + T + 4}`}
-            run={spread && !reduced}
+            run={spread && onScreen && !reduced}
           />
 
           {[...layers].reverse().map((layer) => {

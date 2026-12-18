@@ -4,25 +4,21 @@ import type { ContentPage } from '@/content/types'
 const upgradeManagement = {
   path: '/products/upgrade-management',
   meta: {
-    title: 'Upgrade Autopilot',
-    description: 'Upgrade Autopilot',
+    title: 'Upgrade Assistant',
+    description: 'Upgrade Assistant',
     noindex: false,
   },
   sections: [
     {
       type: 'hero',
-      title: 'Upgrade Autopilot',
+      title: 'Upgrade Assistant',
       description:
         'Take the complexity out of Kubernetes upgrades with automated compatibility checks, dependency management, and safe rollout procedures. Save weeks of manual research and testing, even when using managed services like EKS, AKS, and GKE.',
       cta: {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      image: {
-        src: '/images/content/upgarde-assistant-f2e3eb.jpg',
-        width: 942,
-        height: 530,
-      },
+      shot: 'upgrade-desktop',
     },
     {
       type: 'featureGrid',
@@ -95,7 +91,7 @@ const upgradeManagement = {
             {
               type: 'p',
               content: [
-                'Upgrade Autopilot continuously monitors your GitOps configurations and cloud provider deployments to identify deprecated APIs. ',
+                'Upgrade Assistant continuously monitors your GitOps configurations and cloud provider deployments to identify deprecated APIs. ',
               ],
             },
             {

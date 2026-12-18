@@ -55,7 +55,7 @@ const diff = [
  */
 export function PrApprovalSnippet({ theme }: { theme?: ShotTheme } = {}) {
   const APPROVE = diff.length + 2
-  const { ref, phase, setPhase } = useLoopPhase(APPROVE + 1, {
+  const { ref, phase, takeOver } = useLoopPhase(APPROVE + 1, {
     stepMs: 700,
     holdMs: 3200,
   })
@@ -169,7 +169,7 @@ export function PrApprovalSnippet({ theme }: { theme?: ShotTheme } = {}) {
           </span>
           <button
             type="button"
-            onClick={() => setPhase(APPROVE)}
+            onClick={() => takeOver(APPROVE)}
             disabled={approved}
             className={cn(
               'inline-flex min-h-8 cursor-pointer items-center rounded-[6px] px-3 text-[12px] font-semibold transition-colors',
