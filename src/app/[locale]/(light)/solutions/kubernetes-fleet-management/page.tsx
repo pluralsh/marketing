@@ -19,9 +19,7 @@ import {
   SolutionPage,
   type SolutionPageContent,
 } from '@/components/sections/SolutionPage'
-import { Quote } from '@/components/sections/Testimonials'
-import { SmartLink } from '@/components/ui/SmartLink'
-import { testimonials } from '@/content/site'
+import { ResultsInfographic } from '@/components/sections/ResultsInfographic'
 import { solutionIcons } from '@/content/solutionDraftShared'
 import { pageMetadata } from '@/utils/metadata'
 
@@ -37,16 +35,6 @@ export const metadata: Metadata = pageMetadata(
 )
 
 const DOCS = 'https://docs.plural.sh/plural-features'
-
-/** An inline link inside feature copy. */
-function DocLink(props: React.ComponentProps<typeof SmartLink>) {
-  return (
-    <SmartLink
-      className="text-accent-ink underline underline-offset-4"
-      {...props}
-    />
-  )
-}
 
 const content: SolutionPageContent = {
   hero: {
@@ -64,12 +52,7 @@ const content: SolutionPageContent = {
     },
     media: <FleetConsoleHero />,
   },
-  proof: (
-    <Quote
-      testimonial={testimonials.mott}
-      size="lg"
-    />
-  ),
+  proof: <ResultsInfographic />,
   problem: {
     title: 'Kubernetes gets harder with every cluster you add.',
     items: [
@@ -121,13 +104,16 @@ const content: SolutionPageContent = {
       title: 'Know the state of every cluster at a glance',
       body: (
         <>
-          View resources, logs, and cluster health in one{' '}
-          <DocLink href={`${DOCS}/kubernetes-dashboard`}>dashboard</DocLink>,
-          backed by centralized RBAC and SSO for who can view or make changes.
-          Clusters connect out to Plural, bringing private and on-prem fleets
-          online without opening network access.
+          View resources, logs, and cluster health in one dashboard, backed by
+          centralized RBAC and SSO for who can view or make changes. Clusters
+          connect out to Plural, bringing private and on-prem fleets online
+          without opening network access.
         </>
       ),
+      link: {
+        label: 'Explore the Kubernetes dashboard',
+        href: `${DOCS}/kubernetes-dashboard`,
+      },
       media: <DashboardShot />,
     },
     {
@@ -135,15 +121,16 @@ const content: SolutionPageContent = {
       title: 'Provision cloud infrastructure through Git',
       body: (
         <>
-          <DocLink href={`${DOCS}/stacks-iac-management`}>
-            Plural’s IaC management
-          </DocLink>{' '}
-          brings Terraform and Kubernetes together in one system of record, so
-          you don&apos;t have to reconcile data across tools. A single pull
-          request can provision your cloud infrastructure and Kubernetes
-          clusters using Terraform, Pulumi, or Ansible.
+          Plural’s IaC management brings Terraform and Kubernetes together in
+          one system of record, so you don&apos;t have to reconcile data across
+          tools. A single pull request can provision your cloud infrastructure
+          and Kubernetes clusters using Terraform, Pulumi, or Ansible.
         </>
       ),
+      link: {
+        label: 'Explore IaC management',
+        href: `${DOCS}/stacks-iac-management`,
+      },
       media: <StackRunShot />,
     },
     {
@@ -151,18 +138,16 @@ const content: SolutionPageContent = {
       title: 'Deploy code to any cluster consistently',
       body: (
         <>
-          <DocLink href={`${DOCS}/continuous-deployment`}>
-            Continuous Deployment
-          </DocLink>{' '}
-          gets your code to any Kubernetes cluster, anywhere, through PR-driven
-          workflows with humans approving each change. With{' '}
-          <DocLink href={`${DOCS}/continuous-deployment/global-service`}>
-            Global Services
-          </DocLink>
-          , you define a service once and it runs on every cluster that matches
-          your tags, scaling as your fleet grows.
+          Continuous Deployment gets your code to any Kubernetes cluster,
+          anywhere, through PR-driven workflows with humans approving each
+          change. With Global Services, you define a service once and it runs on
+          every cluster that matches your tags, scaling as your fleet grows.
         </>
       ),
+      link: {
+        label: 'Explore Continuous Deployment',
+        href: `${DOCS}/continuous-deployment`,
+      },
       media: <FleetFanout />,
     },
     {
@@ -170,15 +155,16 @@ const content: SolutionPageContent = {
       title: 'Take the manual work out of cluster upgrades',
       body: (
         <>
-          Before each upgrade,{' '}
-          <DocLink href={`${DOCS}/k8s-upgrade-assistant`}>
-            Upgrade Assistant
-          </DocLink>{' '}
-          uses AI to do the prep work your team used to do by hand. It flags
-          deprecated APIs, checks each add-on against the next Kubernetes
-          version and surfaces blockers, so you start with a plan ready to go.
+          Before each upgrade, Upgrade Assistant uses AI to do the prep work
+          your team used to do by hand. It flags deprecated APIs, checks each
+          add-on against the next Kubernetes version and surfaces blockers, so
+          you start with a plan ready to go.
         </>
       ),
+      link: {
+        label: 'Explore Upgrade Assistant',
+        href: `${DOCS}/k8s-upgrade-assistant`,
+      },
       media: <UpgradePrepSnippet />,
     },
     {
@@ -186,16 +172,13 @@ const content: SolutionPageContent = {
       title: 'Automate promotions, validated before production',
       body: (
         <>
-          <DocLink href={`${DOCS}/continuous-deployment/pipelines`}>
-            Pipelines
-          </DocLink>{' '}
-          move changes from dev to staging to prod and open the PR at each stage
-          for you. Checks you set between stages decide when a change moves on,
-          such as a manual sign-off or integration tests with{' '}
-          <DocLink href={`${DOCS}/plural-ai/sentinels`}>Sentinels</DocLink> to
-          validate the change.
+          Pipelines move changes from dev to staging to prod and open the PR at
+          each stage for you. Checks you set between stages decide when a change
+          moves on, such as a manual sign-off or integration tests with
+          Sentinels to validate the change.
         </>
       ),
+      link: { label: 'Explore Sentinels', href: `${DOCS}/plural-ai/sentinels` },
       media: <SentinelSweepSnippet />,
     },
     {
@@ -203,13 +186,13 @@ const content: SolutionPageContent = {
       title: 'Automate cluster operations with agents',
       body: (
         <>
-          Kick off an agent in{' '}
-          <DocLink href={`${DOCS}/workbenches`}>Workbenches</DocLink> and let it
-          handle routine work like cluster upgrades. Request the next Kubernetes
-          version, and within minutes the agent flags blockers, opens the PRs,
-          ready for you to review and approve before anything changes.
+          Kick off an agent in Workbenches and let it handle routine work like
+          cluster upgrades. Request the next Kubernetes version, and within
+          minutes the agent flags blockers, opens the PRs, ready for you to
+          review and approve before anything changes.
         </>
       ),
+      link: { label: 'Explore Workbenches', href: `${DOCS}/workbenches` },
       media: <WorkbenchUpgradeShot />,
     },
   ],
