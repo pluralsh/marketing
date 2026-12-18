@@ -222,13 +222,17 @@ export function StackRunShot({ theme }: { theme?: ShotTheme } = {}) {
         <Footer
           status={
             <>
-              <Spinner />
-              <span className={ui.xlight}>Waiting for approval</span>
+              <span className="flex shrink-0">
+                <Spinner />
+              </span>
+              <span className={cn('truncate', ui.xlight)}>
+                Waiting for approval
+              </span>
             </>
           }
           next={
             <span className={cn('px-2.5 py-1', radius.inner, actionButton)}>
-              Approve apply →
+              Approve →
             </span>
           }
         />
@@ -536,7 +540,9 @@ export function WorkbenchUpgradeShot({ theme }: { theme?: ShotTheme } = {}) {
               </>
             ) : (
               <>
-                <Spinner />
+                <span className="flex shrink-0">
+                  <Spinner />
+                </span>
                 <span className={cn('truncate', ui.xlight)}>
                   {sent
                     ? 'Checking the fleet for 1.33'
