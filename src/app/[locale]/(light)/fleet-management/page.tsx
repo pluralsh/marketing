@@ -24,16 +24,11 @@ import { HomeDesktop } from '@/components/product/shots/HomeDesktop'
 import { SmartLink } from '@/components/ui/SmartLink'
 import { pageMetadata } from '@/utils/metadata'
 
-export const metadata: Metadata = pageMetadata(
-  '/solutions/kubernetes-fleet-management',
-  {
-    title: 'Kubernetes Fleet Management, Automated with AI | Plural',
-    description:
-      'Manage Kubernetes fleets across cloud, on-prem and edge from one control plane, with AI agents automating operations, and no inbound access. Book a demo.',
-    // Draft: keep it out of search until the copy is final and it's linked.
-    noindex: true,
-  }
-)
+export const metadata: Metadata = pageMetadata('/fleet-management', {
+  title: 'Kubernetes Fleet Management, Automated with AI | Plural',
+  description:
+    'Manage Kubernetes fleets across cloud, on-prem and edge from one control plane, with AI agents automating operations, and no inbound access. Book a demo.',
+})
 
 const DOCS = 'https://docs.plural.sh/plural-features'
 
@@ -66,6 +61,7 @@ const content: SolutionPageContent = {
     },
     media: <HomeDesktop theme="dark" />,
     layout: 'stacked',
+    titleClassName: 'max-w-[26ch]',
   },
   proof: <ResultsInfographic />,
   problem: {
@@ -249,6 +245,6 @@ const content: SolutionPageContent = {
   ),
 }
 
-export default function KubernetesFleetManagementPage() {
+export default function FleetManagementPage() {
   return <SolutionPage content={content} />
 }

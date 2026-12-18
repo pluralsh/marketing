@@ -14,7 +14,7 @@ import { Icon } from '@/components/ui/Icon'
 import { URLS } from '@/content/site'
 
 /*
- * The solution-page skeleton (used by /solutions/kubernetes-fleet-management):
+ * The solution-page skeleton (used by /fleet-management):
  * hero with a product shot, proof, problem, approach (three benefits),
  * features, how it works, resources, CTA. Pass content in; leave a section
  * out by leaving its prop out.
@@ -35,6 +35,8 @@ export type SolutionPageContent = {
      * full console screen under it at full width, as on content pages.
      */
     layout?: 'split' | 'stacked'
+    /** Overrides on the h1, e.g. a wider max width for a longer title. */
+    titleClassName?: string
   }
   /** Social proof, e.g. <ResultsInfographic />. */
   proof?: React.ReactNode
@@ -93,6 +95,7 @@ export function SolutionPage({ content }: { content: SolutionPageContent }) {
           <PageHero
             eyebrow={hero.eyebrow}
             title={hero.title}
+            titleClassName={hero.titleClassName}
             description={hero.description}
             actions={
               <>
@@ -129,6 +132,7 @@ export function SolutionPage({ content }: { content: SolutionPageContent }) {
           <PageHero
             eyebrow={hero.eyebrow}
             title={hero.title}
+            titleClassName={hero.titleClassName}
             description={hero.description}
             className="lg:pb-[clamp(56px,8vw,96px)]"
             actions={

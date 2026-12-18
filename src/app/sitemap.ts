@@ -11,6 +11,7 @@ const STATIC_PATHS = [
   '/careers',
   '/contact',
   '/customers',
+  '/fleet-management',
   '/pricing',
   '/resources/reports-and-guides',
   '/products/devboxes',
