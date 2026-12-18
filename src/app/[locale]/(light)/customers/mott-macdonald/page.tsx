@@ -54,9 +54,9 @@ export default function MottMacDonaldPage() {
         name={speaker.name}
         title={speaker.title}
       >
-        “Our internal teams faced technical challenges in managing Kubernetes
+        Our internal teams faced technical challenges in managing Kubernetes
         clusters within Digital Workspaces, leading to inefficiencies in
-        innovation.”
+        innovation.
       </CaseQuote>
       <div
         id="solution"
@@ -101,13 +101,12 @@ export default function MottMacDonaldPage() {
         name={speaker.name}
         title={speaker.title}
       >
-        “Our teams are now able to deliver new features faster, and we’ve
-        reduced the time spent on maintenance by a significant margin.{' '}
+        Our teams are now able to deliver new features faster, and we’ve reduced
+        the time spent on maintenance by a significant margin.{' '}
         <em className="text-accent-ink">
           This has directly translated into cost savings and increased revenue
           potential.
         </em>
-        ”
       </CaseQuote>
       <div className="flex flex-col gap-4">
         <h2 className="text-heading-md text-ink m-0">Beyond Kubernetes</h2>

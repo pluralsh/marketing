@@ -3,6 +3,7 @@ import Image from 'next/image'
 import type { Testimonial } from '@/content/types'
 
 import { ButtonLink } from '@/components/ui/Button'
+import { Quoted } from '@/components/ui/Quoted'
 import { SmartLink } from '@/components/ui/SmartLink'
 import { URLS } from '@/content/site'
 
@@ -44,7 +45,7 @@ export function CaseQuote({
   return (
     <figure className="border-accent m-0 flex flex-col gap-4 border-l-2 py-2 pl-6">
       <blockquote className="m-0 font-serif text-[clamp(22px,2.4vw,28px)] leading-snug">
-        {children}
+        <Quoted>{children}</Quoted>
       </blockquote>
       <figcaption className="text-muted text-sm">
         <span className="text-ink font-medium">{name}</span> · {title}

@@ -127,7 +127,7 @@ export function SolutionPage({ content }: { content: SolutionPageContent }) {
       {problem && (
         <Section className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
           <SectionHeading
-            eyebrow="The problem"
+            eyebrow="Problem"
             title={problem.title}
           />
           <ProblemList items={problem.items} />

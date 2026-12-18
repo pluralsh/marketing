@@ -241,7 +241,7 @@ export default function DevOpsSolutionPage() {
             testimonial={{
               ...testimonials.upgrades,
               quote:
-                '“We reduced our k8s upgrade cycles from 3 months to 1 day.”',
+                'We reduced our k8s upgrade cycles from 3 months to 1 day.',
             }}
             className="border-accent mt-2 border-l-2 pl-5 [&_blockquote]:text-lg"
           />
