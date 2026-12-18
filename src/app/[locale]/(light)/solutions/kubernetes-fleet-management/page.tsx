@@ -103,7 +103,7 @@ const content: SolutionPageContent = {
       {
         eyebrow: 'Secure',
         icon: solutionIcons.shield,
-        title: 'Work within your security requirements',
+        title: 'Follow your security policies',
         body: 'No inbound cluster access thanks to pull-based config. Permissions flow down from projects to clusters to services, mapped to your SSO groups.',
         visual: <PermissionsShot />,
       },
