@@ -51,7 +51,7 @@ const kubernetesCostSavings = {
       ],
       links: [
         {
-          label: 'Self-service Automation',
+          label: 'Explore Self-service Automation',
           href: '/products/self-service-automations',
         },
       ],
@@ -107,12 +107,6 @@ const kubernetesCostSavings = {
           ],
         },
       ],
-      links: [
-        {
-          label: 'Learn more',
-          href: '/contact#book-demo',
-        },
-      ],
       shot: 'explain-with-ai',
       layout: 'imageRight',
     },
@@ -141,7 +135,7 @@ const kubernetesCostSavings = {
       ],
       links: [
         {
-          label: 'Upgrade Assistant',
+          label: 'Explore Upgrade Assistant',
           href: '/products/upgrade-management',
         },
       ],

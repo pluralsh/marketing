@@ -81,7 +81,7 @@ const upgradeReadiness = {
       ],
       links: [
         {
-          label: 'Learn more',
+          label: 'Explore Upgrade Assistant',
           href: '/products/upgrade-management',
         },
       ],

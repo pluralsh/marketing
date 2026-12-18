@@ -49,12 +49,6 @@ const insurance = {
           ],
         },
       ],
-      links: [
-        {
-          label: 'Learn more',
-          href: '/contact#book-demo',
-        },
-      ],
       shot: 'clusters-table',
       layout: 'imageRight',
     },
@@ -83,7 +77,7 @@ const insurance = {
       ],
       links: [
         {
-          label: 'Continuous Deployment',
+          label: 'Explore Continuous Deployment',
           href: '/products/continuous-deployment',
         },
       ],

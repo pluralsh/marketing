@@ -51,7 +51,7 @@ const simplifyKubernetesComplexity = {
       ],
       links: [
         {
-          label: 'Self-service Automation',
+          label: 'Explore Self-service Automation',
           href: '/products/self-service-automations',
         },
       ],
@@ -105,12 +105,6 @@ const simplifyKubernetesComplexity = {
           content: [
             'Flexible tagging and templating to streamline configuration and reduce rework',
           ],
-        },
-      ],
-      links: [
-        {
-          label: 'Learn more',
-          href: '/contact#book-demo',
         },
       ],
       shot: 'clusters-table',

@@ -76,7 +76,7 @@ const unifyHybridCloud = {
       ],
       links: [
         {
-          label: 'IaC Management',
+          label: 'Explore IaC Management',
           href: '/products/iac-management',
         },
       ],

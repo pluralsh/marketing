@@ -76,7 +76,7 @@ const democratizeKubernetesExpertise = {
       ],
       links: [
         {
-          label: 'Self-service Automation',
+          label: 'Explore Self-service Automation',
           href: '/products/self-service-automations',
         },
       ],
@@ -104,12 +104,6 @@ const democratizeKubernetesExpertise = {
           content: [
             'Unified dashboards provide visibility into resources, health, and performance',
           ],
-        },
-      ],
-      links: [
-        {
-          label: 'Learn more',
-          href: '/contact#book-demo',
         },
       ],
       shot: 'global-service',
