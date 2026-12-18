@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 
-import { ApprovePanel } from '@/components/product/AgentFlowPanels'
-import { ContextShot, GovernedShot } from '@/components/product/BenefitShots'
+import { ContextShot } from '@/components/product/BenefitShots'
 import {
   SentinelSweepSnippet,
   UpgradePrepSnippet,
@@ -10,29 +9,43 @@ import { FleetFanout } from '@/components/product/FleetFanout'
 import { ShotPlaceholder } from '@/components/product/ShotPlaceholder'
 import { FleetOverviewSnippet } from '@/components/product/SolutionSnippets'
 import { WorkbenchMock } from '@/components/product/WorkbenchMock'
-import { ResultsInfographic } from '@/components/sections/ResultsInfographic'
 import { Accent } from '@/components/sections/Section'
 import {
   SolutionPage,
   type SolutionPageContent,
 } from '@/components/sections/SolutionPage'
-import { sharedResources, solutionIcons } from '@/content/solutionDraftShared'
+import { Quote } from '@/components/sections/Testimonials'
+import { SmartLink } from '@/components/ui/SmartLink'
+import { testimonials } from '@/content/site'
+import { solutionIcons } from '@/content/solutionDraftShared'
 import { pageMetadata } from '@/utils/metadata'
 
 export const metadata: Metadata = pageMetadata(
   '/solutions/kubernetes-fleet-management',
   {
-    title: 'Kubernetes fleet management | Plural',
+    title: 'Kubernetes Fleet Management, Automated with AI | Plural',
     description:
-      'Run every Kubernetes cluster from one place. Deploy with GitOps, keep configuration consistent, and let agents handle routine work as pull requests you approve.',
+      'Manage Kubernetes fleets across cloud, on-prem and edge from one control plane, with AI agents automating operations, and no inbound access. Book a demo.',
     // Draft: keep it out of search until the copy is final and it's linked.
     noindex: true,
   }
 )
 
+const DOCS = 'https://docs.plural.sh/plural-features'
+
+/** An inline link inside feature copy. */
+function DocLink(props: React.ComponentProps<typeof SmartLink>) {
+  return (
+    <SmartLink
+      className="text-accent-ink underline underline-offset-4"
+      {...props}
+    />
+  )
+}
+
 const content: SolutionPageContent = {
   hero: {
-    eyebrow: 'Kubernetes fleet management',
+    eyebrow: 'Kubernetes fleet lifecycle management',
     title: (
       <>
         Automate cluster operations across your fleet <Accent>with AI</Accent>
@@ -40,18 +53,28 @@ const content: SolutionPageContent = {
     ),
     description:
       'One control plane to manage every Kubernetes cluster across cloud, on-prem and edge, from provisioning to upgrades. Governed agents take on the toil so your team gets more done. Built for security, with zero inbound access.',
+    secondary: {
+      label: 'Learn more',
+      href: 'https://docs.plural.sh/overview/architecture',
+    },
     media: <FleetOverviewSnippet />,
   },
-  proof: <ResultsInfographic />,
+  proof: (
+    <Quote
+      testimonial={testimonials.mott}
+      size="lg"
+    />
+  ),
   problem: {
-    title: 'Clusters multiply faster than your team can manage them.',
+    title: 'Kubernetes gets harder with every cluster you add.',
     items: [
-      'Every cluster drifts a little differently.',
-      'Each cloud and environment needs its own tools and access.',
-      'Upgrades and patches pile up because each one is manual.',
+      'Clusters span clouds and vendors, with no single view or control across them.',
+      'Clusters drift apart, and no one can keep the fleet standard or compliant.',
+      'Strict rules on inbound access rule out most SaaS tools.',
     ],
   },
   approach: {
+    eyebrow: 'Solution',
     title: (
       <>
         One control plane built for <Accent>consistency and security</Accent>
@@ -59,30 +82,35 @@ const content: SolutionPageContent = {
     ),
     benefits: [
       {
+        eyebrow: 'Unified',
+        icon: solutionIcons.layers,
+        title: 'Manage every cluster in one place',
+        body: 'Run EKS, AKS, GKE, on-prem, and edge clusters from one control plane. One GitOps workflow covers infra and workloads, while AI helps automate routine ops.',
+        visual: <ContextShot />,
+      },
+      {
         eyebrow: 'Consistent',
         icon: solutionIcons.git,
-        title: 'Define it once in Git',
-        body: 'GitOps keeps configuration uniform across on-prem, cloud and hybrid clusters, with environment-specific templates where you need them.',
+        title: 'Keep the fleet in sync',
+        body: 'Define a service once and roll it out to every matching cluster, including new ones as they join, whether you run ten clusters or thousands.',
         visual: (
           <ShotPlaceholder
             compact
-            brief="One Git change fanning out to clusters in three clouds, each turning In sync."
+            brief="One service definition rolling out to every matching cluster, a new cluster joining and picking it up."
           />
         ),
       },
       {
-        eyebrow: 'Visible',
-        icon: solutionIcons.eye,
-        title: 'See your whole fleet',
-        body: 'One view of every cluster’s health, version and resources, with alerts when something needs attention.',
-        visual: <ContextShot />,
-      },
-      {
-        eyebrow: 'Automated',
-        icon: solutionIcons.agent,
-        title: 'Let agents do the routine work',
-        body: 'Agents handle upgrades, drift and fixes across the fleet. Every change arrives as a pull request you approve.',
-        visual: <GovernedShot />,
+        eyebrow: 'Secure',
+        icon: solutionIcons.shield,
+        title: 'Work within your security requirements',
+        body: 'No inbound cluster access thanks to pull-based config. Permissions flow down from projects to clusters to services, mapped to your SSO groups.',
+        visual: (
+          <ShotPlaceholder
+            compact
+            brief="Clusters connecting out to Plural; permissions flowing from project to cluster to service, mapped to SSO groups."
+          />
+        ),
       },
     ],
   },
@@ -94,71 +122,127 @@ const content: SolutionPageContent = {
   ),
   features: [
     {
-      eyebrow: 'Fleet-scale GitOps',
-      title: 'Deploy to any cluster, anywhere',
-      body: 'One pull-based system reconciles Terraform, Helm and manifests into any cloud, datacenter or edge site, even at thousand-cluster scale.',
+      eyebrow: 'See',
+      title: 'Know the state of every cluster at a glance',
+      body: (
+        <>
+          View resources, logs, and cluster health in one{' '}
+          <DocLink href={`${DOCS}/kubernetes-dashboard`}>dashboard</DocLink>,
+          backed by centralized RBAC and SSO for who can view or make changes.
+          Clusters connect out to Plural, bringing private and on-prem fleets
+          online without opening network access.
+        </>
+      ),
+      media: (
+        <ShotPlaceholder brief="Kubernetes dashboard: resources, logs and health for a cluster, with RBAC-scoped access." />
+      ),
+    },
+    {
+      eyebrow: 'Provision',
+      title: 'Provision cloud infrastructure through Git',
+      body: (
+        <>
+          <DocLink href={`${DOCS}/stacks-iac-management`}>
+            Plural’s IaC management
+          </DocLink>{' '}
+          brings Terraform and Kubernetes together in one system of record, so
+          you don&apos;t have to reconcile data across tools. A single pull
+          request can provision your cloud infrastructure and Kubernetes
+          clusters using Terraform, Pulumi, or Ansible.
+        </>
+      ),
+      media: (
+        <ShotPlaceholder brief="A Stack run from one pull request: Terraform plan for the cloud network and a new Kubernetes cluster." />
+      ),
+    },
+    {
+      eyebrow: 'Deploy',
+      title: 'Deploy code to any cluster consistently',
+      body: (
+        <>
+          <DocLink href={`${DOCS}/continuous-deployment`}>
+            Continuous Deployment
+          </DocLink>{' '}
+          gets your code to any Kubernetes cluster, anywhere, through PR-driven
+          workflows with humans approving each change. With{' '}
+          <DocLink href={`${DOCS}/continuous-deployment/global-service`}>
+            Global Services
+          </DocLink>
+          , you define a service once and it runs on every cluster that matches
+          your tags, scaling as your fleet grows.
+        </>
+      ),
       media: <FleetFanout />,
-      link: {
-        label: 'Explore fleet-scale GitOps',
-        href: '/products/fleet-scale-gitops',
-      },
     },
     {
-      eyebrow: 'Upgrade Assistant',
-      title: 'Upgrade the fleet, not one cluster at a time',
-      body: 'Upgrade Assistant pulls deprecated APIs, add-on compatibility and cloud provider insights into one view for every cluster, so your team fixes only what it flags.',
+      eyebrow: 'Upgrade',
+      title: 'Take the manual work out of cluster upgrades',
+      body: (
+        <>
+          Before each upgrade,{' '}
+          <DocLink href={`${DOCS}/k8s-upgrade-assistant`}>
+            Upgrade Assistant
+          </DocLink>{' '}
+          uses AI to do the prep work your team used to do by hand. It flags
+          deprecated APIs, checks each add-on against the next Kubernetes
+          version and surfaces blockers, so you start with a plan ready to go.
+        </>
+      ),
       media: <UpgradePrepSnippet />,
-      link: {
-        label: 'Explore Upgrade Assistant',
-        href: '/solutions/kubernetes-upgrades',
-      },
     },
     {
-      eyebrow: 'Sentinels',
-      title: 'Catch regressions across any set of clusters',
-      body: 'Sentinels run integration tests across your fleet after an upgrade or network change, and use AI to review logs and resource health against rules your team keeps in Git.',
+      eyebrow: 'Promote',
+      title: 'Automate promotions, validated before production',
+      body: (
+        <>
+          <DocLink href={`${DOCS}/continuous-deployment/pipelines`}>
+            Pipelines
+          </DocLink>{' '}
+          move changes from dev to staging to prod and open the PR at each stage
+          for you. Checks you set between stages decide when a change moves on,
+          such as a manual sign-off or integration tests with{' '}
+          <DocLink href={`${DOCS}/plural-ai/sentinels`}>Sentinels</DocLink> to
+          validate the change.
+        </>
+      ),
       media: <SentinelSweepSnippet />,
-      link: { label: 'Explore Sentinels', href: '/products/sentinels' },
     },
     {
       eyebrow: 'Agentic workflows',
       title: 'Automate cluster operations with agents',
-      body: 'Kick off an agent in Workbenches and let it handle routine work like cluster upgrades. Request the next Kubernetes version, and within minutes the agent flags blockers, opens the PRs, ready for you to review and approve before anything changes.',
+      body: (
+        <>
+          Kick off an agent in{' '}
+          <DocLink href={`${DOCS}/workbenches`}>Workbenches</DocLink> and let it
+          handle routine work like cluster upgrades. Request the next Kubernetes
+          version, and within minutes the agent flags blockers, opens the PRs,
+          ready for you to review and approve before anything changes.
+        </>
+      ),
       media: <WorkbenchMock />,
-      link: { label: 'Explore Workbenches', href: '/workbenches' },
     },
   ],
-  howItWorks: {
-    title: 'From one cluster to your whole fleet',
-    steps: [
-      {
-        title: 'Connect your clusters',
-        body: 'Install the Plural agent on any cluster, in any cloud, datacenter or edge site. It connects out over egress-only networking, so you open no inbound access.',
-        panel: (
-          <ShotPlaceholder
-            compact
-            brief="Cluster list filling in as agents connect: EKS, GKE, on-prem."
-          />
-        ),
-      },
-      {
-        title: 'Define your standards in Git',
-        body: 'Set configuration, add-ons and policies once. Plural keeps every cluster in line with them.',
-        panel: (
-          <ShotPlaceholder
-            compact
-            brief="Global service in Git targeting clusters by tag, with a policy check passing."
-          />
-        ),
-      },
-      {
-        title: 'Approve what changes',
-        body: 'Upgrades, drift fixes and patches arrive as pull requests that explain what changed and why.',
-        panel: <ApprovePanel />,
-      },
-    ],
-  },
-  resources: sharedResources,
+  resources: [
+    {
+      label: 'Product page',
+      title: 'Fleet-scale GitOps',
+      description:
+        'How the pull-based architecture works at thousand-cluster scale.',
+      href: '/products/fleet-scale-gitops',
+    },
+    {
+      label: 'Blog',
+      title: 'Introducing Plural Workbenches: Build-Your-Own Agents for DevOps',
+      description: 'Configure and customize agents for your platform workflows',
+      href: 'https://www.plural.sh/blog/introducing-plural-workbenches-build-your-own-agents-for-devops/',
+    },
+    {
+      label: 'Docs',
+      title: 'IaC management with Stacks',
+      description: 'Run Terraform, Pulumi and Ansible through Git.',
+      href: `${DOCS}/stacks-iac-management`,
+    },
+  ],
   cta: (
     <>
       See Plural run <Accent>your</Accent> fleet

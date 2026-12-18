@@ -27,12 +27,16 @@ export type SolutionPageContent = {
     description: string
     /** Second button; defaults to "See how it works". */
     secondaryLabel?: string
+    /** Second button to any page; replaces the "See how it works" button. */
+    secondary?: { label: string; href: string }
     media: React.ReactNode
   }
   /** Social proof, e.g. <ResultsInfographic />. */
   proof?: React.ReactNode
   problem?: { title: string; items: string[] }
   approach?: {
+    /** Section label; defaults to "The Plural approach". */
+    eyebrow?: string
     title: React.ReactNode
     benefits: {
       eyebrow: string
@@ -47,14 +51,19 @@ export type SolutionPageContent = {
   features?: {
     eyebrow: string
     title: string
-    body: string
+    body: React.ReactNode
     media: React.ReactNode
     link?: { label: string; href: string }
   }[]
   /** Extra section after the features, e.g. <PlatformStack />. */
   afterFeatures?: React.ReactNode
   howItWorks?: { title: string; steps: TimelineStep[] }
-  resources?: { label: string; title: string; href: string }[]
+  resources?: {
+    label: string
+    title: string
+    description?: string
+    href: string
+  }[]
   cta: React.ReactNode
 }
 
@@ -88,13 +97,22 @@ export function SolutionPage({ content }: { content: SolutionPageContent }) {
               >
                 Book a demo
               </ButtonLink>
-              {howItWorks && (
+              {hero.secondary ? (
                 <ButtonLink
-                  href="#how-it-works"
+                  href={hero.secondary.href}
                   variant="secondary"
                 >
-                  {hero.secondaryLabel ?? 'See how it works'}
+                  {hero.secondary.label}
                 </ButtonLink>
+              ) : (
+                howItWorks && (
+                  <ButtonLink
+                    href="#how-it-works"
+                    variant="secondary"
+                  >
+                    {hero.secondaryLabel ?? 'See how it works'}
+                  </ButtonLink>
+                )
               )}
             </>
           }
@@ -119,7 +137,7 @@ export function SolutionPage({ content }: { content: SolutionPageContent }) {
       {approach && (
         <section className="rule-top">
           <SectionHeading
-            eyebrow="The Plural approach"
+            eyebrow={approach.eyebrow ?? 'The Plural approach'}
             title={approach.title}
             className="px-gutter pt-section pb-10"
           />
