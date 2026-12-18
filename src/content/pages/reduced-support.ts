@@ -177,12 +177,6 @@ const reducedSupport = {
           content: ['Complete visibility and control for platform teams'],
         },
       ],
-      links: [
-        {
-          label: 'Book a demo',
-          href: '/contact#book-demo',
-        },
-      ],
       shot: 'explain-with-ai',
       layout: 'imageRight',
     },

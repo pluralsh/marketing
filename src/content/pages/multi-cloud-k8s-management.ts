@@ -49,12 +49,6 @@ const multiCloudK8SManagement = {
           ],
         },
       ],
-      links: [
-        {
-          label: 'Book a demo',
-          href: '/contact#book-demo',
-        },
-      ],
       shot: 'cluster-overview',
       layout: 'imageRight',
     },

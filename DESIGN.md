@@ -25,6 +25,8 @@ The fleet management page (`/fleet-management`) is the reference. Buttons are
 - **Header:** "Log in" (secondary) and "Book a demo" (primary), size `md`.
 - **Nowhere else.** Feature rows, cards and body copy never get a button. Use
   an arrow link instead (see [The arrow link](#the-arrow-link)).
+- **Demo links live in the hero and the closing band only.** Feature rows
+  don't link to the demo form, not even as an arrow link.
 
 ### Variants
 

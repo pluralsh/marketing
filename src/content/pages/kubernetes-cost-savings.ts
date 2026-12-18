@@ -107,12 +107,6 @@ const kubernetesCostSavings = {
           ],
         },
       ],
-      links: [
-        {
-          label: 'Book a demo',
-          href: '/contact#book-demo',
-        },
-      ],
       shot: 'explain-with-ai',
       layout: 'imageRight',
     },

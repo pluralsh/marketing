@@ -41,12 +41,6 @@ const product = {
           ],
         },
       ],
-      links: [
-        {
-          label: 'Book a demo',
-          href: '/contact#book-demo',
-        },
-      ],
       shot: 'ai-insights',
       layout: 'imageLeft',
     },
@@ -59,12 +53,6 @@ const product = {
           content: [
             'Enable safe, standardized workflows for Kubernetes cluster upgrades, operationalizing the process at scale with embedded expertise and open-source data. Conduct scanning checks that all YAML configurations are compatible with the next Kubernetes version. Verify compatibility for third-party add-ons and resolves mutual incompatibilities, simplifying the complexity of managing dependencies across clusters.',
           ],
-        },
-      ],
-      links: [
-        {
-          label: 'Book a demo',
-          href: '/contact#book-demo',
         },
       ],
       shot: 'upgrade-plan',
@@ -81,12 +69,6 @@ const product = {
           ],
         },
       ],
-      links: [
-        {
-          label: 'Book a demo',
-          href: '/contact#book-demo',
-        },
-      ],
       shot: 'pr-automation',
       layout: 'imageLeft',
     },
@@ -99,12 +81,6 @@ const product = {
           content: [
             'Plural’s operational console provides a unified dashboard for monitoring and managing Kubernetes clusters, offering visibility into resources, logs, and overall cluster health. With centralized RBAC and SSO integration, Plural ensures secure access while simplifying cluster setup with standardized Software Bills of Materials (SBOMs) and essential add-ons across the fleet. Flexible tagging and templating options further streamline operations, allowing teams to target clusters efficiently and reduce reconfiguration efforts across environments.',
           ],
-        },
-      ],
-      links: [
-        {
-          label: 'Book a demo',
-          href: '/contact#book-demo',
         },
       ],
       shot: 'cluster-overview',
@@ -121,12 +97,6 @@ const product = {
           ],
         },
       ],
-      links: [
-        {
-          label: 'Book a demo',
-          href: '/contact#book-demo',
-        },
-      ],
       shot: 'stack-run',
       layout: 'imageLeft',
     },
@@ -141,12 +111,6 @@ const product = {
           ],
         },
       ],
-      links: [
-        {
-          label: 'Book a demo',
-          href: '/contact#book-demo',
-        },
-      ],
       shot: 'global-service',
       layout: 'imageRight',
     },
@@ -159,12 +123,6 @@ const product = {
           content: [
             'Flexibly deploy across any infrastructure setup, whether SaaS or self-hosted. Easily integrate with existing infrastructure strategies (single/multi-cloud and hybrid environments). Further enhances security and reliability with a pull-based architecture allowing clusters to autonomously retrieve and apply configurations, minimizing the need for direct access.',
           ],
-        },
-      ],
-      links: [
-        {
-          label: 'Book a demo',
-          href: '/contact-sales',
         },
       ],
       image: {
