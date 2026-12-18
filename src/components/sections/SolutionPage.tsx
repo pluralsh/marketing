@@ -14,7 +14,7 @@ import { Icon } from '@/components/ui/Icon'
 import { URLS } from '@/content/site'
 
 /*
- * The solution-page skeleton from /solutions/agents-for-infrastructure:
+ * The solution-page skeleton (used by /solutions/kubernetes-fleet-management):
  * hero with a product shot, proof, problem, approach (three benefits),
  * features, how it works, resources, CTA. Pass content in; leave a section
  * out by leaving its prop out.

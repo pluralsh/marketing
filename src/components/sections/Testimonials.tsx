@@ -1,6 +1,5 @@
 import type { Testimonial } from '@/content/types'
 
-import { Quoted } from '@/components/ui/Quoted'
 import { cn } from '@/utils/cn'
 
 import { CellGrid } from './CellGrid'
@@ -22,7 +21,7 @@ export function Quote({ testimonial, size = 'md', className }: QuoteProps) {
             : 'text-quote'
         )}
       >
-        <Quoted>{testimonial.quote}</Quoted>
+        {testimonial.quote}
       </blockquote>
       <figcaption className="text-muted text-sm">
         <span className="text-ink font-medium">{testimonial.name}</span>

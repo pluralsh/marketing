@@ -1,6 +1,6 @@
 /*
- * Shared bits for the draft solution pages (fleet management, upgrades,
- * developers). Icon paths match the site's nav icons.
+ * Icons for the solution page benefit cards. Paths match the site's nav
+ * icons.
  */
 
 export const solutionIcons = {
@@ -13,22 +13,3 @@ export const solutionIcons = {
   check: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M8 12l3 3 5-6',
   catalog: 'M4 5h16v14H4z M4 9h16 M9 9v10',
 }
-
-/** Existing posts the site already links from its fleet and upgrade pages. */
-export const sharedResources = [
-  {
-    label: 'Blog',
-    title: 'Running Kubernetes at the Edge with Plural: A Practical Guide',
-    href: 'https://www.plural.sh/blog/running-kubernetes-at-the-edge-with-plural-a-practical-guide-2/',
-  },
-  {
-    label: 'Blog',
-    title: 'Product Update | April Edition',
-    href: 'https://www.plural.sh/blog/product-updates-2/',
-  },
-  {
-    label: 'Blog',
-    title: 'Introducing Flows: Your Team’s Microservice Command Center',
-    href: 'https://www.plural.sh/blog/introducing-flows-your-teams-microservice-command-center/',
-  },
-]
