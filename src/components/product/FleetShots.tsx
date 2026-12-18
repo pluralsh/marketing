@@ -21,7 +21,6 @@ import {
   Chip,
   Connector,
   Cursor,
-  doneButton,
   radius,
   type ShotTheme,
   SnippetStage,
@@ -419,9 +418,11 @@ const upgradeFindings = [
  * the agent flags blockers and opens the PRs, which wait for your review.
  */
 export function WorkbenchUpgradeShot({ theme }: { theme?: ShotTheme } = {}) {
-  // 0 typed, 1 you click send, 2-4 findings, 5 PRs opened
-  const SENT = 1
-  const DONE = upgradeFindings.length + 2
+  // 0 typed, 1 cursor on send, 2 you click send, 3-5 findings,
+  // 6 PRs opened and the cursor moves on to Review
+  const AT_SEND = 1
+  const SENT = 2
+  const DONE = upgradeFindings.length + 3
   const { ref, phase } = useLoopPhase(DONE, { stepMs: 900, holdMs: 3200 })
   const done = phase >= DONE
   const sent = phase >= SENT
@@ -452,24 +453,23 @@ export function WorkbenchUpgradeShot({ theme }: { theme?: ShotTheme } = {}) {
             className={cn(
               'flex size-7 shrink-0 items-center justify-center',
               radius.inner,
-              sent ? doneButton : actionButton
+              sent
+                ? 'border border-(--s-line) bg-(--s-fill2) text-(--s-faint)'
+                : actionButton,
+              'transition-colors duration-200'
             )}
           >
-            {!sent ? (
-              <svg
-                viewBox="0 0 24 24"
-                className="size-3.5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M12 19V5 M5 12l7-7 7 7" />
-              </svg>
-            ) : (
-              <Check className="text-current" />
-            )}
+            <svg
+              viewBox="0 0 24 24"
+              className="size-3.5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M12 19V5 M5 12l7-7 7 7" />
+            </svg>
           </span>
         </div>
       </Card>
@@ -485,11 +485,19 @@ export function WorkbenchUpgradeShot({ theme }: { theme?: ShotTheme } = {}) {
           <span className="truncate font-semibold">upgrade-planner</span>
           <span className="ml-auto">
             {!sent ? (
-              <Chip>Idle</Chip>
+              <Chip key="idle">Idle</Chip>
             ) : done ? (
-              <Chip tone="success">Done in 6m</Chip>
+              <Chip
+                key="done"
+                tone="success"
+              >
+                Done in 6m
+              </Chip>
             ) : (
-              <Chip tone="info">
+              <Chip
+                key="running"
+                tone="info"
+              >
                 <Spinner /> Running
               </Chip>
             )}
@@ -545,9 +553,11 @@ export function WorkbenchUpgradeShot({ theme }: { theme?: ShotTheme } = {}) {
       </Card>
       <Cursor
         at={
-          sent
-            ? { left: 'calc(100% - 26px)', top: '56px' }
-            : { left: '62%', top: '120px' }
+          done
+            ? { left: 'calc(100% - 44px)', top: 'calc(100% - 26px)' }
+            : phase >= AT_SEND
+              ? { left: 'calc(100% - 26px)', top: '56px' }
+              : { left: '62%', top: '120px' }
         }
         pressed={phase === SENT}
       />
