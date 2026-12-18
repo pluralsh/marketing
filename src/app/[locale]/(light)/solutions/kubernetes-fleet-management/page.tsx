@@ -21,6 +21,7 @@ import {
 } from '@/components/sections/SolutionPage'
 import { ResultsInfographic } from '@/components/sections/ResultsInfographic'
 import { solutionIcons } from '@/content/solutionDraftShared'
+import { SmartLink } from '@/components/ui/SmartLink'
 import { pageMetadata } from '@/utils/metadata'
 
 export const metadata: Metadata = pageMetadata(
@@ -35,6 +36,19 @@ export const metadata: Metadata = pageMetadata(
 )
 
 const DOCS = 'https://docs.plural.sh/plural-features'
+
+/**
+ * An inline product link in feature copy. Only for features that name more
+ * than one product (docs/feature-rows.md).
+ */
+function DocLink(props: React.ComponentProps<typeof SmartLink>) {
+  return (
+    <SmartLink
+      className="text-accent-ink underline underline-offset-4"
+      {...props}
+    />
+  )
+}
 
 const content: SolutionPageContent = {
   hero: {
@@ -138,10 +152,16 @@ const content: SolutionPageContent = {
       title: 'Deploy code to any cluster consistently',
       body: (
         <>
-          Continuous Deployment gets your code to any Kubernetes cluster,
-          anywhere, through PR-driven workflows with humans approving each
-          change. With Global Services, you define a service once and it runs on
-          every cluster that matches your tags, scaling as your fleet grows.
+          <DocLink href={`${DOCS}/continuous-deployment`}>
+            Continuous Deployment
+          </DocLink>{' '}
+          gets your code to any Kubernetes cluster, anywhere, through PR-driven
+          workflows with humans approving each change. With{' '}
+          <DocLink href={`${DOCS}/continuous-deployment/global-service`}>
+            Global Services
+          </DocLink>
+          , you define a service once and it runs on every cluster that matches
+          your tags, scaling as your fleet grows.
         </>
       ),
       link: {
@@ -172,10 +192,14 @@ const content: SolutionPageContent = {
       title: 'Automate promotions, validated before production',
       body: (
         <>
-          Pipelines move changes from dev to staging to prod and open the PR at
-          each stage for you. Checks you set between stages decide when a change
-          moves on, such as a manual sign-off or integration tests with
-          Sentinels to validate the change.
+          <DocLink href={`${DOCS}/continuous-deployment/pipelines`}>
+            Pipelines
+          </DocLink>{' '}
+          move changes from dev to staging to prod and open the PR at each stage
+          for you. Checks you set between stages decide when a change moves on,
+          such as a manual sign-off or integration tests with{' '}
+          <DocLink href={`${DOCS}/plural-ai/sentinels`}>Sentinels</DocLink> to
+          validate the change.
         </>
       ),
       link: { label: 'Explore Sentinels', href: `${DOCS}/plural-ai/sentinels` },
