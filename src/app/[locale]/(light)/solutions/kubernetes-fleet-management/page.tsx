@@ -39,7 +39,7 @@ const DOCS = 'https://docs.plural.sh/plural-features'
 
 /**
  * An inline product link in feature copy. Only for features that name more
- * than one product (docs/feature-rows.md).
+ * than one product (DESIGN.md).
  */
 function DocLink(props: React.ComponentProps<typeof SmartLink>) {
   return (

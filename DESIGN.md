@@ -1,10 +1,23 @@
-# Feature rows: links
+# Design
+
+How marketing pages are put together. Start here; topics with their own guide
+link out to it.
+
+## Guides
+
+- **Product shots:** the console images on marketing pages, and the shot kit
+  that builds them. See [docs/product-shots.md](docs/product-shots.md).
+- **Theming:** colors are semantic tokens (`bg-canvas`, `text-ink`,
+  `text-accent-ink`…), defined in `src/app/globals.css`. See Theming in the
+  [README](README.md#theming).
+
+## Feature rows
 
 A feature row is the eyebrow, title, copy and product shot that alternate down
 product and solution pages (`FeatureRow`, and `features` in `SolutionPage`).
 These rules keep their links the same everywhere.
 
-## The arrow link
+### The arrow link
 
 - **Every feature ends with one arrow link** under its copy, for example
   "Explore Workbenches →" (`ArrowLink`, or `link` on a `SolutionPage`
@@ -17,7 +30,7 @@ These rules keep their links the same everywhere.
   Pipelines.
 - **Only one arrow link per feature.** Other products get inline links (below).
 
-## Inline links
+### Inline links
 
 - **One product named: no inline links.** The arrow link covers it, and plain
   copy reads better.
@@ -27,7 +40,7 @@ These rules keep their links the same everywhere.
 - **Link product names only**, not generic words like "dashboard" or
   "pipeline".
 
-## Example
+### Example
 
 > [Pipelines](#) move changes from dev to staging to prod and open the PR at
 > each stage for you. Checks you set between stages decide when a change moves

@@ -30,9 +30,9 @@ npm run dev # http://localhost:3004
 
 It will be statically generated and added to the sitemap automatically.
 
-### Feature rows
+### Design
 
-Links in feature rows follow [docs/feature-rows.md](docs/feature-rows.md): one "Explore …" arrow link under each feature, and inline links only when the copy names more than one product.
+Page design rules live in [DESIGN.md](DESIGN.md): how feature rows link out, and a pointer to the product-shot guide.
 
 ### Theming
 
