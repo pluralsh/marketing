@@ -1,12 +1,17 @@
 import type { Metadata } from 'next'
 
-import { ContextShot } from '@/components/product/BenefitShots'
 import {
   SentinelSweepSnippet,
   UpgradePrepSnippet,
 } from '@/components/product/ConsoleSnippets'
 import { FleetFanout } from '@/components/product/FleetFanout'
-import { ShotPlaceholder } from '@/components/product/ShotPlaceholder'
+import {
+  ControlPlaneShot,
+  DashboardShot,
+  GlobalServiceShot,
+  PermissionsShot,
+  StackRunShot,
+} from '@/components/product/FleetShots'
 import { FleetOverviewSnippet } from '@/components/product/SolutionSnippets'
 import { WorkbenchMock } from '@/components/product/WorkbenchMock'
 import { Accent } from '@/components/sections/Section'
@@ -86,31 +91,21 @@ const content: SolutionPageContent = {
         icon: solutionIcons.layers,
         title: 'Manage every cluster in one place',
         body: 'Run EKS, AKS, GKE, on-prem, and edge clusters from one control plane. One GitOps workflow covers infra and workloads, while AI helps automate routine ops.',
-        visual: <ContextShot />,
+        visual: <ControlPlaneShot />,
       },
       {
         eyebrow: 'Consistent',
         icon: solutionIcons.git,
         title: 'Keep the fleet in sync',
         body: 'Define a service once and roll it out to every matching cluster, including new ones as they join, whether you run ten clusters or thousands.',
-        visual: (
-          <ShotPlaceholder
-            compact
-            brief="One service definition rolling out to every matching cluster, a new cluster joining and picking it up."
-          />
-        ),
+        visual: <GlobalServiceShot />,
       },
       {
         eyebrow: 'Secure',
         icon: solutionIcons.shield,
         title: 'Work within your security requirements',
         body: 'No inbound cluster access thanks to pull-based config. Permissions flow down from projects to clusters to services, mapped to your SSO groups.',
-        visual: (
-          <ShotPlaceholder
-            compact
-            brief="Clusters connecting out to Plural; permissions flowing from project to cluster to service, mapped to SSO groups."
-          />
-        ),
+        visual: <PermissionsShot />,
       },
     ],
   },
@@ -133,9 +128,7 @@ const content: SolutionPageContent = {
           online without opening network access.
         </>
       ),
-      media: (
-        <ShotPlaceholder brief="Kubernetes dashboard: resources, logs and health for a cluster, with RBAC-scoped access." />
-      ),
+      media: <DashboardShot />,
     },
     {
       eyebrow: 'Provision',
@@ -151,9 +144,7 @@ const content: SolutionPageContent = {
           clusters using Terraform, Pulumi, or Ansible.
         </>
       ),
-      media: (
-        <ShotPlaceholder brief="A Stack run from one pull request: Terraform plan for the cloud network and a new Kubernetes cluster." />
-      ),
+      media: <StackRunShot />,
     },
     {
       eyebrow: 'Deploy',

@@ -1,0 +1,393 @@
+'use client'
+
+import { cn } from '@/utils/cn'
+
+import { BenefitStage } from './BenefitShots'
+import {
+  KubernetesAltIcon,
+  PrOpenIcon,
+  StackIcon,
+  WarningShieldIcon,
+} from './consoleIcons'
+import {
+  actionButton,
+  Card,
+  Check,
+  Chip,
+  Connector,
+  radius,
+  type ShotTheme,
+  SnippetStage,
+  Spinner,
+  ui,
+} from './shotKit'
+
+/*
+ * Shots for the fleet management solution page: the Kubernetes dashboard,
+ * Stacks, Global Services and the pull-based security model. Names follow
+ * the Plural docs examples (gke-demo, fabric: edge, the sre group); the rest
+ * is illustrative. See docs/product-shots.md.
+ */
+
+const mono = 'font-console-mono text-[11px]'
+
+/** Card header: icon tile, title, subtitle and a chip on the right. */
+function CardHeader({
+  icon,
+  title,
+  subtitle,
+  chip,
+}: {
+  icon: React.ReactNode
+  title: string
+  subtitle?: string
+  chip?: React.ReactNode
+}) {
+  return (
+    <div
+      className={cn('flex items-center gap-2.5 border-b px-4 py-3', ui.line)}
+    >
+      <span
+        className={cn(
+          'flex size-6 shrink-0 items-center justify-center',
+          radius.inner,
+          ui.fillTwo
+        )}
+      >
+        {icon}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate font-semibold">{title}</span>
+        {subtitle && (
+          <span className={cn('block truncate text-[12px]', ui.xlight)}>
+            {subtitle}
+          </span>
+        )}
+      </span>
+      {chip}
+    </div>
+  )
+}
+
+/** Card footer: status on the left, next step on the right. */
+function Footer({
+  status,
+  next,
+}: {
+  status: React.ReactNode
+  next?: React.ReactNode
+}) {
+  return (
+    <div
+      className={cn(
+        'flex items-center justify-between gap-3 border-t px-4 py-3 text-[12px]',
+        ui.line
+      )}
+    >
+      <span className="flex min-w-0 items-center gap-2">{status}</span>
+      {next && (
+        <span className="flex shrink-0 items-center gap-1.5 font-semibold whitespace-nowrap text-(--s-action)">
+          {next}
+        </span>
+      )}
+    </div>
+  )
+}
+
+const pods = [
+  { name: 'payments-api-7d9f', ns: 'payments', status: 'Running' },
+  { name: 'checkout-api-5c2a', ns: 'payments', status: 'Running' },
+  { name: 'ingress-nginx-8b1e', ns: 'ingress', status: 'Running' },
+  { name: 'cert-manager-4f6d', ns: 'cert-manager', status: 'Pending' },
+] as const
+
+/**
+ * See: one cluster in the built-in Kubernetes dashboard, with its pods,
+ * a log tail and access resolved from the viewer's SSO group.
+ */
+export function DashboardShot({ theme }: { theme?: ShotTheme } = {}) {
+  return (
+    <SnippetStage theme={theme}>
+      <Card>
+        <CardHeader
+          icon={<KubernetesAltIcon size={13} />}
+          title="prod-us-east"
+          subtitle="Kubernetes dashboard · Pods"
+          chip={<Chip tone="success">Healthy</Chip>}
+        />
+        <ul className="m-0 flex list-none flex-col gap-2.5 px-4 py-3.5">
+          {pods.map((pod) => (
+            <li
+              key={pod.name}
+              className="flex items-center gap-3"
+            >
+              <span className="min-w-0 flex-1 truncate">{pod.name}</span>
+              <span className={cn(mono, 'w-[84px] truncate', ui.xlight)}>
+                {pod.ns}
+              </span>
+              <Chip
+                tone={pod.status === 'Running' ? 'success' : 'warning'}
+                className="w-[70px] justify-center"
+              >
+                {pod.status}
+              </Chip>
+            </li>
+          ))}
+        </ul>
+        <div
+          className={cn(
+            'mx-4 mb-3.5 flex flex-col gap-1 border px-3 py-2.5 leading-relaxed',
+            radius.inner,
+            ui.line,
+            mono,
+            'bg-(--s-well)'
+          )}
+        >
+          <span className={ui.xlight}>payments-api-7d9f · logs</span>
+          <span className={ui.light}>GET /v1/charges 200 · 41ms</span>
+          <span className={ui.light}>POST /v1/refunds 201 · 63ms</span>
+        </div>
+        <Footer
+          status={
+            <>
+              <Check />
+              <span className="truncate">
+                Signed in with SSO · group <b>sre</b>
+              </span>
+            </>
+          }
+          next="cluster-admin"
+        />
+      </Card>
+    </SnippetStage>
+  )
+}
+
+const planLines = [
+  { sign: '+', name: 'google_compute_network.vpc' },
+  { sign: '+', name: 'google_container_cluster.primary' },
+  { sign: '+', name: 'google_container_node_pool.default' },
+  { sign: '+', name: 'plural_cluster.gke_demo' },
+] as const
+
+/**
+ * Provision: one pull request runs a plan on the gke-demo stack, which
+ * creates the network and the Kubernetes cluster, waiting on approval.
+ */
+export function StackRunShot({ theme }: { theme?: ShotTheme } = {}) {
+  return (
+    <SnippetStage theme={theme}>
+      <Card>
+        <CardHeader
+          icon={<PrOpenIcon size={13} />}
+          title="Add GKE cluster for checkout"
+          subtitle="fleet · PR #418 · gke-cluster/"
+          chip={<Chip tone="success">Open</Chip>}
+        />
+      </Card>
+      <Connector />
+      <Card>
+        <CardHeader
+          icon={<StackIcon size={13} />}
+          title="gke-demo"
+          subtitle="Stack · Terraform · plan run"
+          chip={<Chip tone="info">Planned</Chip>}
+        />
+        <ul
+          className={cn('m-0 flex list-none flex-col gap-2 px-4 py-3.5', mono)}
+        >
+          {planLines.map((line) => (
+            <li
+              key={line.name}
+              className="flex items-center gap-2.5"
+            >
+              <span className="text-(--s-success)">{line.sign}</span>
+              <span className={cn('truncate', ui.light)}>{line.name}</span>
+            </li>
+          ))}
+          <li className={cn('pt-1', ui.xlight)}>
+            Plan: 4 to add, 0 to change, 0 to destroy
+          </li>
+        </ul>
+        <Footer
+          status={
+            <>
+              <Spinner />
+              <span className={ui.xlight}>Waiting for approval</span>
+            </>
+          }
+          next={
+            <span className={cn('px-2.5 py-1', radius.inner, actionButton)}>
+              Approve apply →
+            </span>
+          }
+        />
+      </Card>
+    </SnippetStage>
+  )
+}
+
+const edgeClusters = [
+  { name: 'edge-store-140', state: 'synced' },
+  { name: 'edge-store-141', state: 'synced' },
+  { name: 'edge-store-143', state: 'new' },
+] as const
+
+/**
+ * Consistent: a global service targets a tag, so a cluster that joins with
+ * that tag picks the service up on its own.
+ */
+export function GlobalServiceShot({ theme = 'light' }: { theme?: ShotTheme }) {
+  return (
+    <BenefitStage theme={theme}>
+      <Card className="text-[12px]">
+        <div
+          className={cn(
+            'flex items-center justify-between gap-2 border-b px-3 py-2.5',
+            ui.line
+          )}
+        >
+          <span className="min-w-0">
+            <span className="block truncate font-semibold">system-upgrade</span>
+            <span className={cn('block truncate', ui.xlight)}>
+              Global service
+            </span>
+          </span>
+          <Chip className={mono}>fabric: edge</Chip>
+        </div>
+        <ul className="m-0 flex list-none flex-col gap-2 px-3 py-2.5">
+          {edgeClusters.map((cluster) => (
+            <li
+              key={cluster.name}
+              className="flex items-center justify-between gap-2"
+            >
+              <span className="truncate">
+                {cluster.name}
+                {cluster.state === 'new' && (
+                  <span className={ui.xlight}> · joined</span>
+                )}
+              </span>
+              {cluster.state === 'new' ? (
+                <Chip>
+                  <Spinner /> Syncing
+                </Chip>
+              ) : (
+                <Chip tone="success">Synced</Chip>
+              )}
+            </li>
+          ))}
+        </ul>
+      </Card>
+    </BenefitStage>
+  )
+}
+
+const tree = [
+  { depth: 0, kind: 'Project', name: 'payments' },
+  { depth: 1, kind: 'Cluster', name: 'prod-us-east' },
+  { depth: 2, kind: 'Service', name: 'payments-api' },
+] as const
+
+/**
+ * Secure: write access granted to an SSO group on a project flows down to
+ * its clusters and services, and the cluster only connects out.
+ */
+export function PermissionsShot({ theme = 'light' }: { theme?: ShotTheme }) {
+  return (
+    <BenefitStage theme={theme}>
+      <Card className="text-[12px]">
+        <div
+          className={cn(
+            'flex items-center justify-between gap-2 border-b px-3 py-2.5',
+            ui.line
+          )}
+        >
+          <span className="flex min-w-0 items-center gap-2 font-semibold">
+            <WarningShieldIcon size={13} /> SSO group payments-eng
+          </span>
+          <Chip tone="info">Write</Chip>
+        </div>
+        <ul className="m-0 flex list-none flex-col gap-2 px-3 py-2.5">
+          {tree.map((node) => (
+            <li
+              key={node.name}
+              style={{ paddingLeft: node.depth * 14 }}
+              className="flex items-center justify-between gap-2"
+            >
+              <span className="truncate">
+                <span className={ui.xlight}>
+                  {node.depth > 0 && '└ '}
+                  {node.kind}
+                </span>{' '}
+                {node.name}
+              </span>
+              <span className={cn('shrink-0', ui.xlight)}>
+                {node.depth === 0 ? 'Granted' : 'Inherited'}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <div
+          className={cn(
+            'flex items-center gap-2 border-t px-3 py-2.5',
+            ui.line
+          )}
+        >
+          <Check />
+          <span className="truncate">Agent connects out · 0 inbound ports</span>
+        </div>
+      </Card>
+    </BenefitStage>
+  )
+}
+
+const clusterKinds = [
+  { label: 'EKS', x: 15, y: 22 },
+  { label: 'AKS', x: 50, y: 8 },
+  { label: 'GKE', x: 85, y: 22 },
+  { label: 'On-prem', x: 24, y: 88 },
+  { label: 'Edge', x: 76, y: 88 },
+]
+
+/** Unified: every kind of cluster connected to one control plane. */
+export function ControlPlaneShot({ theme = 'light' }: { theme?: ShotTheme }) {
+  return (
+    <BenefitStage theme={theme}>
+      <div className="relative h-[170px] text-[12px]">
+        <svg
+          className="absolute inset-0 size-full"
+          preserveAspectRatio="none"
+          viewBox="0 0 100 100"
+        >
+          {clusterKinds.map((node) => (
+            <line
+              key={node.label}
+              x1={node.x}
+              y1={node.y}
+              x2="50"
+              y2="50"
+              stroke="var(--s-line-strong)"
+              strokeDasharray="2 2"
+              strokeWidth="1"
+              vectorEffect="non-scaling-stroke"
+            />
+          ))}
+        </svg>
+        {clusterKinds.map((node) => (
+          <div
+            key={node.label}
+            style={{ left: `${node.x}%`, top: `${node.y}%` }}
+            className="absolute -translate-x-1/2 -translate-y-1/2"
+          >
+            <Card className="flex items-center gap-1.5 px-2.5 py-1.5 text-[12px] whitespace-nowrap">
+              <KubernetesAltIcon size={11} /> {node.label}
+            </Card>
+          </div>
+        ))}
+        <Card className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 px-3 py-2 text-[12px] font-semibold whitespace-nowrap">
+          Plural control plane
+        </Card>
+      </div>
+    </BenefitStage>
+  )
+}
