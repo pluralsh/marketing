@@ -51,7 +51,7 @@ const hospitality = {
       ],
       links: [
         {
-          label: 'Learn more',
+          label: 'Book a demo',
           href: '/contact#book-demo',
         },
       ],
@@ -83,7 +83,7 @@ const hospitality = {
       ],
       links: [
         {
-          label: 'Upgrade Assistant',
+          label: 'Explore Upgrade Assistant',
           href: '/products/upgrade-management',
         },
       ],

@@ -5,7 +5,7 @@ import type {
 } from '@/content/types'
 
 import { ContentShot } from '@/components/product/shots/contentShots'
-import { ButtonLink } from '@/components/ui/Button'
+import { ArrowLink, ButtonLink } from '@/components/ui/Button'
 import { SmartLink } from '@/components/ui/SmartLink'
 import { URLS } from '@/content/site'
 
@@ -114,16 +114,14 @@ function FeatureRows({ rows }: { rows: FeatureRowSection[] }) {
             />
           )}
           {row.links && row.links.length > 0 && (
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-x-6 gap-y-3">
               {row.links.map((link) => (
-                <ButtonLink
+                <ArrowLink
                   key={link.href}
                   href={link.href}
-                  variant="secondary"
-                  size="md"
                 >
                   {link.label}
-                </ButtonLink>
+                </ArrowLink>
               ))}
             </div>
           )}

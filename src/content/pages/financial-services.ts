@@ -130,7 +130,7 @@ const financialServices = {
       ],
       links: [
         {
-          label: 'Platform Foundations',
+          label: 'Explore Platform Foundations',
           href: '/products/platform-foundations',
         },
       ],

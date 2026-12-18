@@ -76,7 +76,7 @@ const democratizeKubernetesExpertise = {
       ],
       links: [
         {
-          label: 'Self-service Automation',
+          label: 'Explore Self-service Automation',
           href: '/products/self-service-automations',
         },
       ],
@@ -108,7 +108,7 @@ const democratizeKubernetesExpertise = {
       ],
       links: [
         {
-          label: 'Learn more',
+          label: 'Book a demo',
           href: '/contact#book-demo',
         },
       ],

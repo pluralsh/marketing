@@ -51,7 +51,7 @@ const simplifyKubernetesComplexity = {
       ],
       links: [
         {
-          label: 'Self-service Automation',
+          label: 'Explore Self-service Automation',
           href: '/products/self-service-automations',
         },
       ],
@@ -109,7 +109,7 @@ const simplifyKubernetesComplexity = {
       ],
       links: [
         {
-          label: 'Learn more',
+          label: 'Book a demo',
           href: '/contact#book-demo',
         },
       ],

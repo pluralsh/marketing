@@ -51,7 +51,7 @@ const insurance = {
       ],
       links: [
         {
-          label: 'Learn more',
+          label: 'Book a demo',
           href: '/contact#book-demo',
         },
       ],
@@ -83,7 +83,7 @@ const insurance = {
       ],
       links: [
         {
-          label: 'Continuous Deployment',
+          label: 'Explore Continuous Deployment',
           href: '/products/continuous-deployment',
         },
       ],
