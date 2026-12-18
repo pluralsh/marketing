@@ -53,7 +53,7 @@ const content: SolutionPageContent = {
     eyebrow: 'Kubernetes fleet lifecycle management',
     title: (
       <>
-        Automate cluster operations across your fleet <Accent>with AI</Accent>
+        Automate cluster ops across your fleet <Accent>with AI</Accent>
       </>
     ),
     description:
