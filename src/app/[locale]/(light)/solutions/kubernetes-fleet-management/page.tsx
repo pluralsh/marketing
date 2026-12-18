@@ -117,7 +117,7 @@ const content: SolutionPageContent = {
   ),
   features: [
     {
-      eyebrow: 'See',
+      eyebrow: 'Monitor',
       title: 'Know the state of every cluster at a glance',
       body: (
         <>
