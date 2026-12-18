@@ -49,12 +49,6 @@ const multiCloudK8SManagement = {
           ],
         },
       ],
-      links: [
-        {
-          label: 'Learn more',
-          href: '/contact#book-demo',
-        },
-      ],
       shot: 'cluster-overview',
       layout: 'imageRight',
     },
@@ -83,7 +77,7 @@ const multiCloudK8SManagement = {
       ],
       links: [
         {
-          label: 'Upgrade Assistant',
+          label: 'Explore Upgrade Assistant',
           href: '/products/upgrade-management',
         },
       ],
@@ -115,7 +109,7 @@ const multiCloudK8SManagement = {
       ],
       links: [
         {
-          label: 'Platform Foundations',
+          label: 'Explore Platform Foundations',
           href: '/products/platform-foundations',
         },
       ],

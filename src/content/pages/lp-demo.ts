@@ -33,12 +33,6 @@ const lpDemo = {
           ],
         },
       ],
-      links: [
-        {
-          label: 'Book a demo',
-          href: '/contact#book-demo',
-        },
-      ],
       shot: 'ai-insights',
       layout: 'imageLeft',
     },
@@ -51,12 +45,6 @@ const lpDemo = {
           content: [
             'Safeguard your environment with robust, secure, and scalable infrastructure management. Ensure compliance with internal security standards and prevent misconfigurations with a security framework providing centralized SBOM management and scalable policy enforcement.',
           ],
-        },
-      ],
-      links: [
-        {
-          label: 'Book a demo',
-          href: '/contact#book-demo',
         },
       ],
       shot: 'policy-fix',
@@ -73,12 +61,6 @@ const lpDemo = {
           ],
         },
       ],
-      links: [
-        {
-          label: 'Book a demo',
-          href: '/contact#book-demo',
-        },
-      ],
       shot: 'clusters-table',
       layout: 'imageLeft',
     },
@@ -91,12 +73,6 @@ const lpDemo = {
           content: [
             'Plural takes the pain out of Kubernetes upgrades with smart version selection, automated API deprecation tracking, and comprehensive configuration validation. Say goodbye to spreadsheets, changelogs, and trial-and-error — Plural handles the complexity for you with preflight checks, addon compatibility analysis, and upgrade-ready insights baked into your GitOps workflows.',
           ],
-        },
-      ],
-      links: [
-        {
-          label: 'Book a demo',
-          href: '/contact#book-demo',
         },
       ],
       shot: 'upgrade-plan',

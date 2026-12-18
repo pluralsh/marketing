@@ -50,7 +50,7 @@ const internalDeveloperPlatform = {
       ],
       links: [
         {
-          label: 'Self-service Automation',
+          label: 'Explore Self-service Automation',
           href: '/products/self-service-automations',
         },
       ],

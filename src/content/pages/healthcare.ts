@@ -77,7 +77,7 @@ const healthcare = {
       ],
       links: [
         {
-          label: 'Upgrade Assistant',
+          label: 'Explore Upgrade Assistant',
           href: '/products/upgrade-management',
         },
       ],

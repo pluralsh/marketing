@@ -21,7 +21,7 @@ import {
  */
 
 /** Edge-to-edge stage that fills the top of a benefit card. */
-function BenefitStage({
+export function BenefitStage({
   theme,
   children,
 }: React.PropsWithChildren<{ theme: ShotTheme }>) {
