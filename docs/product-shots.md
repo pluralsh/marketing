@@ -26,6 +26,10 @@ Page-level visuals that use the same kit live in `src/components/sections/`:
 | `PlatformStack.tsx`      | Isometric stack (agents, context, guardrails) with integrations. |
 | `ResultsInfographic.tsx` | Case-study results: headline stats and direct-labeled bars.      |
 
+The architecture comparison on `/products/observability` is
+`src/components/interactive/observability/ArchitectureCompare.tsx`, with its
+sizing data in `archConfigs.ts` (see [Architecture diagrams](#architecture-diagrams)).
+
 ## Composition
 
 - **Stage, then floating cards.** A rounded stage (16px) with contour lines, and
@@ -131,6 +135,9 @@ One nested scale (`radius` in `shotKit.tsx`). Never hardcode another value.
 | Chips                                                             | 4px    |
 | Spinners, progress bars, dots                                     | full   |
 
+The one exception is the architecture diagram, which has its own flatter
+scale (see [Architecture diagrams](#architecture-diagrams)).
+
 ## Copy inside shots
 
 - **No dot-separated meta text** (`sentinel · rules in git`,
@@ -191,6 +198,69 @@ One nested scale (`radius` in `shotKit.tsx`). Never hardcode another value.
   line that doesn't add information.
 - **Lead with the strongest signal.** If a proof point matters most ("Trusted
   by one of the largest US banks"), make it the heading, not a footnote.
+
+## Architecture diagrams
+
+`ArchitectureCompare` puts Plural and the Grafana stack side by side for logs,
+metrics and traces. The rules below come from reviewing it as a DevOps
+engineer would.
+
+**Layout**
+
+- **Edge to edge, no stage.** The figure bleeds past the section gutter to the
+  rails (`-mx-gutter`) as one white band: a header row (legend and signal
+  picker), the two sides split by a hairline (stacked on narrow screens), then
+  the caption. No rounded stage, contours or extra padding; the width goes to
+  the content.
+- **Fits one laptop screen.** At 1728×1000 (a 16-inch MacBook) the whole
+  figure sits under the nav without scrolling. Fill empty space before adding
+  a row: Grafana's background jobs sit under Write, beside the taller Read
+  group.
+- **Same pieces on both sides**, so the difference in size is the difference
+  in what you run: client cards, groups (Write, Read, Background) holding
+  tiles, then shared rows (Coordination, Object storage) and stats.
+
+**Radius.** A flatter scale than other shots: every box is 6px (groups, shared
+rows, cards, tiles, buttons), chips 4px, pod squares 2px.
+
+**Paths**
+
+- Write is solid purple, read is dashed green. Both run behind opaque cards
+  for the full height, with packets moving at a steady pace.
+- Write what travels on the line ("Ingest", "3 copies", "Flush to S3"), not in
+  a tile.
+
+**Tiles**
+
+- Name, then a square per pod ending in the count (`×18`) on the same row. The
+  squares wrap below the name only when the tile is narrow. One square color
+  per side: purple for Plural, grey for Grafana.
+- A modifier of the count joins it: `×6, 3 pools`, not a separate line.
+- Notes go last, as one line of small text joined by commas ("stateless, disk
+  is cache, merges shards over gRPC"). Not chips, and no middle dots. Local
+  disk state (`WAL on PVC`) is amber.
+- Keep the notes that carry the argument: shards, replication, statelessness,
+  what each store holds. Cutting them makes the comparison vague.
+- A disk icon marks components that keep data on local disk; a dashed border
+  marks caches. The legend explains every encoding used.
+
+**Accuracy**
+
+- Plural behavior comes from the Telemetry docs
+  ([telemetry.plural.sh/architecture](https://telemetry.plural.sh/architecture/)),
+  not guesses. Grafana components follow each product's microservices mode.
+- The caption states the sizing with its unit (5 TB/day, 8M active series,
+  100k spans/s) and that it's illustrative, not a benchmark.
+
+**Logos.** Official marks only: Loki, Grafana, Tempo and Prometheus from the
+console design system; Alloy from `grafana/alloy`; OpenTelemetry and Fluent
+Bit from Simple Icons (`react-icons/si`); Kubernetes and the cloud providers
+from `public/images`. Mimir uses the Grafana logo. Promtail has no logo of its
+own, so it stays text. Never redraw a logo from memory.
+
+**Tried and dropped:** Kubernetes workload icons (Deployment, StatefulSet,
+PVC) in place of pod squares. At tile size they're hard to tell apart and read
+worse than the squares.
 
 ## Motion
 
