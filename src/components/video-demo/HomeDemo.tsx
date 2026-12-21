@@ -2,13 +2,13 @@
 
 import { useEffect, useState } from 'react'
 
-import { WorkbenchMock } from '@/components/product/WorkbenchMock'
+import { PrApprovalSnippet } from '@/components/product/ConsoleSnippets'
 
 import { VideoDemoFrame, VideoDemoPlaceholder } from './VideoDemoFrame'
 
 /**
  * The video demo is desktop-only. Below 1080px wide (tablet and smaller)
- * we render the static workbench mock instead, and Supademo iframes are never
+ * we render the PR approval product shot instead, and Supademo iframes are never
  * mounted so those devices don't pay for them. Gating is width-only so short
  * laptops (e.g. 1280x800) still get the demo. Keep the Tailwind breakpoints
  * below in sync with this query.
@@ -43,7 +43,9 @@ export function HomeDemo() {
       <div className="hidden w-full justify-center min-[1080px]:flex">
         <VideoDemoPlaceholder />
       </div>
-      <WorkbenchMock className="min-[1080px]:hidden" />
+      <div className="w-full min-[1080px]:hidden">
+        <PrApprovalSnippet theme="dark" />
+      </div>
     </>
   )
 }

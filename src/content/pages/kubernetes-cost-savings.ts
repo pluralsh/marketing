@@ -19,11 +19,7 @@ const kubernetesCostSavings = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      image: {
-        src: '/images/content/solutions-visual-e4842f.svg',
-        width: 687,
-        height: 530,
-      },
+      shot: 'home-desktop',
     },
     {
       type: 'statement',
@@ -55,15 +51,11 @@ const kubernetesCostSavings = {
       ],
       links: [
         {
-          label: 'Self-service Automation',
+          label: 'Explore Self-service Automation',
           href: '/products/self-service-automations',
         },
       ],
-      image: {
-        src: '/images/content/seamless-integrations-aeae88.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'pr-automation',
       layout: 'imageRight',
     },
     {
@@ -89,11 +81,7 @@ const kubernetesCostSavings = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/solutions-enable-visual-19bfb4.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'chat-to-pr',
       layout: 'imageLeft',
     },
     {
@@ -119,17 +107,7 @@ const kubernetesCostSavings = {
           ],
         },
       ],
-      links: [
-        {
-          label: 'Learn more',
-          href: '/contact#book-demo',
-        },
-      ],
-      image: {
-        src: '/images/content/terraform-stack-4a6394.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'explain-with-ai',
       layout: 'imageRight',
     },
     {
@@ -157,15 +135,11 @@ const kubernetesCostSavings = {
       ],
       links: [
         {
-          label: 'Upgrade Management',
+          label: 'Explore Upgrade Assistant',
           href: '/products/upgrade-management',
         },
       ],
-      image: {
-        src: '/images/content/check-add-on-compatibilities-726a05.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'addon-compatibility',
       layout: 'imageLeft',
     },
     {

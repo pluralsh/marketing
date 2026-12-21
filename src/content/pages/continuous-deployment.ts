@@ -18,11 +18,7 @@ const continuousDeployment = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      image: {
-        src: '/images/content/clusters-65a868.svg',
-        width: 687,
-        height: 530,
-      },
+      shot: 'clusters-desktop',
     },
     {
       type: 'featureRow',
@@ -47,11 +43,7 @@ const continuousDeployment = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/deploy-service-demo-1e7d2b.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'deploy-service',
       layout: 'imageRight',
     },
     {
@@ -77,11 +69,7 @@ const continuousDeployment = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/cluster-tagging-cf49e8.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'global-service',
       layout: 'imageLeft',
     },
     {
@@ -105,11 +93,7 @@ const continuousDeployment = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/deploy-service-demo-1e7d2b.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'pr-automation',
       layout: 'imageRight',
     },
     {

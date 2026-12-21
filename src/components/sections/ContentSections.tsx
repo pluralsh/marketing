@@ -5,7 +5,8 @@ import type {
   RichTextSection,
 } from '@/content/types'
 
-import { ButtonLink } from '@/components/ui/Button'
+import { ContentShot } from '@/components/product/shots/contentShots'
+import { ArrowLink, ButtonLink } from '@/components/ui/Button'
 import { SmartLink } from '@/components/ui/SmartLink'
 import { URLS } from '@/content/site'
 
@@ -70,6 +71,13 @@ function Hero({ section }: { section: HeroSection }) {
             title={section.video.title}
           />
         </div>
+      ) : section.shot ? (
+        <div className="px-[clamp(12px,2vw,24px)] pb-16">
+          <ContentShot
+            id={section.shot}
+            theme="dark"
+          />
+        </div>
       ) : (
         section.image && (
           <div className="px-gutter pb-14">
@@ -91,7 +99,16 @@ function FeatureRows({ rows }: { rows: FeatureRowSection[] }) {
           title={row.title}
           reverse={row.layout === 'imageLeft'}
           className={row.layout === 'stacked' ? 'md:grid-cols-1' : undefined}
-          media={row.image && <MediaFrame image={row.image} />}
+          media={
+            row.shot ? (
+              <ContentShot
+                id={row.shot}
+                theme="light"
+              />
+            ) : (
+              row.image && <MediaFrame image={row.image} />
+            )
+          }
         >
           {row.body && (
             <RichText
@@ -100,16 +117,14 @@ function FeatureRows({ rows }: { rows: FeatureRowSection[] }) {
             />
           )}
           {row.links && row.links.length > 0 && (
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-x-6 gap-y-3">
               {row.links.map((link) => (
-                <ButtonLink
+                <ArrowLink
                   key={link.href}
                   href={link.href}
-                  variant="secondary"
-                  size="md"
                 >
                   {link.label}
-                </ButtonLink>
+                </ArrowLink>
               ))}
             </div>
           )}

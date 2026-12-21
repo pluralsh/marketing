@@ -30,6 +30,10 @@ npm run dev # http://localhost:3004
 
 It will be statically generated and added to the sitemap automatically.
 
+### Design
+
+Page design rules live in [DESIGN.md](DESIGN.md): how feature rows link out, and a pointer to the product-shot guide.
+
 ### Theming
 
 Colors are CSS variables defined in `src/app/globals.css` and exposed as Tailwind colors (`bg-canvas`, `text-ink`, `text-body`, `border-line`, `bg-accent`…). Any subtree with `data-theme="dark"` switches palettes; the `(dark)` route group uses this for the Workbenches page. Use the semantic tokens rather than raw hex values so components work in both themes.

@@ -16,11 +16,7 @@ const upgradeReadiness = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      image: {
-        src: '/images/content/eu-plan-2-d6b98d.svg',
-        width: 687,
-        height: 530,
-      },
+      shot: 'upgrade-desktop',
     },
     {
       type: 'featureGrid',
@@ -63,8 +59,8 @@ const upgradeReadiness = {
     },
     {
       type: 'featureRow',
-      eyebrow: 'The Solution',
-      title: "Plural's Upgrade Autopilot",
+      eyebrow: 'The solution',
+      title: "Plural's Upgrade Assistant",
       body: [
         {
           type: 'p',
@@ -85,15 +81,11 @@ const upgradeReadiness = {
       ],
       links: [
         {
-          label: 'Learn more',
+          label: 'Explore Upgrade Assistant',
           href: '/products/upgrade-management',
         },
       ],
-      image: {
-        src: '/images/content/check-add-on-mutual-4c85df.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'preflight',
       layout: 'imageRight',
     },
     {

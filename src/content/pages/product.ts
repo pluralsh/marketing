@@ -27,11 +27,7 @@ const product = {
       type: 'featureRow',
       eyebrow: 'Our Platform',
       title: 'A single platform to manage your entire Kubernetes fleet',
-      image: {
-        src: '/images/content/product-ourplatform-fe02a1.svg',
-        width: 1392,
-        height: 600,
-      },
+      shot: 'platform-overview',
       layout: 'stacked',
     },
     {
@@ -45,17 +41,7 @@ const product = {
           ],
         },
       ],
-      links: [
-        {
-          label: 'Learn more',
-          href: '/contact#book-demo',
-        },
-      ],
-      image: {
-        src: '/images/content/product-ai-powered-visual-b17567.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'ai-insights',
       layout: 'imageLeft',
     },
     {
@@ -69,17 +55,7 @@ const product = {
           ],
         },
       ],
-      links: [
-        {
-          label: 'Learn more',
-          href: '/contact#book-demo',
-        },
-      ],
-      image: {
-        src: '/images/content/product-upgrade-visual-5671a6.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'upgrade-plan',
       layout: 'imageRight',
     },
     {
@@ -93,17 +69,7 @@ const product = {
           ],
         },
       ],
-      links: [
-        {
-          label: 'Learn more',
-          href: '/contact#book-demo',
-        },
-      ],
-      image: {
-        src: '/images/content/product-selfservice-visual-38ce4e.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'pr-automation',
       layout: 'imageLeft',
     },
     {
@@ -117,17 +83,7 @@ const product = {
           ],
         },
       ],
-      links: [
-        {
-          label: 'Learn more',
-          href: '/contact#book-demo',
-        },
-      ],
-      image: {
-        src: '/images/content/product-operations-visual-0fdd62.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'cluster-overview',
       layout: 'imageRight',
     },
     {
@@ -141,17 +97,7 @@ const product = {
           ],
         },
       ],
-      links: [
-        {
-          label: 'Learn more',
-          href: '/contact#book-demo',
-        },
-      ],
-      image: {
-        src: '/images/content/product-iac-visual-1231aa.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'stack-run',
       layout: 'imageLeft',
     },
     {
@@ -165,17 +111,7 @@ const product = {
           ],
         },
       ],
-      links: [
-        {
-          label: 'Learn more',
-          href: '/contact#book-demo',
-        },
-      ],
-      image: {
-        src: '/images/content/product-continuous-visual-8c6f10.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'global-service',
       layout: 'imageRight',
     },
     {
@@ -187,12 +123,6 @@ const product = {
           content: [
             'Flexibly deploy across any infrastructure setup, whether SaaS or self-hosted. Easily integrate with existing infrastructure strategies (single/multi-cloud and hybrid environments). Further enhances security and reliability with a pull-based architecture allowing clusters to autonomously retrieve and apply configurations, minimizing the need for direct access.',
           ],
-        },
-      ],
-      links: [
-        {
-          label: 'Learn more',
-          href: '/contact-sales',
         },
       ],
       image: {

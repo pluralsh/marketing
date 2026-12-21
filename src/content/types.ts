@@ -1,6 +1,8 @@
 // Shared shapes for all hardcoded site content. Page copy lives in
 // `src/content/**` and is rendered by the components in `src/components/site`.
 
+import type { ContentShotId } from '@/components/product/shots/contentShots'
+
 export type Link = {
   label: string
   href: string
@@ -52,6 +54,8 @@ export type HeroSection = {
   cta?: Link
   /** Drop the "Book a demo" / "Read the docs" buttons (e.g. legal pages). */
   hideActions?: boolean
+  /** A product shot to show instead of the image. */
+  shot?: ContentShotId
   image?: Image
   video?: { youtubeId: string; title: string }
 }
@@ -68,6 +72,8 @@ export type FeatureRowSection = {
   title?: string
   body?: RichText
   links?: Link[]
+  /** A product shot to show instead of the image. */
+  shot?: ContentShotId
   image?: Image
   layout: 'imageLeft' | 'imageRight' | 'stacked'
 }

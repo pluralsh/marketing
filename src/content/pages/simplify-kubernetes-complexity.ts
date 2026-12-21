@@ -19,11 +19,7 @@ const simplifyKubernetesComplexity = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      image: {
-        src: '/images/content/financial-services-f1d12f.svg',
-        width: 687,
-        height: 530,
-      },
+      shot: 'home-desktop',
     },
     {
       type: 'statement',
@@ -55,15 +51,11 @@ const simplifyKubernetesComplexity = {
       ],
       links: [
         {
-          label: 'Self-service Automation',
+          label: 'Explore Self-service Automation',
           href: '/products/self-service-automations',
         },
       ],
-      image: {
-        src: '/images/content/solutions-accelerate-visual-69c6f9.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'pr-automation',
       layout: 'imageRight',
     },
     {
@@ -89,11 +81,7 @@ const simplifyKubernetesComplexity = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/solutions-enable-visual-19bfb4.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'insight-summary',
       layout: 'imageLeft',
     },
     {
@@ -119,17 +107,7 @@ const simplifyKubernetesComplexity = {
           ],
         },
       ],
-      links: [
-        {
-          label: 'Learn more',
-          href: '/contact#book-demo',
-        },
-      ],
-      image: {
-        src: '/images/content/clusters-with-violation-4a2878.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'clusters-table',
       layout: 'imageRight',
     },
     {
@@ -155,11 +133,7 @@ const simplifyKubernetesComplexity = {
           ],
         },
       ],
-      image: {
-        src: '/images/content/notifications-f84f6b.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'global-service',
       layout: 'imageLeft',
     },
     {

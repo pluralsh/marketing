@@ -19,11 +19,7 @@ const multiCloudK8SManagement = {
         label: 'Book a demo',
         href: '/contact#book-demo',
       },
-      image: {
-        src: '/images/content/platform-foundations-225e29.svg',
-        width: 687,
-        height: 530,
-      },
+      shot: 'clusters-desktop',
     },
     {
       type: 'statement',
@@ -53,17 +49,7 @@ const multiCloudK8SManagement = {
           ],
         },
       ],
-      links: [
-        {
-          label: 'Learn more',
-          href: '/contact#book-demo',
-        },
-      ],
-      image: {
-        src: '/images/content/cluster-overview-f41ab8.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'cluster-overview',
       layout: 'imageRight',
     },
     {
@@ -91,15 +77,11 @@ const multiCloudK8SManagement = {
       ],
       links: [
         {
-          label: 'Upgrade Management',
+          label: 'Explore Upgrade Assistant',
           href: '/products/upgrade-management',
         },
       ],
-      image: {
-        src: '/images/content/check-add-on-compatibilities-726a05.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'addon-compatibility',
       layout: 'imageLeft',
     },
     {
@@ -127,15 +109,11 @@ const multiCloudK8SManagement = {
       ],
       links: [
         {
-          label: 'Platform Foundations',
+          label: 'Explore Platform Foundations',
           href: '/products/platform-foundations',
         },
       ],
-      image: {
-        src: '/images/content/enhanced-security-5d7f94.svg',
-        width: 690,
-        height: 530,
-      },
+      shot: 'global-service',
       layout: 'imageRight',
     },
     {

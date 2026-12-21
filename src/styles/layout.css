@@ -13,6 +13,8 @@
   position: relative;
   isolation: isolate;
   min-height: 100vh;
+  /* Full-bleed sections reach past the rails; never scroll sideways. */
+  overflow-x: clip;
   background-color: var(--canvas);
   color: var(--ink);
 
